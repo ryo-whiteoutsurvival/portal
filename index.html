@@ -3,67 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4499王国 ポータル</title>
+  <title>同盟ポータル | Whiteout Survival ツールハブ</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #162032;
+      --bg-deep: #060b16;
+      --bg-mid: #0b1426;
+      --panel: rgba(17, 28, 48, 0.82);
+      --panel-2: rgba(11, 20, 38, 0.85);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --border: #334155;
+      --ice-light: #bae6fd;
+      --ice: #38bdf8;
+      --ice-deep: #0284c7;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --border: rgba(125, 211, 252, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.45);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(99, 102, 241, 0.14), transparent 38%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 50%, #050a14 100%);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
     }
+
     .wrap {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 28px 18px 64px;
     }
+
+    /* ヒーローセクション（ホワサバ風エンブレム＋特大経過日数） */
     .hero {
-      background: linear-gradient(135deg, #1e293b 0%, #0b1324 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(20, 34, 58, 0.92) 0%, rgba(8, 15, 29, 0.96) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
       padding: 28px;
       margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(186, 230, 253, 0.15);
     }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 999px;
-      padding: 4px 12px;
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* オリジナル・フロストエンブレム */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       margin-bottom: 12px;
     }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    .sub { margin: 0 0 20px; color: var(--muted); }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+    .emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%);
+      border: 1px solid rgba(224, 242, 254, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
     }
-    .stat {
-      background: var(--panel-2);
+    .emblem svg {
+      width: 32px;
+      height: 32px;
+      color: #ffffff;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ice-light);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 3px 11px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #ffffff 30%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e0f2fe;
+      background: rgba(15, 23, 42, 0.7);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      padding: 6px 12px;
+      border-radius: 10px;
     }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-value { font-size: 24px; font-weight: 800; margin-top: 2px; color: var(--accent-2); }
+    .phase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* 主役の経過日数ボックス */
+    .day-showcase {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(12, 74, 110, 0.35) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 18px 26px;
+      text-align: center;
+      min-width: 220px;
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.15);
+    }
+    .day-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ice-light);
+      text-transform: uppercase;
+    }
+    .day-number-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      margin: 4px 0;
+    }
+    .day-number {
+      font-size: 58px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 10%, #38bdf8 65%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.35));
+    }
+    .day-unit {
+      font-size: 18px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .day-date {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    /* ツールカード */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 28px 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ice-light);
+      text-transform: uppercase;
+    }
+    .section-title span.sub-cap {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+      text-transform: none;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
     .card {
@@ -72,80 +219,325 @@
       justify-content: space-between;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 22px;
       text-decoration: none;
       color: var(--text);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      backdrop-filter: blur(8px);
     }
     .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+      transform: translateY(-3px);
+      border-color: var(--ice);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.2);
     }
-    .card h2 { margin: 0 0 8px; font-size: 20px; }
-    .card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .card h2 { margin: 0; font-size: 19px; font-weight: 800; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
     .cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-weight: 700;
-      color: var(--accent);
-      font-size: 14px;
+      color: var(--ice);
+      font-size: 13.5px;
     }
+
+    /* 次に来るアップデート（主役予告カード） */
+    .next-card {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22) 0%, rgba(15, 23, 42, 0.92) 65%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+    .next-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .next-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .countdown-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+    .next-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .next-desc {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .preview-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .preview-box h3 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ice-light);
+      letter-spacing: 0.04em;
+    }
+    .entity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .entity-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+    .entity-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(251, 191, 36, 0.7);
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .entity-avatar.pet {
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #6ee7b7;
+      font-size: 18px;
+    }
+    .entity-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .entity-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .entity-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 今後のロードマップ一覧 */
+    .roadmap-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .roadmap-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .roadmap-card.done {
+      opacity: 0.65;
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .roadmap-day {
+      color: var(--ice);
+    }
+    .roadmap-status {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--ice-light);
+    }
+    .roadmap-card.done .roadmap-status {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--emerald);
+    }
+    .roadmap-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .roadmap-detail {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     .note {
       margin-top: 24px;
-      padding: 16px 18px;
+      padding: 14px 18px;
       border-radius: 12px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 20px; }
+      .hero-top { grid-template-columns: 1fr; gap: 18px; }
+      .day-showcase { width: 100%; }
+      .day-number { font-size: 50px; }
+      h1 { font-size: 24px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- ヒーローセクション -->
     <section class="hero">
-      <div class="badge">4499 KINGDOM PORTAL</div>
-      <h1>4499王国 同盟ポータル</h1>
-      <p class="sub">育成計画・秘宝管理・スケジュール確認をまとめた限定公開ハブです。</p>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-label">王国経過日数（JST）</div>
-          <div class="stat-value" id="elapsedDays">-- 日目</div>
+      <div class="hero-top">
+        <div>
+          <div class="brand-row">
+            <!-- ホワサバ風オリジナル・氷盾エンブレム -->
+            <div class="emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5l7.5 3.2v5.6c0 5-3.2 9.2-7.5 10.7-4.3-1.5-7.5-5.7-7.5-10.7V5.7L12 2.5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5v11M7.5 9.2l9 5.6M16.5 9.2l-9 5.6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-tag">WHITEOUT SURVIVAL PORTAL</div>
+              <h1>同盟ポータル</h1>
+            </div>
+          </div>
+          <p class="sub">育成計画・秘宝管理・今後の解放スケジュールをまとめた非営利・限定共有ハブです。</p>
+          <div class="phase-pill">
+            <span class="phase-dot"></span>
+            <span id="phaseLabel">現在のフェーズを解析中...</span>
+          </div>
         </div>
-        <div class="stat">
-          <div class="stat-label">現在の日時</div>
-          <div class="stat-value" style="color:#f8fafc;font-size:18px;" id="todayText">--</div>
+
+        <!-- 王国経過日数（主役表示） -->
+        <div class="day-showcase">
+          <div class="day-label">王国経過日数（JST）</div>
+          <div class="day-number-wrap">
+            <span class="day-number" id="elapsedDaysNumber">--</span>
+            <span class="day-unit">日目</span>
+          </div>
+          <div class="day-date" id="todayText">----/--/--</div>
         </div>
       </div>
     </section>
 
+    <!-- ツール一覧 -->
+    <div class="section-title">
+      <span>🛠️ 同盟ツール</span>
+      <span class="sub-cap">ブラウザ上で動作・登録不要</span>
+    </div>
     <section class="grid">
-      <a class="card" href="https://ryo-whiteoutsurvival.github.io/portal/hero-simulator/">
+      <a class="card" href="./hero-simulator/">
         <div>
-          <h2>英雄育成シミュレーター</h2>
-          <p>第4世代を中心とした優先順位・欠片や育成コストの見積もりツール。</p>
+          <div class="card-head">
+            <div class="card-icon">⚔️</div>
+            <h2>英雄育成シミュレーター</h2>
+          </div>
+          <p>第1〜第4世代対応。育成優先順位・必要欠片数の計算・目的別スキル診断ツール。</p>
         </div>
         <div class="cta">シミュレーターを開く →</div>
       </a>
 
-      <a class="card" href="https://ryo-whiteoutsurvival.github.io/portal/hiho-checker/" target="_blank" rel="noopener">
+      <a class="card" href="./hiho-checker/" target="_blank" rel="noopener">
         <div>
-          <h2>秘宝チェッカー</h2>
+          <div class="card-head">
+            <div class="card-icon">💎</div>
+            <h2>秘宝チェッカー</h2>
+          </div>
           <p>同盟・サーバー向けの秘宝進捗やバラ管理を確認するページ。</p>
         </div>
         <div class="cta">チェッカーを開く →</div>
       </a>
     </section>
 
+    <!-- 次に来る大型アップデート -->
+    <div class="section-title">
+      <span>❄️ 次に来る英雄・ペット・施設</span>
+      <span class="sub-cap">サーバー経過日数からの目安（前後する場合があります）</span>
+    </div>
+    <section id="nextUpdateContainer">
+      <!-- JSで自動生成 -->
+    </section>
+
+    <!-- 今後の解放ロードマップ -->
+    <section id="roadmapContainer" class="roadmap-list">
+      <!-- JSで自動生成 -->
+    </section>
+
     <div class="note">
-      ※ 非営利・限定共有用ページです。王国経過日数はJST基準で自動更新されます。
+      ※ 非営利・限定共有用のファンポータルです。王国経過日数はJST基準で毎日自動更新されます。今後の解放日数は他サーバー実績をもとにした目安のため、1〜2週間前後する場合があります。
     </div>
   </div>
 
   <script>
-    // 2026-06-28 03:24 (UTC) = 2026-06-28 12:24 (JST) 基準で 2026-12-28 (JST) に 184 日目
+    // =========================================================
+    // 1. 王国経過日数計算（2026-06-28 基準で 2026-12-28 に 184 日目）
+    // =========================================================
     const KINGDOM_START_JST = "2026-06-28";
 
     const fmt = new Intl.DateTimeFormat("ja-JP", {
@@ -166,8 +558,198 @@
     };
     const days = Math.max(0, toUtcDay(todayIso) - toUtcDay(KINGDOM_START_JST) + 1);
 
-    document.getElementById("todayText").textContent = todayIso;
-    document.getElementById("elapsedDays").textContent = `${days} 日目`;
+    document.getElementById("todayText").textContent = `${todayIso} (JST)`;
+    document.getElementById("elapsedDaysNumber").textContent = days;
+
+    // 現在のフェーズ表示
+    function getPhaseText(d) {
+      if (d < 195) return "現在：第3世代後半（第4世代・新ペット解放直前！）";
+      if (d < 220) return "現在：第4世代環境（戦争学園解放に向けて火晶準備）";
+      if (d < 280) return "現在：第4世代＆戦争学園（T11兵士研究フェーズ）";
+      if (d < 330) return "現在：第5世代環境（ヘクター・ノラ・グウェン期）";
+      if (d < 365) return "現在：火晶Lv.6〜8環境（第6世代準備期）";
+      return "現在：第6世代以降の長期サーバー環境";
+    }
+    document.getElementById("phaseLabel").textContent = getPhaseText(days);
+
+    // =========================================================
+    // 2. 今後の大型解放スケジュールデータ
+    // =========================================================
+    const MILESTONES = [
+      {
+        id: "gen4",
+        dayStart: 195,
+        dayRangeText: "約 195〜200日目",
+        title: "第4世代 英雄 ＆ 第4世代ペット 解放",
+        desc: "ダイヤ温存の本番！ラッキールーレットで弓「リオン」が登場し、ペットは「ホラアナライオン」「雪猿」が解放されます（前のペット「ユキヒョウ」を育てておくとスムーズです）。",
+        heroes: [
+          { id: "ahmose", name: "アクモス", role: "🛡 盾兵｜防衛・闘技場最強クラス", fallback: "アク" },
+          { id: "reina",  name: "レイナ",   role: "⚔ 槍兵｜集結火力・探索万能", fallback: "レイ" },
+          { id: "lynn",   name: "リオン",   role: "🏹 弓兵｜ラッキールーレット枠", fallback: "リオ" }
+        ],
+        pets: [
+          { icon: "🦁", name: "ホラアナライオン", role: "部隊攻撃＆殺傷力UP（第4世代）" },
+          { icon: "🦍", name: "雪猿",             role: "部隊攻撃＆出征兵士数UP（要ライオン育成）" }
+        ],
+        shortSummary: "英雄：アクモス・レイナ・リオン ／ ペット：ホラアナライオン・雪猿"
+      },
+      {
+        id: "war-academy",
+        dayStart: 220,
+        dayRangeText: "約 220日目",
+        title: "戦争学園 ＆ T11「烈日兵士」解放",
+        desc: "大溶鉱炉の火晶化に加えて「火晶微粒子」を使う専門研究が解放されます。上位兵種（T11）への足掛かりとなるため、火晶・資源・加速の計画が重要になります。",
+        heroes: [],
+        pets: [
+          { icon: "🎓", name: "戦争学園", role: "火晶を微粒子に変換して上位研究" },
+          { icon: "☀️", name: "T11 烈日兵士", role: "最上位ティア兵士の研究解放" }
+        ],
+        shortSummary: "火晶微粒子を使った研究施設＆T11烈日兵士が解放"
+      },
+      {
+        id: "gen5",
+        dayStart: 280,
+        dayRangeText: "約 280日目",
+        title: "第5世代 英雄 ＆ 第5世代ペット 解放",
+        desc: "無〜微課金帯の大本命であるルーレット盾「ヘクター」が登場する大型世代交代です。ペットもさらに上位の2体が追加されます。",
+        heroes: [
+          { id: "hector", name: "ヘクター", role: "🛡 盾兵｜ラッキールーレット枠（超重要）", fallback: "ヘク" },
+          { id: "norah",  name: "ノラ",     role: "⚔ 槍兵｜範囲火力＆防衛適正", fallback: "ノラ" },
+          { id: "gwen",   name: "グウェン", role: "🏹 弓兵｜集結＆探索の超火力弓", fallback: "グウ" }
+        ],
+        pets: [
+          { icon: "🦏", name: "エラスモテリウム", role: "部隊耐久・防衛系バフ（第5世代）" },
+          { icon: "🐯", name: "サーベルタイガー", role: "部隊攻撃・殺傷系バフ（第5世代）" }
+        ],
+        shortSummary: "英雄：ヘクター（ルーレット）・ノラ・グウェン ／ ペット2種"
+      },
+      {
+        id: "fc8",
+        dayStart: 330,
+        dayRangeText: "約 330日目",
+        title: "火晶レベル 6〜8（スーパー精錬）解放",
+        desc: "建物の火晶強化上限がFC8まで開放されます。スーパー精錬を活用して効率よく火晶を貯蓄しておくのがポイントです。",
+        heroes: [],
+        pets: [
+          { icon: "🔥", name: "火晶 Lv.6〜8", role: "主要施設のさらなる上限解放" }
+        ],
+        shortSummary: "大溶鉱炉・兵舎などの火晶Lv.6〜8上限解放"
+      },
+      {
+        id: "gen6",
+        dayStart: 365,
+        dayRangeText: "約 360〜370日目",
+        title: "第6世代 英雄 ＆ 第6世代ペット 解放",
+        desc: "1周年付近の大型世代交代。無名（盾）・レネ（槍・ルーレット）・ウェイン（弓）および、マンモス・霧氷の古猿が順次登場します。",
+        heroes: [
+          { id: "wu-ming", name: "無名",     role: "🛡 盾兵｜高耐久・被ダメ軽減", fallback: "無名" },
+          { id: "renee",   name: "レネ",     role: "⚔ 槍兵｜ラッキールーレット枠", fallback: "レネ" },
+          { id: "wayne",   name: "ウェイン", role: "🏹 弓兵｜高火力アタッカー", fallback: "ウェ" }
+        ],
+        pets: [
+          { icon: "🦣", name: "マンモス",   role: "部隊HP・耐久バフ（第6世代）" },
+          { icon: "🐒", name: "霧氷の古猿", role: "部隊攻撃・出征バフ（第6世代）" }
+        ],
+        shortSummary: "英雄：無名・レネ・ウェイン ／ ペット：マンモス・霧氷の古猿"
+      }
+    ];
+
+    function renderHeroRow(h) {
+      return `
+        <div class="entity-item">
+          <div class="entity-avatar">
+            <img
+              src="./hero-simulator/images/${h.id}.png"
+              alt="${h.name}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <span style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">${h.fallback}</span>
+          </div>
+          <div>
+            <div class="entity-name">${h.name}</div>
+            <div class="entity-meta">${h.role}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPetRow(p) {
+      return `
+        <div class="entity-item">
+          <div class="entity-avatar pet">${p.icon}</div>
+          <div>
+            <div class="entity-name">${p.name}</div>
+            <div class="entity-meta">${p.role}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 次に訪れるマイルストーン（まだ到達していない最初のもの、全部過ぎていたら最後を表示）
+    const nextIdx = MILESTONES.findIndex(m => days < m.dayStart);
+    const activeMilestone = nextIdx !== -1 ? MILESTONES[nextIdx] : MILESTONES[MILESTONES.length - 1];
+    const diffDays = activeMilestone.dayStart - days;
+    const countdownText = diffDays > 0
+      ? `あと約 ${diffDays} 日（${activeMilestone.dayRangeText}）`
+      : `解放タイミング到達中（${activeMilestone.dayRangeText}）`;
+
+    const heroBlockHtml = activeMilestone.heroes.length > 0
+      ? `
+        <div class="preview-box">
+          <h3>⚔️ 登場予定の英雄</h3>
+          <div class="entity-list">
+            ${activeMilestone.heroes.map(renderHeroRow).join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+    const petBlockHtml = activeMilestone.pets.length > 0
+      ? `
+        <div class="preview-box">
+          <h3>🐾 登場予定のペット・主要コンテンツ</h3>
+          <div class="entity-list">
+            ${activeMilestone.pets.map(renderPetRow).join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+    document.getElementById("nextUpdateContainer").innerHTML = `
+      <div class="next-card">
+        <div class="next-header">
+          <span class="next-badge">🔥 NEXT UPDATE</span>
+          <span class="countdown-pill">${countdownText}</span>
+        </div>
+        <h3 class="next-title">${activeMilestone.title}</h3>
+        <p class="next-desc">${activeMilestone.desc}</p>
+        <div class="preview-grid">
+          ${heroBlockHtml}
+          ${petBlockHtml}
+        </div>
+      </div>
+    `;
+
+    // ロードマップ一覧（それ以外の予定＆解放済み）
+    document.getElementById("roadmapContainer").innerHTML = MILESTONES.map(m => {
+      const isDone = days >= m.dayStart + 7;
+      const remain = m.dayStart - days;
+      const statusText = isDone
+        ? "解放済み ✓"
+        : remain <= 0
+          ? "まもなく / 開催中"
+          : `あと約 ${remain} 日`;
+      return `
+        <div class="roadmap-card ${isDone ? "done" : ""}">
+          <div class="roadmap-top">
+            <span class="roadmap-day">${m.dayRangeText}</span>
+            <span class="roadmap-status">${statusText}</span>
+          </div>
+          <div class="roadmap-name">${m.title}</div>
+          <div class="roadmap-detail">${m.shortSummary}</div>
+        </div>
+      `;
+    }).join("");
   </script>
 </body>
 </html>
