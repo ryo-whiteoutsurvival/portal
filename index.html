@@ -50,7 +50,7 @@
     .sub { margin: 0 0 20px; color: var(--muted); }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
     .stat {
@@ -115,10 +115,6 @@
           <div class="stat-value" id="elapsedDays">-- 日目</div>
         </div>
         <div class="stat">
-          <div class="stat-label">基準日</div>
-          <div class="stat-value" style="color:#f8fafc;font-size:18px;" id="startDateText">未設定</div>
-        </div>
-        <div class="stat">
           <div class="stat-label">現在の日時</div>
           <div class="stat-value" style="color:#f8fafc;font-size:18px;" id="todayText">--</div>
         </div>
@@ -144,13 +140,13 @@
     </section>
 
     <div class="note">
-      ※ 非営利・限定共有用ページです。王国経過日数はコード内の <code>KINGDOM_START_JST</code> を実際の開始日に書き換えると自動計算されます。
+      ※ 非営利・限定共有用ページです。王国経過日数はJST基準で自動更新されます。
     </div>
   </div>
 
   <script>
-    // 4499王国の開始日（YYYY-MM-DD）を必要に応じて変更してください
-    const KINGDOM_START_JST = "2025-01-01";
+    // 2026-06-28 03:24 (UTC) = 2026-06-28 12:24 (JST) 基準で 2026-12-28 (JST) に 184 日目
+    const KINGDOM_START_JST = "2026-06-28";
 
     const fmt = new Intl.DateTimeFormat("ja-JP", {
       timeZone: "Asia/Tokyo",
@@ -170,7 +166,6 @@
     };
     const days = Math.max(0, toUtcDay(todayIso) - toUtcDay(KINGDOM_START_JST) + 1);
 
-    document.getElementById("startDateText").textContent = KINGDOM_START_JST;
     document.getElementById("todayText").textContent = todayIso;
     document.getElementById("elapsedDays").textContent = `${days} 日目`;
   </script>
