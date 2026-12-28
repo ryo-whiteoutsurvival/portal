@@ -39,7 +39,6 @@
       background: linear-gradient(180deg, #0b1322 0%, #0f172a 40%, #0b1120 100%);
       min-height: 100vh;
     }
-    /* カスタムスクロールバー */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -54,7 +53,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
-    /* スライダーのスタイリング */
     input[type=range]::-webkit-slider-thumb {
       -webkit-appearance: none;
       height: 16px;
@@ -73,7 +71,6 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
-          <!-- 雪結晶アイコン -->
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3"/>
           </svg>
@@ -81,7 +78,7 @@
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
             英雄育成シミュレーター
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">プロトタイプ</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">v1.0</span>
           </h1>
           <p class="text-xs text-slate-400">ブラウザ自動保存（サーバー不要・第1〜第4世代対応）</p>
         </div>
@@ -114,10 +111,10 @@
 
   <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
 
-    <!-- サマリー & 簡易診断パネル -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <!-- サマリー & 精密診断パネル -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- 総戦力・平均星数カード -->
-      <div class="bg-slate-800/60 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between">
+      <div class="lg:col-span-4 bg-slate-800/60 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between">
         <div>
           <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-300 mb-3 flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
@@ -135,57 +132,115 @@
               <div class="text-xs text-amber-300 mt-1">平均 ★ <span id="summary-rally-star">0.0</span></div>
             </div>
           </div>
+
+          <!-- 推定遠征バフ合計 -->
+          <div class="mt-3 bg-slate-900/60 rounded-xl p-3 border border-slate-700/50 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-400">集結3体の推定遠征バフ平均</div>
+              <div class="text-[10px] text-slate-500">世代基礎ステ＋星段階からの概算値</div>
+            </div>
+            <div class="text-right">
+              <span id="summary-avg-stat" class="text-base font-bold text-sky-300">+0%</span>
+            </div>
+          </div>
         </div>
         <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">
-          ※ 装備やスキルレベルは省き、「星段階」と「大まかな戦力」だけでサクッと管理できます。
+          ※ 公式の世代別基礎ステータス（+140%〜+370%）・スキル傾向・専用装備適正をもとに診断します。
         </p>
       </div>
 
-      <!-- 弱点診断＆王国アドバイス -->
-      <div class="lg:col-span-2 bg-gradient-to-br from-slate-800/80 to-sky-950/40 backdrop-blur border border-sky-500/30 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between">
+      <!-- 精密診断＆育成アドバイス -->
+      <div class="lg:col-span-8 bg-gradient-to-br from-slate-800/80 to-sky-950/40 backdrop-blur border border-sky-500/30 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between gap-4">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
+          <!-- タイトル＆診断バッジ -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              弱点チェック ＆ 第4世代アドバイス
+              戦力・スキル詳細診断
             </h2>
-            <span id="weakness-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
-              診断中...
-            </span>
+            <div class="flex items-center gap-2">
+              <span id="formation-style-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                解析中...
+              </span>
+              <span id="weakness-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                診断中...
+              </span>
+            </div>
           </div>
 
-          <div id="weakness-message" class="text-sm text-slate-100 leading-relaxed mt-2">
+          <!-- 1クリック切替コントロール -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/60">
+            <!-- 目的タブ -->
+            <div class="inline-flex flex-wrap gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-700/70" role="group" aria-label="診断目的">
+              <button type="button" data-diag-mode="balanced" class="diag-mode-btn text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">
+                ⚖️ 総合バランス
+              </button>
+              <button type="button" data-diag-mode="bear" class="diag-mode-btn text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">
+                🐻 熊狩り・集結
+              </button>
+              <button type="button" data-diag-mode="defense" class="diag-mode-btn text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">
+                🛡️ 防衛・駐屯
+              </button>
+            </div>
+
+            <!-- 課金・役割スタイル -->
+            <div class="inline-flex gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-700/70 self-start sm:self-auto" role="group" aria-label="育成スタイル">
+              <button type="button" data-diag-tier="f2p" class="diag-tier-btn text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">
+                💎 無〜微課金
+              </button>
+              <button type="button" data-diag-tier="whale" class="diag-tier-btn text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">
+                👑 中〜重課金
+              </button>
+            </div>
+          </div>
+
+          <!-- 診断メッセージ出力エリア（4段構成） -->
+          <div id="weakness-message" class="space-y-2.5 text-xs sm:text-sm text-slate-100 leading-relaxed">
             <!-- JSで自動生成 -->
           </div>
         </div>
 
-        <!-- 兵種ごとのバランスバー -->
-        <div class="grid grid-cols-3 gap-3 mt-4">
-          <div id="bar-card-shield" class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-700/60 transition">
-            <div class="flex justify-between text-xs mb-1">
+        <!-- 兵種ごとの実効パワー＆ステータスバー -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <div id="bar-card-shield" class="bg-slate-900/75 rounded-xl p-2.5 border border-slate-700/60 transition">
+            <div class="flex justify-between items-center text-xs mb-1">
               <span class="font-semibold text-blue-300">🛡 盾兵</span>
-              <span class="text-amber-300 font-medium" id="bar-star-shield">★ 0.0</span>
+              <span class="text-amber-300 font-semibold" id="bar-star-shield">★ 0.0</span>
             </div>
-            <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mb-1.5">
               <div id="bar-fill-shield" class="h-full bg-blue-400 transition-all duration-300" style="width: 0%"></div>
             </div>
-          </div>
-          <div id="bar-card-lancer" class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-700/60 transition">
-            <div class="flex justify-between text-xs mb-1">
-              <span class="font-semibold text-emerald-300">⚔ 槍兵</span>
-              <span class="text-amber-300 font-medium" id="bar-star-lancer">★ 0.0</span>
+            <div class="flex justify-between items-center text-[10px] text-slate-400">
+              <span id="bar-stat-shield">推定 +0%</span>
+              <span id="bar-skill-shield">-</span>
             </div>
-            <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+          </div>
+
+          <div id="bar-card-lancer" class="bg-slate-900/75 rounded-xl p-2.5 border border-slate-700/60 transition">
+            <div class="flex justify-between items-center text-xs mb-1">
+              <span class="font-semibold text-emerald-300">⚔ 槍兵</span>
+              <span class="text-amber-300 font-semibold" id="bar-star-lancer">★ 0.0</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mb-1.5">
               <div id="bar-fill-lancer" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
             </div>
-          </div>
-          <div id="bar-card-marksman" class="bg-slate-900/70 rounded-xl p-2.5 border border-slate-700/60 transition">
-            <div class="flex justify-between text-xs mb-1">
-              <span class="font-semibold text-rose-300">🏹 弓兵</span>
-              <span class="text-amber-300 font-medium" id="bar-star-marksman">★ 0.0</span>
+            <div class="flex justify-between items-center text-[10px] text-slate-400">
+              <span id="bar-stat-lancer">推定 +0%</span>
+              <span id="bar-skill-lancer">-</span>
             </div>
-            <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+          </div>
+
+          <div id="bar-card-marksman" class="bg-slate-900/75 rounded-xl p-2.5 border border-slate-700/60 transition">
+            <div class="flex justify-between items-center text-xs mb-1">
+              <span class="font-semibold text-rose-300">🏹 弓兵</span>
+              <span class="text-amber-300 font-semibold" id="bar-star-marksman">★ 0.0</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mb-1.5">
               <div id="bar-fill-marksman" class="h-full bg-rose-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] text-slate-400">
+              <span id="bar-stat-marksman">推定 +0%</span>
+              <span id="bar-skill-marksman">-</span>
             </div>
           </div>
         </div>
@@ -258,7 +313,6 @@
               <span class="text-slate-400">現在の星</span>
               <span class="text-amber-300 font-bold" id="calc-current-display">★ 2.4</span>
             </div>
-            <!-- 31段階（0.0〜5.0の.0〜.5刻み）のインデックスで操作 -->
             <input id="calc-current-star" type="range" min="0" max="30" step="1" value="16" class="w-full accent-sky-400 mt-2">
           </div>
           <div class="bg-slate-900/70 border border-slate-700/60 rounded-xl p-3">
@@ -286,14 +340,14 @@
       </div>
     </section>
 
-    <!-- ④ 英雄アイコン画像の配置ガイド（折りたたみ） -->
+    <!-- ④ 管理者メモ：英雄アイコン画像の配置ガイド（折りたたみ） -->
     <section class="bg-slate-800/40 backdrop-blur border border-slate-700/60 rounded-2xl overflow-hidden shadow-lg">
       <button id="btn-toggle-image-guide" type="button" class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between text-left hover:bg-slate-800/70 transition">
         <div class="flex items-center gap-2">
           <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
           </svg>
-          <span class="text-xs sm:text-sm font-semibold text-slate-200">英雄アイコン画像の置き方・ファイル名一覧（クリックで開閉）</span>
+          <span class="text-xs sm:text-sm font-semibold text-slate-200">管理者メモ：英雄アイコン画像の置き方・ファイル名一覧（クリックで開閉）</span>
         </div>
         <svg id="image-guide-chevron" class="w-4 h-4 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -340,37 +394,40 @@
 
   <script>
     // =========================================================
-    // 1. 収録英雄マスターデータ（第1〜第4世代、日本語公式表記）
-    //    ※ 将来第5世代以降を追加する場合はこの配列に追記するだけ
+    // 1. 収録英雄マスターデータ（第1〜第4世代・公式ステータス＆スキルデータ込み）
+    //    maxStat: ★5時の遠征攻撃・防御バフ(%)
+    //    widget: 'rally'(集結向け) / 'defense'(防衛向け) / 'none'(SR)
+    //    joinerRole: 'attack'(集結乗り手) / 'defense'(防衛乗り手) / 'none'
+    //    bearScore / defScore / arenaScore: 1〜5段階適正
     // =========================================================
     const HERO_LIST = [
       // 第1世代
-      { id: 'jeronimo', name: 'ジェロニモ', gen: 1, type: 'shield', rarity: 'SSR', roulette: false },
-      { id: 'natalia',  name: 'ナタリア',   gen: 1, type: 'shield', rarity: 'SSR', roulette: false },
-      { id: 'molly',    name: 'ジャスミン', gen: 1, type: 'lancer', rarity: 'SSR', roulette: false },
-      { id: 'zinman',   name: 'ジンマン',   gen: 1, type: 'marksman', rarity: 'SSR', roulette: true },
-      { id: 'sergey',   name: 'セルゲイ',   gen: 1, type: 'shield', rarity: 'SR',  roulette: false },
-      { id: 'jessie',   name: 'ジェシー',   gen: 1, type: 'lancer', rarity: 'SR',  roulette: false },
-      { id: 'patrick',  name: 'パトリック', gen: 1, type: 'lancer', rarity: 'SR',  roulette: false },
-      { id: 'bahiti',   name: 'バシティ',   gen: 1, type: 'marksman', rarity: 'SR', roulette: false },
-      { id: 'jasser',   name: 'ジャセル',   gen: 1, type: 'marksman', rarity: 'SR', roulette: false },
-      { id: 'seoyoon',  name: 'ソユン',     gen: 1, type: 'marksman', rarity: 'SR', roulette: false },
-      { id: 'gina',     name: 'ジーナ',     gen: 1, type: 'marksman', rarity: 'SR', roulette: false },
+      { id: 'jeronimo', name: 'ジェロニモ', gen: 1, type: 'shield',   rarity: 'SSR', roulette: false, maxStat: 260, widget: 'rally',   joinerRole: 'attack',  bearScore: 5, defScore: 3, arenaScore: 3, note: '無条件バフ＆与ダメ+25%乗算（集結特化）' },
+      { id: 'natalia',  name: 'ナタリア',   gen: 1, type: 'shield',   rarity: 'SSR', roulette: false, maxStat: 200, widget: 'rally',   joinerRole: 'none',    bearScore: 3, defScore: 2, arenaScore: 3, note: '集結寄り盾（序盤の熊・攻撃向け）' },
+      { id: 'molly',    name: 'ジャスミン', gen: 1, type: 'lancer',   rarity: 'SSR', roulette: false, maxStat: 200, widget: 'defense', joinerRole: 'none',    bearScore: 3, defScore: 3, arenaScore: 4, note: '与ダメ+25%＆範囲凍結の万能初期SSR' },
+      { id: 'zinman',   name: 'ジンマン',   gen: 1, type: 'marksman', rarity: 'SSR', roulette: true,  maxStat: 200, widget: 'defense', joinerRole: 'none',    bearScore: 1, defScore: 2, arenaScore: 2, note: '建設バフ特化（戦闘・熊火力は控えめ）' },
+      { id: 'sergey',   name: 'セルゲイ',   gen: 1, type: 'shield',   rarity: 'SR',  roulette: false, maxStat: 140, widget: 'none',    joinerRole: 'defense', bearScore: 1, defScore: 4, arenaScore: 3, note: '防衛乗り手必須（被ダメ-20%）' },
+      { id: 'jessie',   name: 'ジェシー',   gen: 1, type: 'lancer',   rarity: 'SR',  roulette: false, maxStat: 140, widget: 'none',    joinerRole: 'attack',  bearScore: 4, defScore: 1, arenaScore: 3, note: '集結乗り手最強格（与ダメ+25%乗算）' },
+      { id: 'patrick',  name: 'パトリック', gen: 1, type: 'lancer',   rarity: 'SR',  roulette: false, maxStat: 140, widget: 'none',    joinerRole: 'defense', bearScore: 1, defScore: 4, arenaScore: 3, note: '防衛乗り手必須（部隊HP+25%）' },
+      { id: 'bahiti',   name: 'バシティ',   gen: 1, type: 'marksman', rarity: 'SR',  roulette: false, maxStat: 140, widget: 'none',    joinerRole: 'defense', bearScore: 1, defScore: 3, arenaScore: 3, note: '防衛向けSR弓（被ダメ減少系）' },
+      { id: 'jasser',   name: 'ジャセル',   gen: 1, type: 'marksman', rarity: 'SR',  roulette: false, maxStat: 140, widget: 'none',    joinerRole: 'attack',  bearScore: 4, defScore: 1, arenaScore: 2, note: '熊＆研究兼用の集結乗り手（与ダメ+25%）' },
+      { id: 'seoyoon',  name: 'ソユン',     gen: 1, type: 'marksman', rarity: 'SR',  roulette: false, maxStat: 140, widget: 'none',    joinerRole: 'attack',  bearScore: 4, defScore: 1, arenaScore: 2, note: '熊＆治療兼用の集結乗り手（攻撃+25%）' },
+      { id: 'gina',     name: 'ジーナ',     gen: 1, type: 'marksman', rarity: 'SR',  roulette: false, maxStat: 110, widget: 'none',    joinerRole: 'none',    bearScore: 1, defScore: 1, arenaScore: 2, note: '討伐・省エネ特化（対人・熊は非推奨）' },
 
       // 第2世代
-      { id: 'flint',    name: 'フリント',   gen: 2, type: 'shield', rarity: 'SSR', roulette: true },
-      { id: 'philly',   name: 'フレンダー', gen: 2, type: 'lancer', rarity: 'SSR', roulette: false },
-      { id: 'alonso',   name: 'アロンソ',   gen: 2, type: 'marksman', rarity: 'SSR', roulette: false },
+      { id: 'flint',    name: 'フリント',   gen: 2, type: 'shield',   rarity: 'SSR', roulette: true,  maxStat: 240, widget: 'defense', joinerRole: 'none',    bearScore: 3, defScore: 4, arenaScore: 4, note: 'ルーレット高コスパ防衛盾（ステ+240%）' },
+      { id: 'philly',   name: 'フレンダー', gen: 2, type: 'lancer',   rarity: 'SSR', roulette: false, maxStat: 240, widget: 'defense', joinerRole: 'attack',  bearScore: 2, defScore: 4, arenaScore: 4, note: '防衛・耐久特化＆回復持ち（ステ+240%）' },
+      { id: 'alonso',   name: 'アロンソ',   gen: 2, type: 'marksman', rarity: 'SSR', roulette: false, maxStat: 240, widget: 'rally',   joinerRole: 'none',    bearScore: 5, defScore: 3, arenaScore: 5, note: '集結＆闘技場の超火力弓（ステ+240%）' },
 
       // 第3世代
-      { id: 'logan',    name: 'ローガン',   gen: 3, type: 'shield', rarity: 'SSR', roulette: false },
-      { id: 'mia',      name: 'ミア',       gen: 3, type: 'lancer', rarity: 'SSR', roulette: true },
-      { id: 'greg',     name: 'グレッグ',   gen: 3, type: 'marksman', rarity: 'SSR', roulette: false },
+      { id: 'logan',    name: 'ローガン',   gen: 3, type: 'shield',   rarity: 'SSR', roulette: false, maxStat: 290, widget: 'defense', joinerRole: 'none',    bearScore: 2, defScore: 5, arenaScore: 4, note: '鉄壁の防衛・駐屯盾（ステ+290%）' },
+      { id: 'mia',      name: 'ミア',       gen: 3, type: 'lancer',   rarity: 'SSR', roulette: true,  maxStat: 290, widget: 'rally',   joinerRole: 'none',    bearScore: 5, defScore: 3, arenaScore: 4, note: '熊狩り最強クラスの集結槍（ステ+290%）' },
+      { id: 'greg',     name: 'グレッグ',   gen: 3, type: 'marksman', rarity: 'SSR', roulette: false, maxStat: 290, widget: 'rally',   joinerRole: 'none',    bearScore: 4, defScore: 3, arenaScore: 5, note: '集結＆闘技場CC特化弓（ステ+290%）' },
 
       // 第4世代
-      { id: 'ahmose',   name: 'アクモス',   gen: 4, type: 'shield', rarity: 'SSR', roulette: false },
-      { id: 'reina',    name: 'レイナ',     gen: 4, type: 'lancer', rarity: 'SSR', roulette: false },
-      { id: 'lynn',     name: 'リオン',     gen: 4, type: 'marksman', rarity: 'SSR', roulette: true },
+      { id: 'ahmose',   name: 'アクモス',   gen: 4, type: 'shield',   rarity: 'SSR', roulette: false, maxStat: 370, widget: 'defense', joinerRole: 'none',    bearScore: 3, defScore: 5, arenaScore: 5, note: '防衛・闘技場最強盾（ステ+370%）' },
+      { id: 'reina',    name: 'レイナ',     gen: 4, type: 'lancer',   rarity: 'SSR', roulette: false, maxStat: 370, widget: 'rally',   joinerRole: 'none',    bearScore: 5, defScore: 4, arenaScore: 5, note: '第4世代最強の集結＆探索槍（ステ+370%）' },
+      { id: 'lynn',     name: 'リオン',     gen: 4, type: 'marksman', rarity: 'SSR', roulette: true,  maxStat: 370, widget: 'defense', joinerRole: 'none',    bearScore: 3, defScore: 5, arenaScore: 4, note: '第4世代ルーレット防衛弓（ステ+370%）' },
     ];
 
     const TYPE_META = {
@@ -379,7 +436,6 @@
       marksman: { label: '弓兵', icon: '🏹', color: 'rose',    textClass: 'text-rose-300',    badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-400/30' },
     };
 
-    // 星段階の有効リスト（1星あたり6分割：.0〜.5、星5.0まで全31段階）
     const STAR_VALUES = [];
     for (let s = 0; s < 5; s++) {
       for (let sub = 0; sub <= 5; sub++) {
@@ -390,7 +446,6 @@
 
     const STORAGE_KEY = 'wos_4499_hero_sim_v1';
 
-    // 初期サンプルデータ
     const DEFAULT_STATE = {
       explore: [
         { heroId: 'logan',  star: 3.4, power: 185 },
@@ -403,11 +458,13 @@
         shield:   { heroId: 'logan', star: 3.4, power: 185 },
         lancer:   { heroId: 'mia',   star: 4.2, power: 245 },
         marksman: { heroId: 'greg',  star: 2.4, power: 140 },
+      },
+      options: {
+        mode: 'balanced', // 'balanced' | 'bear' | 'defense'
+        tier: 'f2p'       // 'f2p' | 'whale'
       }
     };
 
-    // 星ランクごとの必要欠片数（ホワサバ基準）
-    // 0→1: 10, 1→2: 40, 2→3: 115, 3→4: 300, 4→5: 600
     const SHARD_STEPS = [0, 10, 40, 115, 300, 600];
 
     let appState = loadState();
@@ -427,6 +484,18 @@
       return Number((base + sub / 10).toFixed(1));
     }
 
+    function ensureOptions(stateObj) {
+      if (!stateObj.options || typeof stateObj.options !== 'object') {
+        stateObj.options = { mode: 'balanced', tier: 'f2p' };
+      }
+      if (!['balanced', 'bear', 'defense'].includes(stateObj.options.mode)) {
+        stateObj.options.mode = 'balanced';
+      }
+      if (!['f2p', 'whale'].includes(stateObj.options.tier)) {
+        stateObj.options.tier = 'f2p';
+      }
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -437,6 +506,7 @@
           ['shield', 'lancer', 'marksman'].forEach(t => {
             if (parsed.rally[t]) parsed.rally[t].star = normalizeStar(parsed.rally[t].star);
           });
+          ensureOptions(parsed);
           return parsed;
         }
       } catch (e) {
@@ -515,9 +585,6 @@
       }).join('');
     }
 
-    /**
-     * 英雄アイコンHTMLを生成（images/${hero.id}.png を優先表示、未配置時はバッジ表示）
-     */
     function renderHeroAvatar(hero, sizeClass = 'w-24 h-24') {
       const meta = TYPE_META[hero.type];
       const frameColor = hero.rarity === 'SSR'
@@ -541,7 +608,72 @@
     }
 
     // =========================================================
-    // 3. UIレンダリング
+    // 3. 英雄ごとの実効評価エンジン（公式ステ＋スキル＋目的別）
+    // =========================================================
+    function evaluateRallySlot(hero, star, power, mode) {
+      // ★段階に応じた遠征バフ概算（★5でmaxStat%、★0で20%相当から成長）
+      const starProgress = Math.max(0, Math.min(5, Number(star) || 0)) / 5;
+      const estStat = Math.round(hero.maxStat * (0.2 + 0.8 * starProgress));
+
+      // ★4.0未満は遠征スキルLv5未解放のためペナルティ
+      let skillFactor = 1.0;
+      if (star < 3.0) skillFactor = 0.65;
+      else if (star < 4.0) skillFactor = 0.82;
+
+      // 目的別のスキル＆専用装備適正係数
+      let roleScore = 3.0;
+      if (mode === 'bear') {
+        roleScore = hero.bearScore + (hero.widget === 'rally' ? 0.6 : 0);
+      } else if (mode === 'defense') {
+        roleScore = hero.defScore + (hero.widget === 'defense' ? 0.6 : 0);
+      } else {
+        roleScore = (hero.bearScore + hero.defScore) / 2;
+      }
+
+      // 総合スコア（世代基礎ステ × スキル解放補正 × 目的適正）
+      // 基準参考値：第4世代★4.5〜5.0適性キャラで 400〜550点前後
+      const roleMultiplier = 0.72 + (roleScore / 5) * 0.45;
+      const effectiveScore = estStat * skillFactor * roleMultiplier + (Math.min(power, 600) * 0.03);
+
+      // 0〜100%のバー表示幅（第4世代★5・適性5の480点相当を100%とする）
+      const barPercent = Math.min(100, Math.max(8, Math.round((effectiveScore / 460) * 100)));
+
+      return {
+        hero,
+        star,
+        power,
+        estStat,
+        skillMaxed: star >= 4.0,
+        roleScore,
+        effectiveScore,
+        barPercent
+      };
+    }
+
+    function renderDiagnosticControls() {
+      const { mode, tier } = appState.options;
+
+      document.querySelectorAll('.diag-mode-btn').forEach(btn => {
+        const active = btn.dataset.diagMode === mode;
+        btn.className = `diag-mode-btn text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg transition ${
+          active
+            ? 'bg-sky-600 text-white shadow'
+            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+        }`;
+      });
+
+      document.querySelectorAll('.diag-tier-btn').forEach(btn => {
+        const active = btn.dataset.diagTier === tier;
+        btn.className = `diag-tier-btn text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg transition ${
+          active
+            ? 'bg-amber-500 text-slate-950 shadow'
+            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+        }`;
+      });
+    }
+
+    // =========================================================
+    // 4. UIレンダリング
     // =========================================================
     function renderExploreSlots() {
       const container = document.getElementById('explore-slots');
@@ -560,7 +692,6 @@
               </span>
             </div>
 
-            <!-- 大きめアイコン中央配置 -->
             <div class="flex flex-col items-center text-center pt-1 pb-1 gap-2">
               <div class="relative">
                 ${renderHeroAvatar(hero, 'w-24 h-24')}
@@ -623,6 +754,11 @@
         const rarityBadgeClass = hero.rarity === 'SSR'
           ? 'bg-amber-400 text-slate-950 border-amber-200'
           : 'bg-violet-500 text-white border-violet-200';
+        const widgetLabel = hero.widget === 'rally'
+          ? '⚔ 集結専用装備'
+          : hero.widget === 'defense'
+            ? '🛡 防衛専用装備'
+            : 'SR（専用装備なし）';
         return `
           <div id="rally-card-${type}" class="bg-slate-900/75 border border-slate-700/70 rounded-xl p-4 flex flex-col gap-3 transition">
             <div class="flex items-center justify-between">
@@ -645,8 +781,8 @@
                 <select data-rally-type="${type}" data-field="heroId" class="w-full bg-slate-800 text-sm font-medium text-white rounded-lg px-2.5 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
                   ${buildHeroOptions(slot.heroId, type)}
                 </select>
-                <div class="text-[11px] text-slate-400">
-                  <code class="text-sky-300/90">images/${hero.id}.png</code>
+                <div class="text-[10px] text-slate-400 truncate" title="${hero.note}">
+                  最大バフ+${hero.maxStat}% ／ ${widgetLabel}
                 </div>
               </div>
             </div>
@@ -705,64 +841,221 @@
     }
 
     function updateSummaryAndDiagnosis() {
+      const { mode, tier } = appState.options;
+
+      // 探索5体合計・平均
       const expPower = appState.explore.reduce((sum, s) => sum + (Number(s.power) || 0), 0);
       const expStarAvg = appState.explore.reduce((sum, s) => sum + (Number(s.star) || 0), 0) / 5;
 
+      // 集結3体合計・平均・個別評価
       const rTypes = ['shield', 'lancer', 'marksman'];
       const ralPower = rTypes.reduce((sum, t) => sum + (Number(appState.rally[t].power) || 0), 0);
       const ralStarAvg = rTypes.reduce((sum, t) => sum + (Number(appState.rally[t].star) || 0), 0) / 3;
+
+      const evals = {};
+      let statSum = 0;
+      rTypes.forEach(t => {
+        const slot = appState.rally[t];
+        const hero = getHeroById(slot.heroId);
+        evals[t] = evaluateRallySlot(hero, Number(slot.star) || 0, Number(slot.power) || 0, mode);
+        statSum += evals[t].estStat;
+      });
+      const avgStat = Math.round(statSum / 3);
 
       document.getElementById('summary-explore-power').textContent = expPower.toLocaleString();
       document.getElementById('summary-explore-star').textContent = expStarAvg.toFixed(1);
       document.getElementById('summary-rally-power').textContent = ralPower.toLocaleString();
       document.getElementById('summary-rally-star').textContent = ralStarAvg.toFixed(1);
+      document.getElementById('summary-avg-stat').textContent = `+${avgStat}%`;
 
+      // 最弱兵種を特定
       let weakestType = 'marksman';
-      let minScore = Infinity;
-
+      let minEffective = Infinity;
       rTypes.forEach(t => {
-        const star = Number(appState.rally[t].star) || 0;
-        const power = Number(appState.rally[t].power) || 0;
-        const score = star * 10000 + power;
-        if (score < minScore) {
-          minScore = score;
+        const ev = evals[t];
+        if (ev.effectiveScore < minEffective) {
+          minEffective = ev.effectiveScore;
           weakestType = t;
         }
-        document.getElementById(`bar-star-${t}`).textContent = `★ ${star.toFixed(1)}`;
-        document.getElementById(`bar-fill-${t}`).style.width = `${Math.min(100, (star / 5) * 100)}%`;
+        document.getElementById(`bar-star-${t}`).textContent = `★ ${ev.star.toFixed(1)}`;
+        document.getElementById(`bar-fill-${t}`).style.width = `${ev.barPercent}%`;
+        document.getElementById(`bar-stat-${t}`).textContent = `推定 +${ev.estStat}%`;
+        const skillEl = document.getElementById(`bar-skill-${t}`);
+        if (ev.skillMaxed) {
+          skillEl.textContent = 'スキルLv5可';
+          skillEl.className = 'text-emerald-400 font-medium';
+        } else {
+          skillEl.textContent = '★4未満(Lv4止)';
+          skillEl.className = 'text-amber-300 font-medium';
+        }
 
         const barCard = document.getElementById(`bar-card-${t}`);
         const rallyCard = document.getElementById(`rally-card-${t}`);
-        if (barCard) {
-          barCard.classList.remove('border-amber-400', 'ring-1', 'ring-amber-400/60');
-        }
-        if (rallyCard) {
-          rallyCard.classList.remove('border-amber-400/80', 'ring-1', 'ring-amber-400/40');
-        }
+        if (barCard) barCard.classList.remove('border-amber-400', 'ring-1', 'ring-amber-400/60');
+        if (rallyCard) rallyCard.classList.remove('border-amber-400/80', 'ring-1', 'ring-amber-400/40');
       });
 
-      const weakBar = document.getElementById(`bar-card-${weakestType}`);
-      const weakRally = document.getElementById(`rally-card-${weakestType}`);
-      if (weakBar) weakBar.classList.add('border-amber-400', 'ring-1', 'ring-amber-400/60');
-      if (weakRally) weakRally.classList.add('border-amber-400/80', 'ring-1', 'ring-amber-400/40');
+      // 全員完成形かどうか判定（全員★4以上 かつ 全員実効スコア260超）
+      const allHighStar = rTypes.every(t => evals[t].star >= 4.0);
+      const allStrongGen = rTypes.every(t => evals[t].hero.gen >= 3 || evals[t].hero.id === 'jeronimo' || evals[t].hero.id === 'alonso');
+      const isNearComplete = allHighStar && allStrongGen && minEffective >= 260;
 
-      const weakHero = getHeroById(appState.rally[weakestType].heroId);
-      const weakStar = Number(appState.rally[weakestType].star).toFixed(1);
-      const badge = document.getElementById('weakness-badge');
-      const msg = document.getElementById('weakness-message');
+      if (!isNearComplete) {
+        const weakBar = document.getElementById(`bar-card-${weakestType}`);
+        const weakRally = document.getElementById(`rally-card-${weakestType}`);
+        if (weakBar) weakBar.classList.add('border-amber-400', 'ring-1', 'ring-amber-400/60');
+        if (weakRally) weakRally.classList.add('border-amber-400/80', 'ring-1', 'ring-amber-400/40');
+      }
 
-      const adviceMap = {
-        marksman: `現在の集結編成では <strong class="text-rose-300">弓兵（${weakHero.name} ★${weakStar}）</strong> がボトルネックです。<br>王国はまもなく第4世代解放なので、ラッキールーレットで <strong class="text-sky-300">リオン（弓・ルーレット）</strong> を優先して★4以上を目指すのがコスパ最強です。`,
-        lancer:   `現在の集結編成では <strong class="text-emerald-300">槍兵（${weakHero.name} ★${weakStar}）</strong> がやや控えめです。<br>共通レジェンド欠片に余裕があれば、第4世代の <strong class="text-sky-300">レイナ（槍）</strong> に集中投下すると闘技場・熊狩りの両方で一気に跳ね上がります。`,
-        shield:   `現在の集結編成では <strong class="text-blue-300">盾兵（${weakHero.name} ★${weakStar}）</strong> が最も低めです。<br>第4世代のアクモスで急いで埋めるより、第5世代に控えるルーレット枠 <strong class="text-sky-300">ヘクター（盾）</strong> まで温存して一気に完凸を狙うのも有力な戦略です。`
+      // =====================================================
+      // 診断メッセージ構築（4つの観点で精密解析）
+      // =====================================================
+      const weakEv = evals[weakestType];
+      const weakTypeLabel = TYPE_META[weakestType].label;
+      const weakColorClass = TYPE_META[weakestType].textClass;
+
+      // 【第1段】優先改善ポイント
+      let priorityText = '';
+      const badgeEl = document.getElementById('weakness-badge');
+
+      if (isNearComplete) {
+        badgeEl.textContent = '弱点なし・仕上がり◎';
+        badgeEl.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        priorityText = `<span class="inline-block font-bold text-emerald-300 mr-1">✅ 完成度良好：</span> 3兵種すべて★4.0以上＆主力クラスで揃っています（平均推定バフ <strong>+${avgStat}%</strong>）。大きなボトルネックはありません！`;
+      } else {
+        badgeEl.textContent = `要強化: ${weakTypeLabel}（${weakEv.hero.name}）`;
+        badgeEl.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40';
+
+        if (weakEv.hero.id === 'gina' || weakEv.hero.id === 'zinman') {
+          priorityText = `<span class="inline-block font-bold text-amber-300 mr-1">⚠️ 優先改善（${weakTypeLabel}）：</span> <strong>${weakEv.hero.name}</strong> は内政・討伐向けのため、${mode === 'bear' ? '熊狩り・集結' : '実戦'}では火力や耐久が大きく落ちます。早めの交代が効果的です。`;
+        } else if (weakEv.hero.rarity === 'SR') {
+          const joinerTip = weakEv.hero.joinerRole === 'attack'
+            ? `（集結乗り手・左端としては超優秀なので乗り手用には残しましょう！）`
+            : weakEv.hero.joinerRole === 'defense'
+              ? `（防衛乗り手としては必須級なので駐屯用にはそのまま活かせます！）`
+              : '';
+          priorityText = `<span class="inline-block font-bold text-amber-300 mr-1">⚠️ 世代交代候補（${weakTypeLabel}）：</span> <strong>${weakEv.hero.name}（★${weakEv.star.toFixed(1)}）</strong> はSRのため基礎ステ上限が <strong>+140%</strong> で頭打ちになります。第3〜4世代SSRへ切り替えると部隊全体が一気に底上げされます${joinerTip}`;
+        } else if (!weakEv.skillMaxed) {
+          priorityText = `<span class="inline-block font-bold text-amber-300 mr-1">⚠️ スキルの壁（${weakTypeLabel}）：</span> <strong class="${weakColorClass}">${weakEv.hero.name}（★${weakEv.star.toFixed(1)}）</strong> は★4.0未満のため、<strong>遠征スキルLv5が未解放</strong>です。まずは★4.0到達が最優先になります。`;
+        } else if (mode === 'bear' && weakEv.hero.widget === 'defense' && weakEv.hero.bearScore <= 3) {
+          priorityText = `<span class="inline-block font-bold text-amber-300 mr-1">⚠️ 目的ミスマッチ（${weakTypeLabel}）：</span> <strong>${weakEv.hero.name}</strong> は防衛・耐久寄り（${weakEv.hero.note}）のため、熊狩りの集結主では火力・専用装備が噛み合いにくくなります。`;
+        } else if (mode === 'defense' && weakEv.hero.widget === 'rally' && weakEv.hero.defScore <= 3) {
+          priorityText = `<span class="inline-block font-bold text-amber-300 mr-1">⚠️ 目的ミスマッチ（${weakTypeLabel}）：</span> <strong>${weakEv.hero.name}</strong> は攻撃・集結特化のため、防衛・駐屯戦では専用装備の恩恵を受けられません。`;
+        } else if (weakEv.hero.gen <= 2 && weakEv.hero.id !== 'jeronimo') {
+          priorityText = `<span class="inline-block font-bold text-amber-300 mr-1">⚠️ 世代差（${weakTypeLabel}）：</span> <strong>${weakEv.hero.name}（第${weakEv.hero.gen}世代・上限+${weakEv.hero.maxStat}%）</strong> は優秀ですが、第4世代（+370%）と比べると基礎バフ差が開いてきています。`;
+        } else {
+          priorityText = `<span class="inline-block font-bold text-amber-300 mr-1">🔍 伸ばしどころ（${weakTypeLabel}）：</span> 3兵種の中では <strong class="${weakColorClass}">${weakEv.hero.name}（推定+${weakEv.estStat}%）</strong> が最も伸びしろがあります。`;
+        }
+      }
+
+      // 【第2段】3体の攻守・専用装備バランス診断
+      const heroes3 = rTypes.map(t => evals[t].hero);
+      const rallyWidgetCount = heroes3.filter(h => h.widget === 'rally').length;
+      const defWidgetCount = heroes3.filter(h => h.widget === 'defense').length;
+      const srCount = heroes3.filter(h => h.rarity === 'SR').length;
+
+      const styleBadgeEl = document.getElementById('formation-style-badge');
+      let synergyText = '';
+
+      if (srCount >= 2) {
+        styleBadgeEl.textContent = '育成過渡期（SR併用型）';
+        synergyText = `<span class="font-semibold text-sky-300">📊 編成バランス：</span> SRが${srCount}体入っています。まずは共通欠片やルーレットでSSRの★4.0を1体ずつ増やし、SRは「集結・防衛の乗り手（左端）」に回すのが王道です。`;
+      } else if (rallyWidgetCount >= 2) {
+        styleBadgeEl.textContent = '⚔ 集結・熊狩り特化型';
+        synergyText = `<span class="font-semibold text-sky-300">📊 編成バランス：</span> 集結向け専用装備の英雄が${rallyWidgetCount}体揃っており、<strong>熊狩りや攻撃集結で高火力を出しやすい攻め型</strong>です。防衛時はセルゲイ・パトリック等の乗り手を活用しましょう。`;
+      } else if (defWidgetCount >= 2) {
+        styleBadgeEl.textContent = '🛡 防衛・駐屯特化型';
+        synergyText = `<span class="font-semibold text-sky-300">📊 編成バランス：</span> 防衛向け専用装備の英雄が${defWidgetCount}体入っており、<strong>クレイジージョーや城・施設防衛に非常に強い鉄壁型</strong>です。熊狩り集結を出すなら火力枠（ミア・レイナ・アロンゾ等）を1体混ぜると伸びます。`;
+      } else {
+        styleBadgeEl.textContent = '⚖️ 攻守ハイブリッド型';
+        synergyText = `<span class="font-semibold text-sky-300">📊 編成バランス：</span> 攻め（集結）と守り（防衛）の要素がバランス良く混ざっています。イベントに応じて役割を切り替えやすい構成です。`;
+      }
+
+      // 【第3段】課金・役割スタイル別のネクストアクション
+      let actionText = '';
+      const hasHeroStar4 = (id) => {
+        const inRally = rTypes.some(t => evals[t].hero.id === id && evals[t].star >= 4.0);
+        const inExplore = appState.explore.some(s => s.heroId === id && s.star >= 4.0);
+        return inRally || inExplore;
       };
 
-      badge.textContent = `弱点候補: ${TYPE_META[weakestType].label}`;
-      msg.innerHTML = adviceMap[weakestType];
+      if (tier === 'f2p') {
+        // 無〜微課金：ダイヤで買えるルーレット枠（フリント・ミア・リオン）＋第4世代レイナ集中 or 第5世代温存
+        const lynnReady = hasHeroStar4('lynn');
+        const reinaReady = hasHeroStar4('reina');
+        const miaReady = hasHeroStar4('mia');
+
+        if (!lynnReady && (weakestType === 'marksman' || evals.marksman.hero.gen <= 3)) {
+          actionText = `<span class="font-semibold text-emerald-300">💎 無〜微課金プラン：</span> ダイヤを温存し、第4世代ラッキールーレットの <strong>リオン（弓・ステ+370%）を★4.0まで取る</strong> のが最もコスパ最強です。共通欠片は温存して問題ありません。`;
+        } else if (lynnReady && !reinaReady && (mode === 'bear' || weakestType === 'lancer' || !miaReady)) {
+          actionText = `<span class="font-semibold text-emerald-300">💎 無〜微課金プラン：</span> リオン★4達成済みはお見事！共通レジェンド欠片に余裕があれば <strong>レイナ（第4世代・槍）を★4</strong> にすると探索・熊の両方で大活躍します（無理なら第5世代まで温存も◎）。`;
+        } else if (lynnReady && reinaReady) {
+          actionText = `<span class="font-semibold text-emerald-300">💎 無〜微課金プラン：</span> 第4世代の要所（リオン＆レイナ）が完成しています！第5世代のルーレット盾 <strong>ヘクター</strong> と弓 <strong>グエン</strong> に備えて、ダイヤと共通欠片を貯め始めるフェーズです。`;
+        } else if (weakestType === 'shield' && evals.shield.hero.id !== 'ahmose') {
+          actionText = `<span class="font-semibold text-emerald-300">💎 無〜微課金プラン：</span> 無〜微課金で共通欠片のアクモス（盾）を追うと枯渇しやすいです。今はフリント/ローガンで繋ぎつつ、<strong>第5世代のルーレット盾ヘクター</strong> まで欠片・ダイヤを温存するのが堅実です！`;
+        } else {
+          actionText = `<span class="font-semibold text-emerald-300">💎 無〜微課金プラン：</span> SSRは「ルーレット英雄＋共通欠片1体集中」に絞り、並行して集結乗り手用の <strong>ジェシー・ジャセル・ソユン</strong>、防衛用の <strong>パトリック・セルゲイ</strong> の★4・スキルLv5を揃えると同盟への貢献度が跳ね上がります。`;
+        }
+      } else {
+        // 中〜重課金：第4世代(+370%)や役割特化(ジェロニモ・レイナ・アクモス・リオン)＋専用装備
+        if (mode === 'bear') {
+          const hasJero = evals.shield.hero.id === 'jeronimo' && evals.shield.star >= 4.0;
+          const hasReina = evals.lancer.hero.id === 'reina' && evals.lancer.star >= 4.0;
+          if (!hasReina) {
+            actionText = `<span class="font-semibold text-amber-300">👑 中〜重課金（熊・集結）：</span> 第4世代の集結特化槍 <strong>レイナ（ステ+370%・専用装備も集結用）</strong> を★5＆専用装備強化するのが最優先で熊ダメージに直結します。`;
+          } else if (!hasJero) {
+            actionText = `<span class="font-semibold text-amber-300">👑 中〜重課金（熊・集結）：</span> レイナ育成済みで強力です！さらなる熊・攻撃集結の最大火力を追うなら、無条件バフ＋乗算与ダメを持つ <strong>ジェロニモ</strong> や、専用装備が強力な <strong>アロンゾ/グレッグ</strong> の組み合わせも検討価値あり。`;
+          } else {
+            actionText = `<span class="font-semibold text-amber-300">👑 中〜重課金（熊・集結）：</span> 集結主として理想的な火力陣容です！英雄★5化とあわせて<strong>専用装備（ウィジェット）レベル</strong>を上げると倍率がさらに跳ねます。`;
+          }
+        } else if (mode === 'defense') {
+          const hasAhmose = evals.shield.hero.id === 'ahmose' && evals.shield.star >= 4.0;
+          const hasLynn = evals.marksman.hero.id === 'lynn' && evals.marksman.star >= 4.0;
+          if (!hasAhmose || !hasLynn) {
+            actionText = `<span class="font-semibold text-amber-300">👑 中〜重課金（防衛・駐屯）：</span> 駐屯戦を任される場合は、第4世代の防衛鉄壁コンビ <strong>アクモス（盾）＋リオン（弓）</strong> の★5＆専用装備強化を優先すると、基礎バフ+370%の差で圧倒的に耐えられます。`;
+          } else {
+            actionText = `<span class="font-semibold text-amber-300">👑 中〜重課金（防衛・駐屯）：</span> アクモス＋リオンの第4世代防衛軸が完璧です！槍枠の <strong>レイナ（+370%）</strong> や <strong>フレンダー（回復）</strong> の★5・専用装備を仕上げれば難攻不落の駐屯部隊になります。`;
+          }
+        } else {
+          const gen4Count = rTypes.filter(t => evals[t].hero.gen === 4 && evals[t].star >= 4.0).length;
+          if (gen4Count < 2) {
+            actionText = `<span class="font-semibold text-amber-300">👑 中〜重課金プラン：</span> 第4世代は基礎ステが+370%（第3世代比+80%）と頭一つ抜けています。まずは <strong>レイナ（槍）・アクモス（盾）・リオン（弓）</strong> から主力2〜3体を★4.5〜5.0に引き上げましょう。`;
+          } else {
+            actionText = `<span class="font-semibold text-amber-300">👑 中〜重課金プラン：</span> 第4世代主力がしっかり育っています！★5完凸と<strong>専用装備強化</strong>で仕上げつつ、次の第5世代（ヘクター・ノラ・グエン）即完凸の準備を進めましょう。`;
+          }
+        }
+      }
+
+      // 【第4段】探索5体（闘技場）ワンポイントチェック
+      const expHeroes = appState.explore.map(s => ({ ...s, hero: getHeroById(s.heroId) }));
+      const expShields = expHeroes.filter(x => x.hero.type === 'shield').length;
+      const nonArenaList = expHeroes.filter(x => x.hero.arenaScore <= 2).map(x => x.hero.name);
+      const halfBuiltGen4 = expHeroes.filter(x => x.hero.gen === 4 && x.star > 0 && x.star < 3.5).length;
+
+      let arenaText = '';
+      if (expShields <= 1) {
+        arenaText = `<span class="font-semibold text-violet-300">🏟 探索・闘技場メモ：</span> 探索5体の盾兵が${expShields}体です。前衛に盾兵を<strong>2体</strong>置くと後衛（弓・槍）が落ちにくくなります。`;
+      } else if (nonArenaList.length > 0) {
+        arenaText = `<span class="font-semibold text-violet-300">🏟 探索・闘技場メモ：</span> 探索5体に <strong>${nonArenaList.join('・')}</strong> が入っています（遠征・内政寄り）。闘技場では範囲攻撃やCC持ち（アロンソ・グレッグ・レイナ・ミア等）にすると勝率が上がります。`;
+      } else if (tier === 'f2p' && halfBuiltGen4 >= 3) {
+        arenaText = `<span class="font-semibold text-violet-300">🏟 探索・闘技場メモ：</span> 第4世代を3体同時に★3.5未満で育成中です。共通欠片が分散しやすいので、1体ずつ★4.0完成を優先するのがおすすめです。`;
+      } else {
+        const avgArena = (expHeroes.reduce((s, x) => s + x.hero.arenaScore, 0) / 5).toFixed(1);
+        arenaText = `<span class="font-semibold text-violet-300">🏟 探索・闘技場メモ：</span> 前衛盾${expShields}体の安定したバランス編成です（闘技場適性スコア平均 <strong>${avgArena} / 5.0</strong>）。`;
+      }
+
+      document.getElementById('weakness-message').innerHTML = `
+        <div class="bg-slate-900/65 border border-slate-700/60 rounded-xl p-2.5">${priorityText}</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="bg-slate-900/50 border border-slate-700/50 rounded-xl p-2.5">${synergyText}</div>
+          <div class="bg-slate-900/50 border border-slate-700/50 rounded-xl p-2.5">${actionText}</div>
+        </div>
+        <div class="bg-slate-900/40 border border-slate-700/40 rounded-xl px-2.5 py-2 text-[11px] sm:text-xs text-slate-300">${arenaText}</div>
+      `;
     }
 
     // =========================================================
-    // 4. 必要欠片計算機
+    // 5. 必要欠片計算機
     // =========================================================
     function initShardCalculator() {
       const heroSelect = document.getElementById('calc-hero');
@@ -806,8 +1099,28 @@
     }
 
     // =========================================================
-    // 5. ボタンイベント（一括反映・バックアップ・復元・リセット）
+    // 6. ボタンイベント（切替・一括反映・バックアップ・復元・リセット）
     // =========================================================
+    function initDiagnosticSwitches() {
+      document.querySelectorAll('.diag-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.options.mode = btn.dataset.diagMode;
+          saveState();
+          renderDiagnosticControls();
+          updateSummaryAndDiagnosis();
+        });
+      });
+
+      document.querySelectorAll('.diag-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.options.tier = btn.dataset.diagTier;
+          saveState();
+          renderDiagnosticControls();
+          updateSummaryAndDiagnosis();
+        });
+      });
+    }
+
     function initImageGuide() {
       const toggleBtn = document.getElementById('btn-toggle-image-guide');
       const bodyEl = document.getElementById('image-guide-body');
@@ -856,9 +1169,7 @@
           showToast('保存データをクリップボードにコピーしました');
           return;
         }
-      } catch (e) {
-        // フォールバック実行へ
-      }
+      } catch (e) {}
       const ta = document.createElement('textarea');
       ta.value = jsonText;
       ta.style.position = 'fixed';
@@ -895,8 +1206,10 @@
         ['shield', 'lancer', 'marksman'].forEach(t => {
           if (parsed.rally[t]) parsed.rally[t].star = normalizeStar(parsed.rally[t].star);
         });
+        ensureOptions(parsed);
         appState = parsed;
         saveState();
+        renderDiagnosticControls();
         renderExploreSlots();
         renderRallySlots();
         updateSummaryAndDiagnosis();
@@ -910,6 +1223,7 @@
     document.getElementById('btn-reset').addEventListener('click', () => {
       appState = structuredClone(DEFAULT_STATE);
       saveState();
+      renderDiagnosticControls();
       renderExploreSlots();
       renderRallySlots();
       updateSummaryAndDiagnosis();
@@ -918,6 +1232,8 @@
 
     // 初期化実行
     window.addEventListener('DOMContentLoaded', () => {
+      initDiagnosticSwitches();
+      renderDiagnosticControls();
       renderExploreSlots();
       renderRallySlots();
       updateSummaryAndDiagnosis();
