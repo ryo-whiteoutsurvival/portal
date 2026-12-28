@@ -314,7 +314,7 @@
 
     /* 主役級・英雄ショーケース（3枚横並び） */
     .showcase-block {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .showcase-label {
       font-size: 12px;
@@ -432,47 +432,62 @@
       line-height: 1.45;
     }
 
-    /* ペット・施設ボックス */
+    /* ペット・施設ボックス（画像対応・76px大きめ表示） */
     .pet-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
     }
     .pet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
     }
     .pet-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 10px 12px;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 14px;
+      padding: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .pet-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(52, 211, 153, 0.65);
     }
     .pet-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
-      border: 1.5px solid rgba(52, 211, 153, 0.65);
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), #0f172a);
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      border: 2px solid rgba(52, 211, 153, 0.7);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), #0f172a);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 32px;
       flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(52, 211, 153, 0.15);
+    }
+    .pet-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .pet-name {
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #f8fafc;
+      margin-bottom: 3px;
     }
     .pet-meta {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
+      line-height: 1.45;
     }
 
     /* 今後のロードマップ一覧 */
@@ -535,10 +550,7 @@
       .day-number { font-size: 50px; }
       h1 { font-size: 24px; }
       .next-card { padding: 18px 16px; }
-      /* スマホ時は横型カードにして88pxの大きい顔＋右テキストで見やすく */
-      .hero-showcase-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-showcase-grid { grid-template-columns: 1fr; }
       .hero-spotlight-card {
         flex-direction: row;
         text-align: left;
@@ -552,6 +564,10 @@
       }
       .hero-info {
         align-items: flex-start;
+      }
+      .pet-avatar {
+        width: 68px;
+        height: 68px;
       }
     }
   </style>
@@ -625,7 +641,7 @@
     <!-- 次に来る大型アップデート -->
     <div class="section-title">
       <span>❄️ 次に来る英雄・ペット・施設</span>
-      <span class="sub-cap">サーバー経過日数からの目安（前後する場合があります）</span>
+      <span class="sub-cap">サーバー経過日数からの予定・目安</span>
     </div>
     <section id="nextUpdateContainer">
       <!-- JSで自動生成 -->
@@ -637,7 +653,7 @@
     </section>
 
     <div class="note">
-      ※ 非営利・限定共有用のファンポータルです。王国経過日数はJST基準で毎日自動更新されます。今後の解放日数は他サーバー実績をもとにした目安のため、1〜2週間前後する場合があります。
+      ※ 非営利・限定共有用のファンポータルです。王国経過日数はJST基準で毎日自動更新されます。今後の解放日数は目安のため前後する場合があります。
     </div>
   </div>
 
@@ -669,8 +685,8 @@
     document.getElementById("elapsedDaysNumber").textContent = days;
 
     function getPhaseText(d) {
-      if (d < 195) return "現在：第3世代後半（第4世代・新ペット解放直前！）";
-      if (d < 220) return "現在：第4世代環境（戦争学園解放に向けて火晶準備）";
+      if (d < 200) return "現在：第3世代後半（200日目の第4世代＆新ペット解放直前！）";
+      if (d < 220) return "現在：第4世代＆エラスモ・サーベル期（戦争学園に向けて火晶準備）";
       if (d < 280) return "現在：第4世代＆戦争学園（T11兵士研究フェーズ）";
       if (d < 330) return "現在：第5世代環境（ヘクター・ノラ・グウェン期）";
       if (d < 365) return "現在：火晶Lv.6〜8環境（第6世代準備期）";
@@ -684,20 +700,20 @@
     const MILESTONES = [
       {
         id: "gen4",
-        dayStart: 195,
-        dayRangeText: "約 195〜200日目",
-        title: "第4世代 英雄 ＆ 第4世代ペット 解放",
-        desc: "ダイヤ温存の本番！ラッキールーレットで弓「リオン」が登場し、ペットは「ホラアナライオン」「雪猿」が解放されます（前のペット「ユキヒョウ」を育てておくとスムーズです）。",
+        dayStart: 200,
+        dayRangeText: "200日目",
+        title: "第4世代 英雄 ＆ 新ペット 解放",
+        desc: "ダイヤ温存の本番！ラッキールーレットで弓「リオン」が登場し、ペットはホラアナライオン・ユキヒョウに続いて「エラスモテリウム」「サーベルタイガー」が解禁されます。",
         heroes: [
           { id: "ahmos", name: "アクモス", typeLabel: "🛡 盾兵", roulette: false, role: "防衛・闘技場最強クラス（最大+370%）", fallback: "アク" },
           { id: "reina", name: "レイナ",   typeLabel: "⚔ 槍兵", roulette: false, role: "集結火力・探索の万能エース（最大+370%）", fallback: "レイ" },
           { id: "lynn",  name: "リオン",   typeLabel: "🏹 弓兵", roulette: true,  role: "ダイヤで狙える主力弓（最大+370%）", fallback: "リオ" }
         ],
         pets: [
-          { icon: "🦁", name: "ホラアナライオン", role: "部隊攻撃＆殺傷力UP（第4世代）" },
-          { icon: "🦍", name: "雪猿",             role: "部隊攻撃＆出征兵士数UP（要ライオン育成）" }
+          { id: "elasmotherium", icon: "🦏", name: "エラスモテリウム", role: "部隊耐久・防衛系バフ（200日目解禁）" },
+          { id: "sabertooth",    icon: "🐯", name: "サーベルタイガー", role: "部隊攻撃・殺傷系バフ（200日目解禁）" }
         ],
-        shortSummary: "英雄：アクモス・レイナ・リオン ／ ペット：ホラアナライオン・雪猿"
+        shortSummary: "英雄：アクモス・レイナ・リオン ／ ペット：エラスモテリウム・サーベルタイガー"
       },
       {
         id: "war-academy",
@@ -707,8 +723,8 @@
         desc: "大溶鉱炉の火晶化に加えて「火晶微粒子」を使う専門研究が解放されます。上位兵種（T11）への足掛かりとなるため、火晶・資源・加速の計画が重要になります。",
         heroes: [],
         pets: [
-          { icon: "🎓", name: "戦争学園",     role: "火晶を微粒子に変換して上位研究" },
-          { icon: "☀️", name: "T11 烈日兵士", role: "最上位ティア兵士の研究解放" }
+          { id: "", icon: "🎓", name: "戦争学園",     role: "火晶を微粒子に変換して上位研究" },
+          { id: "", icon: "☀️", name: "T11 烈日兵士", role: "最上位ティア兵士の研究解放" }
         ],
         shortSummary: "火晶微粒子を使った研究施設＆T11烈日兵士が解放"
       },
@@ -716,18 +732,15 @@
         id: "gen5",
         dayStart: 280,
         dayRangeText: "約 280日目",
-        title: "第5世代 英雄 ＆ 第5世代ペット 解放",
-        desc: "無〜微課金帯の大本命であるルーレット盾「ヘクター」が登場する大型世代交代です。ペットもさらに上位の2体が追加されます。",
+        title: "第5世代 英雄 解放",
+        desc: "無〜微課金帯の大本命であるルーレット盾「ヘクター」が登場する大型世代交代です。火力の高いグウェン・万能槍のノラも追加されます。",
         heroes: [
           { id: "hector", name: "ヘクター", typeLabel: "🛡 盾兵", roulette: true,  role: "無〜微課金大本命のルーレット盾", fallback: "ヘク" },
           { id: "norah",  name: "ノラ",     typeLabel: "⚔ 槍兵", roulette: false, role: "範囲火力＆防衛適正の高い槍", fallback: "ノラ" },
           { id: "gwen",   name: "グウェン", typeLabel: "🏹 弓兵", roulette: false, role: "集結＆探索の超火力アタッカー", fallback: "グウ" }
         ],
-        pets: [
-          { icon: "🦏", name: "エラスモテリウム", role: "部隊耐久・防衛系バフ（第5世代）" },
-          { icon: "🐯", name: "サーベルタイガー", role: "部隊攻撃・殺傷系バフ（第5世代）" }
-        ],
-        shortSummary: "英雄：ヘクター（ルーレット）・ノラ・グウェン ／ ペット2種"
+        pets: [],
+        shortSummary: "英雄：ヘクター（ルーレット）・ノラ・グウェン"
       },
       {
         id: "fc8",
@@ -737,7 +750,7 @@
         desc: "建物の火晶強化上限がFC8まで開放されます。スーパー精錬を活用して効率よく火晶を貯蓄しておくのがポイントです。",
         heroes: [],
         pets: [
-          { icon: "🔥", name: "火晶 Lv.6〜8", role: "主要施設のさらなる上限解放" }
+          { id: "", icon: "🔥", name: "火晶 Lv.6〜8", role: "主要施設のさらなる上限解放" }
         ],
         shortSummary: "大溶鉱炉・兵舎などの火晶Lv.6〜8上限解放"
       },
@@ -745,16 +758,16 @@
         id: "gen6",
         dayStart: 365,
         dayRangeText: "約 360〜370日目",
-        title: "第6世代 英雄 ＆ 第6世代ペット 解放",
-        desc: "1周年付近の大型世代交代。無名（盾）・レネ（槍・ルーレット）・ウェイン（弓）および、マンモス・霧氷の古猿が順次登場します。",
+        title: "第6世代 英雄 ＆ 次世代ペット 解放",
+        desc: "1周年付近の大型世代交代。無名（盾）・レネ（槍・ルーレット）・ウェイン（弓）および、マンモス・霧氷の古猿などが順次登場します。",
         heroes: [
           { id: "wu-ming", name: "無名",     typeLabel: "🛡 盾兵", roulette: false, role: "高耐久・被ダメ軽減の盾", fallback: "無名" },
           { id: "renee",   name: "レネ",     typeLabel: "⚔ 槍兵", roulette: true,  role: "ラッキールーレット枠の槍", fallback: "レネ" },
           { id: "wayne",   name: "ウェイン", typeLabel: "🏹 弓兵", roulette: false, role: "高火力アタッカー弓", fallback: "ウェ" }
         ],
         pets: [
-          { icon: "🦣", name: "マンモス",   role: "部隊HP・耐久バフ（第6世代）" },
-          { icon: "🐒", name: "霧氷の古猿", role: "部隊攻撃・出征バフ（第6世代）" }
+          { id: "mammoth",   icon: "🦣", name: "マンモス",   role: "部隊HP・耐久バフ" },
+          { id: "frost-ape", icon: "🐒", name: "霧氷の古猿", role: "部隊攻撃・出征バフ" }
         ],
         shortSummary: "英雄：無名・レネ・ウェイン ／ ペット：マンモス・霧氷の古猿"
       }
@@ -804,9 +817,19 @@
     }
 
     function renderPetRow(p) {
+      const avatarHtml = p.id
+        ? `
+          <img
+            src="./images/${p.id}.png"
+            alt="${p.name}"
+            onerror="handlePortalAvatarError(this, './images/${p.id}')"
+          >
+          <span style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">${p.icon}</span>
+        `
+        : `<span>${p.icon}</span>`;
       return `
         <div class="pet-item">
-          <div class="pet-avatar">${p.icon}</div>
+          <div class="pet-avatar">${avatarHtml}</div>
           <div>
             <div class="pet-name">${p.name}</div>
             <div class="pet-meta">${p.role}</div>
