@@ -89,6 +89,10 @@
 
       <!-- 保存ステータス＆操作ボタン -->
       <div class="flex items-center flex-wrap gap-2">
+        <a href="../" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600/70 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          ポータル
+        </a>
         <span id="save-status" class="text-[11px] text-emerald-400 flex items-center gap-1 mr-1">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           自動保存済み
@@ -254,7 +258,8 @@
               <span class="text-slate-400">現在の星</span>
               <span class="text-amber-300 font-bold" id="calc-current-display">★ 2.4</span>
             </div>
-            <input id="calc-current-star" type="range" min="0" max="5" step="0.1" value="2.4" class="w-full accent-sky-400 mt-2">
+            <!-- 31段階（0.0〜5.0の.0〜.5刻み）のインデックスで操作 -->
+            <input id="calc-current-star" type="range" min="0" max="30" step="1" value="16" class="w-full accent-sky-400 mt-2">
           </div>
           <div class="bg-slate-900/70 border border-slate-700/60 rounded-xl p-3">
             <label for="calc-target-star" class="block text-[11px] text-slate-400 mb-1">目標の星</label>
@@ -275,7 +280,7 @@
           <div class="bg-slate-900/80 border border-slate-700/60 rounded-xl p-4 flex flex-col justify-center text-xs text-slate-300 space-y-1">
             <div>★4.0まで: <span class="font-bold text-white" id="calc-to-4">0</span> 個</div>
             <div>★5.0まで: <span class="font-bold text-white" id="calc-to-5">0</span> 個</div>
-            <div class="text-[10px] text-slate-400 pt-1">※ 1段階＝0.1〜0.2刻みで自動補間</div>
+            <div class="text-[10px] text-slate-400 pt-1">※ 1星＝6段階（.0〜.5）で自動計算</div>
           </div>
         </div>
       </div>
@@ -296,7 +301,7 @@
       </button>
       <div id="image-guide-body" class="hidden border-t border-slate-700/60 px-4 sm:px-6 py-4 space-y-3 text-xs text-slate-300">
         <p class="leading-relaxed">
-          <code class="px-1.5 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-700">hero-sim.html</code> と同じ階層に
+          <code class="px-1.5 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-700">index.html</code> と同じ階層に
           <code class="px-1.5 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-700">images/</code> フォルダを作り、以下のファイル名で正方形のPNG画像を置くと自動でアイコン表示されます。<br>
           <span class="text-slate-400">※ 画像がまだない英雄は、自動的に頭文字＋兵種アイコンのバッジで表示されます。</span>
         </p>
@@ -354,7 +359,7 @@
 
       // 第2世代
       { id: 'flint',    name: 'フリント',   gen: 2, type: 'shield', rarity: 'SSR', roulette: true },
-      { id: 'philly',   name: 'フィリー',   gen: 2, type: 'lancer', rarity: 'SSR', roulette: false },
+      { id: 'philly',   name: 'フレンダー', gen: 2, type: 'lancer', rarity: 'SSR', roulette: false },
       { id: 'alonso',   name: 'アロンソ',   gen: 2, type: 'marksman', rarity: 'SSR', roulette: false },
 
       // 第3世代
@@ -373,6 +378,15 @@
       lancer:   { label: '槍兵', icon: '⚔', color: 'emerald', textClass: 'text-emerald-300', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' },
       marksman: { label: '弓兵', icon: '🏹', color: 'rose',    textClass: 'text-rose-300',    badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-400/30' },
     };
+
+    // 星段階の有効リスト（1星あたり6分割：.0〜.5、星5.0まで全31段階）
+    const STAR_VALUES = [];
+    for (let s = 0; s < 5; s++) {
+      for (let sub = 0; sub <= 5; sub++) {
+        STAR_VALUES.push(Number((s + sub / 10).toFixed(1)));
+      }
+    }
+    STAR_VALUES.push(5.0);
 
     const STORAGE_KEY = 'wos_4499_hero_sim_v1';
 
@@ -405,12 +419,25 @@
       return HERO_LIST.find(h => h.id === id) || HERO_LIST[0];
     }
 
+    // 万が一古い保存データに .6〜.9 が入っていた場合は .5 に丸める
+    function normalizeStar(val) {
+      const s = Math.max(0, Math.min(5, Number(val) || 0));
+      const base = Math.floor(s);
+      if (base >= 5) return 5.0;
+      const sub = Math.min(5, Math.max(0, Math.round((s - base) * 10)));
+      return Number((base + sub / 10).toFixed(1));
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.explore) && parsed.explore.length === 5 && parsed.rally) {
+          parsed.explore.forEach(slot => { slot.star = normalizeStar(slot.star); });
+          ['shield', 'lancer', 'marksman'].forEach(t => {
+            if (parsed.rally[t]) parsed.rally[t].star = normalizeStar(parsed.rally[t].star);
+          });
           return parsed;
         }
       } catch (e) {
@@ -452,18 +479,16 @@
     }
 
     /**
-     * 0.0〜5.0の累積必要欠片数を算出（各星の間は6分割の簡易線形補間）
+     * 0.0〜5.0の累積必要欠片数を算出（各星の間は6分割の線形補間）
      */
     function getCumulativeShards(starValue) {
-      const s = Math.max(0, Math.min(5, Number(starValue) || 0));
+      const s = normalizeStar(starValue);
       const base = Math.floor(s);
       if (base >= 5) {
         return SHARD_STEPS.reduce((a, b) => a + b, 0);
       }
-      // 小数部（0.0〜0.9）を6分割の進捗として扱う（ホワサバの6段階仕様を反映）
-      const frac = s - base;
-      const clampedSub = Math.min(6, Math.max(0, frac * 10)); // 0.1=1段階, 0.2=2段階...0.5=5段階
-      const ratio = frac >= 0.6 ? frac : (clampedSub / 6);
+      const sub = Math.round((s - base) * 10); // 0〜5
+      const ratio = sub / 6;
 
       let sum = 0;
       for (let i = 1; i <= base; i++) sum += SHARD_STEPS[i];
@@ -486,14 +511,11 @@
     }
 
     function buildStarOptions(selectedStar) {
-      const vals = [];
-      for (let i = 0; i <= 50; i++) {
-        const v = (i / 10).toFixed(1);
-        vals.push(v);
-      }
-      return vals.map(v => {
-        const sel = Number(v).toFixed(1) === Number(selectedStar).toFixed(1) ? 'selected' : '';
-        return `<option value="${v}" ${sel}>★ ${v}</option>`;
+      const normalized = normalizeStar(selectedStar).toFixed(1);
+      return STAR_VALUES.map(v => {
+        const str = v.toFixed(1);
+        const sel = str === normalized ? 'selected' : '';
+        return `<option value="${str}" ${sel}>★ ${str}</option>`;
       }).join('');
     }
 
@@ -575,7 +597,7 @@
           const idx = Number(e.target.dataset.exploreIdx);
           const field = e.target.dataset.field;
           let val = e.target.value;
-          if (field === 'star') val = Number(val);
+          if (field === 'star') val = normalizeStar(val);
           if (field === 'power') val = Math.max(0, Number(val) || 0);
           appState.explore[idx][field] = val;
           saveState();
@@ -642,7 +664,7 @@
           const type = e.target.dataset.rallyType;
           const field = e.target.dataset.field;
           let val = e.target.value;
-          if (field === 'star') val = Number(val);
+          if (field === 'star') val = normalizeStar(val);
           if (field === 'power') val = Math.max(0, Number(val) || 0);
           appState.rally[type][field] = val;
           saveState();
@@ -692,7 +714,6 @@
       rTypes.forEach(t => {
         const star = Number(appState.rally[t].star) || 0;
         const power = Number(appState.rally[t].power) || 0;
-        // 星を主軸に、同値なら戦力で判定
         const score = star * 10000 + power;
         if (score < minScore) {
           minScore = score;
@@ -742,7 +763,8 @@
       heroSelect.innerHTML = buildHeroOptions('greg');
 
       function updateCalc() {
-        const cur = Number(currentSlider.value);
+        const idx = Math.max(0, Math.min(STAR_VALUES.length - 1, Number(currentSlider.value) || 0));
+        const cur = STAR_VALUES[idx];
         const tgt = Number(targetSelect.value);
         document.getElementById('calc-current-display').textContent = `★ ${cur.toFixed(1)}`;
 
@@ -761,7 +783,9 @@
         const found = appState.explore.find(x => x.heroId === hId)
           || Object.values(appState.rally).find(x => x.heroId === hId);
         if (found) {
-          currentSlider.value = Number(found.star).toFixed(1);
+          const normalized = normalizeStar(found.star);
+          const idx = STAR_VALUES.indexOf(normalized);
+          if (idx !== -1) currentSlider.value = idx;
         }
         updateCalc();
       });
@@ -815,8 +839,17 @@
       }
     });
 
-    document.getElementById('btn-backup').addEventListener('click', () => {
+    document.getElementById('btn-backup').addEventListener('click', async () => {
       const jsonText = JSON.stringify(appState);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(jsonText);
+          showToast('保存データをクリップボードにコピーしました');
+          return;
+        }
+      } catch (e) {
+        // フォールバック実行へ
+      }
       const ta = document.createElement('textarea');
       ta.value = jsonText;
       ta.style.position = 'fixed';
@@ -849,6 +882,10 @@
         if (!parsed.explore || parsed.explore.length !== 5 || !parsed.rally) {
           throw new Error('形式が正しくありません');
         }
+        parsed.explore.forEach(slot => { slot.star = normalizeStar(slot.star); });
+        ['shield', 'lancer', 'marksman'].forEach(t => {
+          if (parsed.rally[t]) parsed.rally[t].star = normalizeStar(parsed.rally[t].star);
+        });
         appState = parsed;
         saveState();
         renderExploreSlots();
