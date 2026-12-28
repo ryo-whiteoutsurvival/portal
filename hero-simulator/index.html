@@ -419,7 +419,6 @@
       return HERO_LIST.find(h => h.id === id) || HERO_LIST[0];
     }
 
-    // 万が一古い保存データに .6〜.9 が入っていた場合は .5 に丸める
     function normalizeStar(val) {
       const s = Math.max(0, Math.min(5, Number(val) || 0));
       const base = Math.floor(s);
@@ -478,16 +477,13 @@
       }, 2600);
     }
 
-    /**
-     * 0.0〜5.0の累積必要欠片数を算出（各星の間は6分割の線形補間）
-     */
     function getCumulativeShards(starValue) {
       const s = normalizeStar(starValue);
       const base = Math.floor(s);
       if (base >= 5) {
         return SHARD_STEPS.reduce((a, b) => a + b, 0);
       }
-      const sub = Math.round((s - base) * 10); // 0〜5
+      const sub = Math.round((s - base) * 10);
       const ratio = sub / 6;
 
       let sum = 0;
@@ -522,14 +518,14 @@
     /**
      * 英雄アイコンHTMLを生成（images/${hero.id}.png を優先表示、未配置時はバッジ表示）
      */
-    function renderHeroAvatar(hero, sizeClass = 'w-12 h-12') {
+    function renderHeroAvatar(hero, sizeClass = 'w-24 h-24') {
       const meta = TYPE_META[hero.type];
       const frameColor = hero.rarity === 'SSR'
-        ? 'border-amber-400/70 bg-gradient-to-br from-amber-500/20 to-slate-900'
-        : 'border-violet-400/70 bg-gradient-to-br from-violet-500/20 to-slate-900';
+        ? 'border-amber-400/80 bg-gradient-to-br from-amber-500/25 to-slate-900 shadow-lg shadow-amber-500/15'
+        : 'border-violet-400/80 bg-gradient-to-br from-violet-500/25 to-slate-900 shadow-lg shadow-violet-500/15';
       const initial = hero.name.slice(0, 2);
       return `
-        <div class="${sizeClass} rounded-xl border-2 ${frameColor} overflow-hidden relative shrink-0 shadow-md flex items-center justify-center">
+        <div class="${sizeClass} rounded-2xl border-2 ${frameColor} overflow-hidden relative shrink-0 flex items-center justify-center">
           <img
             src="images/${hero.id}.png"
             alt="${hero.name}"
@@ -537,8 +533,8 @@
             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
           >
           <div class="hidden w-full h-full flex flex-col items-center justify-center leading-none select-none">
-            <span class="text-[11px] font-bold ${meta.textClass}">${initial}</span>
-            <span class="text-[10px] mt-0.5">${meta.icon}</span>
+            <span class="text-sm font-bold ${meta.textClass}">${initial}</span>
+            <span class="text-xs mt-1">${meta.icon}</span>
           </div>
         </div>
       `;
@@ -552,6 +548,9 @@
       container.innerHTML = appState.explore.map((slot, idx) => {
         const hero = getHeroById(slot.heroId);
         const meta = TYPE_META[hero.type];
+        const rarityBadgeClass = hero.rarity === 'SSR'
+          ? 'bg-amber-400 text-slate-950 border-amber-200'
+          : 'bg-violet-500 text-white border-violet-200';
         return `
           <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl p-3.5 flex flex-col gap-2.5 hover:border-sky-500/50 transition">
             <div class="flex items-center justify-between">
@@ -561,31 +560,37 @@
               </span>
             </div>
 
-            <div class="flex items-center gap-2.5">
-              ${renderHeroAvatar(hero, 'w-11 h-11')}
-              <div class="min-w-0 flex-1">
+            <!-- 大きめアイコン中央配置 -->
+            <div class="flex flex-col items-center text-center pt-1 pb-1 gap-2">
+              <div class="relative">
+                ${renderHeroAvatar(hero, 'w-24 h-24')}
+                <span class="absolute -bottom-1.5 -right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md border shadow ${rarityBadgeClass}">${hero.rarity}</span>
+              </div>
+              <div class="min-w-0 w-full mt-1">
                 <div class="text-sm font-bold text-white truncate">${hero.name}</div>
-                <div class="text-[10px] text-amber-300">${hero.rarity} ${hero.roulette ? '・ルーレット' : ''}</div>
+                <div class="text-[10px] text-sky-300 min-h-[15px]">${hero.roulette ? 'ルーレット英雄' : ''}</div>
               </div>
             </div>
 
-            <div>
-              <label class="sr-only">英雄選択</label>
-              <select data-explore-idx="${idx}" data-field="heroId" class="w-full bg-slate-800 text-xs sm:text-sm font-medium text-white rounded-lg px-2 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
-                ${buildHeroOptions(slot.heroId)}
-              </select>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
+            <div class="mt-auto space-y-2">
               <div>
-                <label class="block text-[10px] text-slate-400 mb-0.5">星段階</label>
-                <select data-explore-idx="${idx}" data-field="star" class="w-full bg-slate-800 text-xs text-amber-300 font-semibold rounded-lg px-2 py-1.5 border border-slate-600 focus:outline-none focus:border-sky-400">
-                  ${buildStarOptions(slot.star)}
+                <label class="sr-only">英雄選択</label>
+                <select data-explore-idx="${idx}" data-field="heroId" class="w-full bg-slate-800 text-xs sm:text-sm font-medium text-white rounded-lg px-2 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
+                  ${buildHeroOptions(slot.heroId)}
                 </select>
               </div>
-              <div>
-                <label class="block text-[10px] text-slate-400 mb-0.5">戦力 (万)</label>
-                <input data-explore-idx="${idx}" data-field="power" type="number" min="0" max="9999" step="1" value="${slot.power}" class="w-full bg-slate-800 text-xs text-white font-semibold rounded-lg px-2 py-1.5 border border-slate-600 focus:outline-none focus:border-sky-400">
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-0.5">星段階</label>
+                  <select data-explore-idx="${idx}" data-field="star" class="w-full bg-slate-800 text-xs text-amber-300 font-semibold rounded-lg px-2 py-1.5 border border-slate-600 focus:outline-none focus:border-sky-400">
+                    ${buildStarOptions(slot.star)}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-0.5">戦力 (万)</label>
+                  <input data-explore-idx="${idx}" data-field="power" type="number" min="0" max="9999" step="1" value="${slot.power}" class="w-full bg-slate-800 text-xs text-white font-semibold rounded-lg px-2 py-1.5 border border-slate-600 focus:outline-none focus:border-sky-400">
+                </div>
               </div>
             </div>
           </div>
@@ -615,6 +620,9 @@
         const slot = appState.rally[type];
         const hero = getHeroById(slot.heroId);
         const meta = TYPE_META[type];
+        const rarityBadgeClass = hero.rarity === 'SSR'
+          ? 'bg-amber-400 text-slate-950 border-amber-200'
+          : 'bg-violet-500 text-white border-violet-200';
         return `
           <div id="rally-card-${type}" class="bg-slate-900/75 border border-slate-700/70 rounded-xl p-4 flex flex-col gap-3 transition">
             <div class="flex items-center justify-between">
@@ -627,19 +635,23 @@
               </span>
             </div>
 
-            <div class="flex items-center gap-3">
-              ${renderHeroAvatar(hero, 'w-14 h-14')}
-              <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-3.5">
+              <div class="relative shrink-0">
+                ${renderHeroAvatar(hero, 'w-24 h-24')}
+                <span class="absolute -bottom-1.5 -right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md border shadow ${rarityBadgeClass}">${hero.rarity}</span>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="text-base font-bold text-white truncate">${hero.name}</div>
                 <select data-rally-type="${type}" data-field="heroId" class="w-full bg-slate-800 text-sm font-medium text-white rounded-lg px-2.5 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
                   ${buildHeroOptions(slot.heroId, type)}
                 </select>
-                <div class="text-[11px] text-slate-400 mt-1">
-                  ${hero.rarity} ／ ファイル: <code class="text-sky-300/90">images/${hero.id}.png</code>
+                <div class="text-[11px] text-slate-400">
+                  <code class="text-sky-300/90">images/${hero.id}.png</code>
                 </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-3 mt-1">
               <div>
                 <label class="block text-[10px] text-slate-400 mb-0.5">星段階</label>
                 <select data-rally-type="${type}" data-field="star" class="w-full bg-slate-800 text-xs text-amber-300 font-semibold rounded-lg px-2 py-2 border border-slate-600 focus:outline-none focus:border-sky-400">
@@ -693,11 +705,9 @@
     }
 
     function updateSummaryAndDiagnosis() {
-      // 探索5体合計・平均
       const expPower = appState.explore.reduce((sum, s) => sum + (Number(s.power) || 0), 0);
       const expStarAvg = appState.explore.reduce((sum, s) => sum + (Number(s.star) || 0), 0) / 5;
 
-      // 集結3体合計・平均
       const rTypes = ['shield', 'lancer', 'marksman'];
       const ralPower = rTypes.reduce((sum, t) => sum + (Number(appState.rally[t].power) || 0), 0);
       const ralStarAvg = rTypes.reduce((sum, t) => sum + (Number(appState.rally[t].star) || 0), 0) / 3;
@@ -707,7 +717,6 @@
       document.getElementById('summary-rally-power').textContent = ralPower.toLocaleString();
       document.getElementById('summary-rally-star').textContent = ralStarAvg.toFixed(1);
 
-      // 兵種バー更新 & 弱点抽出
       let weakestType = 'marksman';
       let minScore = Infinity;
 
