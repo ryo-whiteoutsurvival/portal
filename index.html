@@ -3,44 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4499王国 ポータル（仮）</title>
+  <title>4499王国 ポータル</title>
   <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 640px;
-      margin: 48px auto;
-      padding: 0 20px;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      color: #1f2937;
-      background: #f9fafb;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0b1324 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .sub { margin: 0 0 20px; color: var(--muted); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-value { font-size: 24px; font-weight: 800; margin-top: 2px; color: var(--accent-2); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
     .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 24px;
-    }
-    a.btn {
-      display: block;
-      margin-top: 12px;
-      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
       text-decoration: none;
-      background: #2563eb;
-      color: #ffffff;
-      border-radius: 8px;
-      font-weight: 600;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    a.btn.sub {
-      background: #374151;
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .note {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>4499王国 ポータル（仮）</h1>
-    <p>同盟・王国向けの非営利ツール一覧です。</p>
-    <a class="btn" href="./hero-sim.html">英雄育成シミュレーターを開く</a>
-    <a class="btn sub" href="https://ryo-whiteoutsurvival.github.io/hiho-checker/" target="_blank" rel="noopener">秘宝チェッカーを開く</a>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">4499 KINGDOM PORTAL</div>
+      <h1>4499王国 同盟ポータル</h1>
+      <p class="sub">育成計画・秘宝管理・スケジュール確認をまとめた限定公開ハブです。</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">王国経過日数（JST）</div>
+          <div class="stat-value" id="elapsedDays">-- 日目</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">基準日</div>
+          <div class="stat-value" style="color:#f8fafc;font-size:18px;" id="startDateText">未設定</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">現在の日時</div>
+          <div class="stat-value" style="color:#f8fafc;font-size:18px;" id="todayText">--</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <a class="card" href="./hero-sim.html">
+        <div>
+          <h2>英雄育成シミュレーター</h2>
+          <p>第4世代を中心とした優先順位・欠片や育成コストの見積もりツール。</p>
+        </div>
+        <div class="cta">シミュレーターを開く →</div>
+      </a>
+
+      <a class="card" href="https://ryo-whiteoutsurvival.github.io/hiho-checker/" target="_blank" rel="noopener">
+        <div>
+          <h2>秘宝チェッカー</h2>
+          <p>同盟・サーバー向けの秘宝進捗やバラ管理を確認するページ。</p>
+        </div>
+        <div class="cta">チェッカーを開く →</div>
+      </a>
+    </section>
+
+    <div class="note">
+      ※ 非営利・限定共有用ページです。王国経過日数はコード内の <code>KINGDOM_START_JST</code> を実際の開始日に書き換えると自動計算されます。
+    </div>
   </div>
+
+  <script>
+    // 4499王国の開始日（YYYY-MM-DD）を必要に応じて変更してください
+    const KINGDOM_START_JST = "2025-01-01";
+
+    const fmt = new Intl.DateTimeFormat("ja-JP", {
+      timeZone: "Asia/Tokyo",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    });
+    const parts = fmt.formatToParts(new Date());
+    const y = parts.find(p => p.type === "year").value;
+    const m = parts.find(p => p.type === "month").value;
+    const d = parts.find(p => p.type === "day").value;
+    const todayIso = `${y}-${m}-${d}`;
+
+    const toUtcDay = (iso) => {
+      const [yy, mm, dd] = iso.split("-").map(Number);
+      return Math.floor(Date.UTC(yy, mm - 1, dd) / 86400000);
+    };
+    const days = Math.max(0, toUtcDay(todayIso) - toUtcDay(KINGDOM_START_JST) + 1);
+
+    document.getElementById("startDateText").textContent = KINGDOM_START_JST;
+    document.getElementById("todayText").textContent = todayIso;
+    document.getElementById("elapsedDays").textContent = `${days} 日目`;
+  </script>
 </body>
 </html>
