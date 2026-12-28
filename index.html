@@ -9,7 +9,7 @@
       --bg-deep: #060b16;
       --bg-mid: #0b1426;
       --panel: rgba(17, 28, 48, 0.82);
-      --panel-2: rgba(11, 20, 38, 0.85);
+      --panel-2: rgba(11, 20, 38, 0.88);
       --text: #f8fafc;
       --muted: #94a3b8;
       --ice-light: #bae6fd;
@@ -39,7 +39,7 @@
       padding: 28px 18px 64px;
     }
 
-    /* ヒーローセクション（ホワサバ風エンブレム＋特大経過日数） */
+    /* ヒーローセクション */
     .hero {
       position: relative;
       overflow: hidden;
@@ -188,11 +188,12 @@
       margin-top: 4px;
     }
 
-    /* ツールカード */
+    /* セクション見出し */
     .section-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       margin: 28px 0 12px;
       font-size: 14px;
@@ -208,6 +209,8 @@
       letter-spacing: 0;
       text-transform: none;
     }
+
+    /* ツールカード */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -262,11 +265,11 @@
 
     /* 次に来るアップデート（主役予告カード） */
     .next-card {
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22) 0%, rgba(15, 23, 42, 0.92) 65%);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22) 0%, rgba(15, 23, 42, 0.94) 65%);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
     }
     .next-header {
       display: flex;
@@ -274,7 +277,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .next-badge {
       display: inline-flex;
@@ -299,80 +302,176 @@
     }
     .next-title {
       margin: 0 0 6px;
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
       color: #ffffff;
     }
     .next-desc {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       font-size: 13.5px;
       color: #cbd5e1;
     }
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+
+    /* 主役級・英雄ショーケース（3枚横並び） */
+    .showcase-block {
+      margin-bottom: 14px;
     }
-    .preview-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .preview-box h3 {
-      margin: 0 0 10px;
+    .showcase-label {
       font-size: 12px;
       font-weight: 800;
       color: var(--ice-light);
-      letter-spacing: 0.04em;
-    }
-    .entity-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .entity-item {
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 10px;
-      padding: 7px 10px;
+      gap: 6px;
     }
-    .entity-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(251, 191, 36, 0.7);
-      background: rgba(30, 41, 59, 0.9);
+    .hero-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .hero-spotlight-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(12, 24, 46, 0.96) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 16px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .hero-spotlight-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.75);
+    }
+    .hero-avatar-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+    .hero-avatar-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      border: 2.5px solid rgba(251, 191, 36, 0.85);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), #0f172a);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(251, 191, 36, 0.2);
+      font-size: 24px;
+      font-weight: 900;
       color: #fde68a;
     }
-    .entity-avatar.pet {
-      border-color: rgba(52, 211, 153, 0.65);
-      color: #6ee7b7;
-      font-size: 18px;
-    }
-    .entity-avatar img {
+    .hero-avatar-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .entity-name {
-      font-size: 13.5px;
+    .hero-ssr-tag {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: #fbbf24;
+      color: #090d16;
+      border: 1px solid #fef3c7;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .hero-spotlight-name {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .hero-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .hero-roulette-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+    .hero-spotlight-role {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ペット・施設ボックス */
+    .pet-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .pet-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .pet-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(52, 211, 153, 0.65);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.15), #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .pet-name {
+      font-size: 14px;
+      font-weight: 800;
       color: #f8fafc;
     }
-    .entity-meta {
-      font-size: 11px;
+    .pet-meta {
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -381,7 +480,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .roadmap-card {
       background: var(--panel);
@@ -404,9 +503,7 @@
       font-size: 11px;
       font-weight: 700;
     }
-    .roadmap-day {
-      color: var(--ice);
-    }
+    .roadmap-day { color: var(--ice); }
     .roadmap-status {
       padding: 2px 8px;
       border-radius: 999px;
@@ -418,16 +515,8 @@
       background: rgba(52, 211, 153, 0.16);
       color: var(--emerald);
     }
-    .roadmap-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .roadmap-detail {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .roadmap-name { font-size: 14px; font-weight: 800; color: #ffffff; }
+    .roadmap-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
     .note {
       margin-top: 24px;
@@ -445,6 +534,25 @@
       .day-showcase { width: 100%; }
       .day-number { font-size: 50px; }
       h1 { font-size: 24px; }
+      .next-card { padding: 18px 16px; }
+      /* スマホ時は横型カードにして88pxの大きい顔＋右テキストで見やすく */
+      .hero-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-spotlight-card {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        padding: 12px;
+        gap: 14px;
+      }
+      .hero-avatar-wrap {
+        width: 88px;
+        height: 88px;
+      }
+      .hero-info {
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -455,7 +563,6 @@
       <div class="hero-top">
         <div>
           <div class="brand-row">
-            <!-- ホワサバ風オリジナル・氷盾エンブレム -->
             <div class="emblem" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5l7.5 3.2v5.6c0 5-3.2 9.2-7.5 10.7-4.3-1.5-7.5-5.7-7.5-10.7V5.7L12 2.5z"/>
@@ -561,7 +668,6 @@
     document.getElementById("todayText").textContent = `${todayIso} (JST)`;
     document.getElementById("elapsedDaysNumber").textContent = days;
 
-    // 現在のフェーズ表示
     function getPhaseText(d) {
       if (d < 195) return "現在：第3世代後半（第4世代・新ペット解放直前！）";
       if (d < 220) return "現在：第4世代環境（戦争学園解放に向けて火晶準備）";
@@ -583,9 +689,9 @@
         title: "第4世代 英雄 ＆ 第4世代ペット 解放",
         desc: "ダイヤ温存の本番！ラッキールーレットで弓「リオン」が登場し、ペットは「ホラアナライオン」「雪猿」が解放されます（前のペット「ユキヒョウ」を育てておくとスムーズです）。",
         heroes: [
-          { id: "ahmos", name: "アクモス", role: "🛡 盾兵｜防衛・闘技場最強クラス", fallback: "アク" },
-          { id: "reina",  name: "レイナ",   role: "⚔ 槍兵｜集結火力・探索万能", fallback: "レイ" },
-          { id: "lynn",   name: "リオン",   role: "🏹 弓兵｜ラッキールーレット枠", fallback: "リオ" }
+          { id: "ahmos", name: "アクモス", typeLabel: "🛡 盾兵", roulette: false, role: "防衛・闘技場最強クラス（最大+370%）", fallback: "アク" },
+          { id: "reina", name: "レイナ",   typeLabel: "⚔ 槍兵", roulette: false, role: "集結火力・探索の万能エース（最大+370%）", fallback: "レイ" },
+          { id: "lynn",  name: "リオン",   typeLabel: "🏹 弓兵", roulette: true,  role: "ダイヤで狙える主力弓（最大+370%）", fallback: "リオ" }
         ],
         pets: [
           { icon: "🦁", name: "ホラアナライオン", role: "部隊攻撃＆殺傷力UP（第4世代）" },
@@ -601,7 +707,7 @@
         desc: "大溶鉱炉の火晶化に加えて「火晶微粒子」を使う専門研究が解放されます。上位兵種（T11）への足掛かりとなるため、火晶・資源・加速の計画が重要になります。",
         heroes: [],
         pets: [
-          { icon: "🎓", name: "戦争学園", role: "火晶を微粒子に変換して上位研究" },
+          { icon: "🎓", name: "戦争学園",     role: "火晶を微粒子に変換して上位研究" },
           { icon: "☀️", name: "T11 烈日兵士", role: "最上位ティア兵士の研究解放" }
         ],
         shortSummary: "火晶微粒子を使った研究施設＆T11烈日兵士が解放"
@@ -613,9 +719,9 @@
         title: "第5世代 英雄 ＆ 第5世代ペット 解放",
         desc: "無〜微課金帯の大本命であるルーレット盾「ヘクター」が登場する大型世代交代です。ペットもさらに上位の2体が追加されます。",
         heroes: [
-          { id: "hector", name: "ヘクター", role: "🛡 盾兵｜ラッキールーレット枠（超重要）", fallback: "ヘク" },
-          { id: "norah",  name: "ノラ",     role: "⚔ 槍兵｜範囲火力＆防衛適正", fallback: "ノラ" },
-          { id: "gwen",   name: "グウェン", role: "🏹 弓兵｜集結＆探索の超火力弓", fallback: "グウ" }
+          { id: "hector", name: "ヘクター", typeLabel: "🛡 盾兵", roulette: true,  role: "無〜微課金大本命のルーレット盾", fallback: "ヘク" },
+          { id: "norah",  name: "ノラ",     typeLabel: "⚔ 槍兵", roulette: false, role: "範囲火力＆防衛適正の高い槍", fallback: "ノラ" },
+          { id: "gwen",   name: "グウェン", typeLabel: "🏹 弓兵", roulette: false, role: "集結＆探索の超火力アタッカー", fallback: "グウ" }
         ],
         pets: [
           { icon: "🦏", name: "エラスモテリウム", role: "部隊耐久・防衛系バフ（第5世代）" },
@@ -642,9 +748,9 @@
         title: "第6世代 英雄 ＆ 第6世代ペット 解放",
         desc: "1周年付近の大型世代交代。無名（盾）・レネ（槍・ルーレット）・ウェイン（弓）および、マンモス・霧氷の古猿が順次登場します。",
         heroes: [
-          { id: "wu-ming", name: "無名",     role: "🛡 盾兵｜高耐久・被ダメ軽減", fallback: "無名" },
-          { id: "renee",   name: "レネ",     role: "⚔ 槍兵｜ラッキールーレット枠", fallback: "レネ" },
-          { id: "wayne",   name: "ウェイン", role: "🏹 弓兵｜高火力アタッカー", fallback: "ウェ" }
+          { id: "wu-ming", name: "無名",     typeLabel: "🛡 盾兵", roulette: false, role: "高耐久・被ダメ軽減の盾", fallback: "無名" },
+          { id: "renee",   name: "レネ",     typeLabel: "⚔ 槍兵", roulette: true,  role: "ラッキールーレット枠の槍", fallback: "レネ" },
+          { id: "wayne",   name: "ウェイン", typeLabel: "🏹 弓兵", roulette: false, role: "高火力アタッカー弓", fallback: "ウェ" }
         ],
         pets: [
           { icon: "🦣", name: "マンモス",   role: "部隊HP・耐久バフ（第6世代）" },
@@ -654,7 +760,7 @@
       }
     ];
 
-function handlePortalAvatarError(img, basePath) {
+    function handlePortalAvatarError(img, basePath) {
       const exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
       const step = Number(img.dataset.extStep || 0);
       if (step < exts.length) {
@@ -668,20 +774,30 @@ function handlePortalAvatarError(img, basePath) {
       }
     }
 
-    function renderHeroRow(h) {
+    function renderHeroSpotlight(h) {
+      const rouletteBadge = h.roulette
+        ? `<span class="hero-roulette-pill">🎯 ルーレット</span>`
+        : "";
       return `
-        <div class="entity-item">
-          <div class="entity-avatar">
-            <img
-              src="./hero-simulator/images/${h.id}.png"
-              alt="${h.name}"
-              onerror="handlePortalAvatarError(this, './hero-simulator/images/${h.id}')"
-            >
-            <span style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">${h.fallback}</span>
+        <div class="hero-spotlight-card">
+          <div class="hero-avatar-wrap">
+            <div class="hero-avatar-frame">
+              <img
+                src="./hero-simulator/images/${h.id}.png"
+                alt="${h.name}"
+                onerror="handlePortalAvatarError(this, './hero-simulator/images/${h.id}')"
+              >
+              <span style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">${h.fallback}</span>
+            </div>
+            <span class="hero-ssr-tag">SSR</span>
           </div>
-          <div>
-            <div class="entity-name">${h.name}</div>
-            <div class="entity-meta">${h.role}</div>
+          <div class="hero-info">
+            <div class="hero-spotlight-name">${h.name}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px; justify-content:center;">
+              <span class="hero-type-pill">${h.typeLabel}</span>
+              ${rouletteBadge}
+            </div>
+            <div class="hero-spotlight-role">${h.role}</div>
           </div>
         </div>
       `;
@@ -689,17 +805,16 @@ function handlePortalAvatarError(img, basePath) {
 
     function renderPetRow(p) {
       return `
-        <div class="entity-item">
-          <div class="entity-avatar pet">${p.icon}</div>
+        <div class="pet-item">
+          <div class="pet-avatar">${p.icon}</div>
           <div>
-            <div class="entity-name">${p.name}</div>
-            <div class="entity-meta">${p.role}</div>
+            <div class="pet-name">${p.name}</div>
+            <div class="pet-meta">${p.role}</div>
           </div>
         </div>
       `;
     }
 
-    // 次に訪れるマイルストーン（まだ到達していない最初のもの、全部過ぎていたら最後を表示）
     const nextIdx = MILESTONES.findIndex(m => days < m.dayStart);
     const activeMilestone = nextIdx !== -1 ? MILESTONES[nextIdx] : MILESTONES[MILESTONES.length - 1];
     const diffDays = activeMilestone.dayStart - days;
@@ -709,10 +824,10 @@ function handlePortalAvatarError(img, basePath) {
 
     const heroBlockHtml = activeMilestone.heroes.length > 0
       ? `
-        <div class="preview-box">
-          <h3>⚔️ 登場予定の英雄</h3>
-          <div class="entity-list">
-            ${activeMilestone.heroes.map(renderHeroRow).join("")}
+        <div class="showcase-block">
+          <div class="showcase-label">⚔️ 登場予定の英雄</div>
+          <div class="hero-showcase-grid">
+            ${activeMilestone.heroes.map(renderHeroSpotlight).join("")}
           </div>
         </div>
       `
@@ -720,9 +835,9 @@ function handlePortalAvatarError(img, basePath) {
 
     const petBlockHtml = activeMilestone.pets.length > 0
       ? `
-        <div class="preview-box">
-          <h3>🐾 登場予定のペット・主要コンテンツ</h3>
-          <div class="entity-list">
+        <div class="pet-box">
+          <div class="showcase-label">🐾 登場予定のペット・主要コンテンツ</div>
+          <div class="pet-grid">
             ${activeMilestone.pets.map(renderPetRow).join("")}
           </div>
         </div>
@@ -737,14 +852,11 @@ function handlePortalAvatarError(img, basePath) {
         </div>
         <h3 class="next-title">${activeMilestone.title}</h3>
         <p class="next-desc">${activeMilestone.desc}</p>
-        <div class="preview-grid">
-          ${heroBlockHtml}
-          ${petBlockHtml}
-        </div>
+        ${heroBlockHtml}
+        ${petBlockHtml}
       </div>
     `;
 
-    // ロードマップ一覧（それ以外の予定＆解放済み）
     document.getElementById("roadmapContainer").innerHTML = MILESTONES.map(m => {
       const isDone = days >= m.dayStart + 7;
       const remain = m.dayStart - days;
