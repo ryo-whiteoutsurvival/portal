@@ -585,6 +585,20 @@
       }).join('');
     }
 
+function handleAvatarError(img, basePath) {
+      const exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
+      const step = Number(img.dataset.extStep || 0);
+      if (step < exts.length) {
+        img.dataset.extStep = step + 1;
+        img.src = basePath + exts[step];
+      } else {
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.classList.remove('hidden');
+        }
+      }
+    }
+
     function renderHeroAvatar(hero, sizeClass = 'w-24 h-24') {
       const meta = TYPE_META[hero.type];
       const frameColor = hero.rarity === 'SSR'
@@ -597,7 +611,7 @@
             src="images/${hero.id}.png"
             alt="${hero.name}"
             class="w-full h-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            onerror="handleAvatarError(this, 'images/${hero.id}')"
           >
           <div class="hidden w-full h-full flex flex-col items-center justify-center leading-none select-none">
             <span class="text-sm font-bold ${meta.textClass}">${initial}</span>
