@@ -80,7 +80,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
-            4499王国 英雄育成シミュレーター
+            英雄育成シミュレーター
             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">プロトタイプ</span>
           </h1>
           <p class="text-xs text-slate-400">ブラウザ自動保存（サーバー不要・第1〜第4世代対応）</p>
@@ -141,7 +141,7 @@
         </p>
       </div>
 
-      <!-- 弱点診断＆4499王国アドバイス -->
+      <!-- 弱点診断＆王国アドバイス -->
       <div class="lg:col-span-2 bg-gradient-to-br from-slate-800/80 to-sky-950/40 backdrop-blur border border-sky-500/30 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-2">
@@ -752,7 +752,7 @@
       const msg = document.getElementById('weakness-message');
 
       const adviceMap = {
-        marksman: `現在の集結編成では <strong class="text-rose-300">弓兵（${weakHero.name} ★${weakStar}）</strong> がボトルネックです。<br>4499王国はまもなく第4世代解放なので、ラッキールーレットで <strong class="text-sky-300">リオン（弓・ルーレット）</strong> を優先して★4以上を目指すのがコスパ最強です。`,
+        marksman: `現在の集結編成では <strong class="text-rose-300">弓兵（${weakHero.name} ★${weakStar}）</strong> がボトルネックです。<br>王国はまもなく第4世代解放なので、ラッキールーレットで <strong class="text-sky-300">リオン（弓・ルーレット）</strong> を優先して★4以上を目指すのがコスパ最強です。`,
         lancer:   `現在の集結編成では <strong class="text-emerald-300">槍兵（${weakHero.name} ★${weakStar}）</strong> がやや控えめです。<br>共通レジェンド欠片に余裕があれば、第4世代の <strong class="text-sky-300">レイナ（槍）</strong> に集中投下すると闘技場・熊狩りの両方で一気に跳ね上がります。`,
         shield:   `現在の集結編成では <strong class="text-blue-300">盾兵（${weakHero.name} ★${weakStar}）</strong> が最も低めです。<br>第4世代のアクモスで急いで埋めるより、第5世代に控えるルーレット枠 <strong class="text-sky-300">ヘクター（盾）</strong> まで温存して一気に完凸を狙うのも有力な戦略です。`
       };
