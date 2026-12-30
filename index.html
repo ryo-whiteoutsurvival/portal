@@ -39,100 +39,81 @@
       padding: 28px 18px 64px;
     }
 
-    /* ヒーローセクション */
+    /* ヒーローセクション（パターンA：左16:9バナー ＋ 右経過日数） */
     .hero {
       position: relative;
       overflow: hidden;
       background: linear-gradient(145deg, rgba(20, 34, 58, 0.92) 0%, rgba(8, 15, 29, 0.96) 100%);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
-      padding: 28px;
+      padding: 18px;
       margin-bottom: 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(186, 230, 253, 0.15);
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      top: -60px;
-      right: -60px;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
-      pointer-events: none;
-    }
-    .hero-top {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: stretch;
     }
-
-    /* オリジナル・フロストエンブレム */
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-    .emblem {
-      width: 54px;
-      height: 54px;
+    .hero-banner-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: 16px;
-      background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%);
-      border: 1px solid rgba(224, 242, 254, 0.55);
-      display: flex;
+      overflow: hidden;
+      border: 1px solid rgba(186, 230, 253, 0.25);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .hero-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-banner-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
-      flex-shrink: 0;
-    }
-    .emblem svg {
-      width: 32px;
-      height: 32px;
-      color: #ffffff;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
-    }
-    .brand-tag {
-      display: inline-flex;
-      align-items: center;
+      flex-direction: column;
       gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      text-align: center;
+      padding: 20px;
       color: var(--ice-light);
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 999px;
-      padding: 3px 11px;
-      margin-bottom: 6px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 28px;
       font-weight: 900;
-      letter-spacing: 0.02em;
-      background: linear-gradient(180deg, #ffffff 30%, #bae6fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 24px;
     }
-    .sub {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 14px;
+
+    /* 右側：経過日数＆フェーズパネル */
+    .hero-side {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(12, 74, 110, 0.35) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.14);
     }
     .phase-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 14px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       color: #e0f2fe;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.78);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      width: 100%;
+      justify-content: center;
     }
     .phase-dot {
       width: 8px;
@@ -140,24 +121,16 @@
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
     }
-
-    /* 主役の経過日数ボックス */
-    .day-showcase {
-      background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(12, 74, 110, 0.35) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 18px;
-      padding: 18px 26px;
-      text-align: center;
-      min-width: 220px;
-      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.15);
+    .day-center {
+      padding: 4px 0;
     }
     .day-label {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--ice-light);
-      text-transform: uppercase;
     }
     .day-number-wrap {
       display: flex;
@@ -167,7 +140,7 @@
       margin: 4px 0;
     }
     .day-number {
-      font-size: 58px;
+      font-size: 62px;
       line-height: 1;
       font-weight: 900;
       letter-spacing: -0.02em;
@@ -177,7 +150,7 @@
       filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.35));
     }
     .day-unit {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       color: #cbd5e1;
     }
@@ -185,7 +158,15 @@
       font-size: 12px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      margin-top: 4px;
+      margin-top: 2px;
+    }
+    .hero-side-foot {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      border-top: 1px solid rgba(125, 211, 252, 0.14);
+      padding-top: 10px;
+      width: 100%;
     }
 
     /* セクション見出し */
@@ -234,26 +215,47 @@
       border-color: var(--ice);
       box-shadow: 0 12px 30px rgba(2, 132, 199, 0.2);
     }
-    .card-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+    .card.banner-card {
+      padding: 0;
+      overflow: hidden;
     }
-    .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      display: flex;
+    .card-banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .card.banner-card:hover .card-banner-wrap img {
+      transform: scale(1.03);
+    }
+    .card-banner-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
       align-items: center;
       justify-content: center;
       font-size: 20px;
-      flex-shrink: 0;
+      font-weight: 800;
+      color: var(--ice-light);
     }
-    .card h2 { margin: 0; font-size: 19px; font-weight: 800; }
-    .card p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+    .card-banner-body {
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
     .cta {
       display: inline-flex;
       align-items: center;
@@ -313,9 +315,7 @@
     }
 
     /* 主役級・英雄ショーケース（3枚横並び） */
-    .showcase-block {
-      margin-bottom: 16px;
-    }
+    .showcase-block { margin-bottom: 16px; }
     .showcase-label {
       font-size: 12px;
       font-weight: 800;
@@ -432,7 +432,7 @@
       line-height: 1.45;
     }
 
-    /* ペット・施設ボックス（画像対応・76px大きめ表示） */
+    /* ペット・施設ボックス */
     .pet-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -543,12 +543,10 @@
       font-size: 12.5px;
     }
 
-    @media (max-width: 680px) {
-      .hero { padding: 20px; }
-      .hero-top { grid-template-columns: 1fr; gap: 18px; }
-      .day-showcase { width: 100%; }
-      .day-number { font-size: 50px; }
-      h1 { font-size: 24px; }
+    @media (max-width: 760px) {
+      .hero { padding: 14px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 14px; }
+      .day-number { font-size: 54px; }
       .next-card { padding: 18px 16px; }
       .hero-showcase-grid { grid-template-columns: 1fr; }
       .hero-spotlight-card {
@@ -570,87 +568,48 @@
         height: 68px;
       }
     }
-    /* バナー画像付きツールカード */
-    .card.banner-card {
-      padding: 0;
-      overflow: hidden;
-    }
-    .card-banner-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    .card-banner-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .card.banner-card:hover .card-banner-wrap img {
-      transform: scale(1.03);
-    }
-    .card-banner-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--ice-light);
-    }
-    .card-banner-body {
-      padding: 16px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 12px;
-    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- ヒーローセクション -->
+    <!-- ヒーローセクション（パターンA：左バナー ＋ 右経過日数） -->
     <section class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="brand-row">
-            <div class="emblem" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5l7.5 3.2v5.6c0 5-3.2 9.2-7.5 10.7-4.3-1.5-7.5-5.7-7.5-10.7V5.7L12 2.5z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5v11M7.5 9.2l9 5.6M16.5 9.2l-9 5.6"/>
-              </svg>
-            </div>
-            <div>
-              <div class="brand-tag">WHITEOUT SURVIVAL PORTAL</div>
-              <h1>同盟ポータル</h1>
-            </div>
-          </div>
-          <p class="sub">育成計画・秘宝管理・今後の解放スケジュールをまとめた非営利・限定共有ハブです。</p>
-          <div class="phase-pill">
-            <span class="phase-dot"></span>
-            <span id="phaseLabel">現在のフェーズを解析中...</span>
+      <div class="hero-grid">
+        <div class="hero-banner-box">
+          <img
+            src="./images/portal-hero.png"
+            alt="Whiteout Survival 同盟ポータルサイト"
+            onerror="handlePortalAvatarError(this, './images/portal-hero')"
+          >
+          <div class="hero-banner-fallback">
+            <span>❄️ 同盟ポータルサイト</span>
+            <span style="font-size:13px; color:#94a3b8; font-weight:500;">ALLIANCE PORTAL</span>
           </div>
         </div>
 
-        <!-- 王国経過日数（主役表示） -->
-        <div class="day-showcase">
-          <div class="day-label">王国経過日数（JST）</div>
-          <div class="day-number-wrap">
-            <span class="day-number" id="elapsedDaysNumber">--</span>
-            <span class="day-unit">日目</span>
+        <div class="hero-side">
+          <div class="phase-pill">
+            <span class="phase-dot"></span>
+            <span id="phaseLabel">解析中...</span>
           </div>
-          <div class="day-date" id="todayText">----/--/--</div>
+
+          <div class="day-center">
+            <div class="day-label">王国経過日数（朝9時更新）</div>
+            <div class="day-number-wrap">
+              <span class="day-number" id="elapsedDaysNumber">--</span>
+              <span class="day-unit">日目</span>
+            </div>
+            <div class="day-date" id="todayText">ゲーム内 ----/--/--</div>
+          </div>
+
+          <div class="hero-side-foot">
+            育成計画・秘宝計算・解放予定をまとめた<br>非営利・限定共有ポータル
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ツール一覧 -->
+    <!-- ツール一覧（両方16:9バナーカード） -->
     <div class="section-title">
       <span>🛠️ 同盟ツール</span>
       <span class="sub-cap">ブラウザ上で動作・登録不要</span>
@@ -666,7 +625,7 @@
           <div class="card-banner-fallback">⚔️ 英雄育成シミュレーター</div>
         </div>
         <div class="card-banner-body">
-          <p style="margin:0;">第1〜第4世代対応。育成優先順位・必要欠片数の計算・目的別スキル診断ツール。</p>
+          <p>第1〜第4世代対応。育成優先順位・必要欠片数の計算・目的別スキル診断ツール。</p>
           <div class="cta">シミュレーターを開く →</div>
         </div>
       </a>
@@ -681,7 +640,7 @@
           <div class="card-banner-fallback">💎 氷結の秘宝 バラシミュレーター</div>
         </div>
         <div class="card-banner-body">
-          <p style="margin:0;">宝箱の開封期待値・秘宝進捗やバラ管理を確認できるシミュレーションツール。</p>
+          <p>宝箱の開封期待値・秘宝進捗やバラ管理を確認できるシミュレーションツール。</p>
           <div class="cta">シミュレーターを開く →</div>
         </div>
       </a>
@@ -702,7 +661,7 @@
     </section>
 
     <div class="note">
-      ※ 非営利・限定共有用のファンポータルです。王国経過日数はJST基準で毎日自動更新されます。今後の解放日数は目安のため前後する場合があります。
+      ※ 非営利・限定共有用のファンポータルです。王国経過日数はゲーム内日付（UTC 0:00＝日本時間 朝9:00）基準で毎日自動更新されます。今後の解放日数は目安のため前後する場合があります。
     </div>
   </div>
 
@@ -729,12 +688,12 @@
     document.getElementById("elapsedDaysNumber").textContent = days;
 
     function getPhaseText(d) {
-      if (d < 200) return "現在：第3世代後半（200日目の第4世代＆新ペット解放直前！）";
-      if (d < 220) return "現在：第4世代＆エラスモ・サーベル期（戦争学園に向けて火晶準備）";
-      if (d < 280) return "現在：第4世代＆戦争学園（T11兵士研究フェーズ）";
-      if (d < 330) return "現在：第5世代環境（ヘクター・ノラ・グウェン期）";
-      if (d < 365) return "現在：火晶Lv.6〜8環境（第6世代準備期）";
-      return "現在：第6世代以降の長期サーバー環境";
+      if (d < 200) return "第3世代後半（200日目解放直前！）";
+      if (d < 220) return "第4世代＆新ペット環境";
+      if (d < 280) return "第4世代＆戦争学園フェーズ";
+      if (d < 330) return "第5世代環境";
+      if (d < 365) return "火晶Lv.6〜8環境";
+      return "第6世代以降の長期サーバー環境";
     }
     document.getElementById("phaseLabel").textContent = getPhaseText(days);
 
