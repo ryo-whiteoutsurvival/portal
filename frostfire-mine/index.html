@@ -79,9 +79,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-extrabold text-white">燃霜鉱区 攻略＆本番アシスト</h1>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">v1.3</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">v1.4</span>
           </div>
-          <p class="text-[11px] text-slate-400">30分コックピット・スキル最適解・立ち回り図解</p>
+          <p class="text-[11px] text-slate-400">30分コックピット・スキル図解・立ち回りガイド</p>
         </div>
         <a href="../" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600/70 transition flex items-center gap-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -283,29 +283,52 @@
       </div>
     </section>
 
-    <!-- ③ 燃霜スキル選択ガイド -->
-    <section class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-6 shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+    <!-- ③ 燃霜スキル選択ガイド（ビジュアル図解6枚構成） -->
+    <section class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 flex items-center justify-center text-xs font-bold">3</span>
-            燃霜スキル最適ルート（パエトーン討伐で解放）
+            燃霜スキル 最適ルート＆各レベル詳細
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Lv1兵士=75EXP / Lv2兵士=150EXP。赤丸が付いたら出征中でもすぐ学習しましょう！</p>
+          <p class="text-xs text-slate-400 mt-0.5">画像はタップ・クリックすると大きく拡大できます。</p>
         </div>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/30 self-start sm:self-auto">
+          基本ルート：右 → 右 → 左 → 左 → 右
+        </span>
+      </div>
 
-        <div class="inline-flex flex-wrap gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-700">
-          <button type="button" data-build="active" class="build-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">
-            🔥 王道アクティブ（右右左左右）
-          </button>
-          <button type="button" data-build="garrison" class="build-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">
-            🛡️ 駐屯・まったり型（左左左左右）
-          </button>
+      <!-- 全体まとめ図（常設） -->
+      <div class="rounded-2xl overflow-hidden border border-sky-400/30 bg-slate-950/60 shadow-lg cursor-zoom-in group" onclick="openImgModal('./images/skill-all', '燃霜スキル 最適ルート全体図')">
+        <img
+          src="./images/skill-all.png"
+          alt="燃霜スキル 最適ルート全体図"
+          class="w-full h-auto block group-hover:scale-[1.01] transition duration-200"
+          onerror="handleMineImgError(this, './images/skill-all')"
+        >
+        <div class="hidden p-6 text-center text-xs text-slate-400 justify-center">
+          全体ルート図（skill-all）
         </div>
       </div>
 
-      <div id="build-summary-banner" class="mb-4 bg-slate-900/80 border border-sky-500/30 rounded-xl p-3 text-xs text-slate-200 leading-relaxed"></div>
-      <div id="skill-list" class="space-y-2.5"></div>
+      <!-- レベル別詳細タブ -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex flex-wrap gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/80">
+            <button type="button" data-skill-tab="1" class="skill-tab-btn text-xs font-extrabold px-3 py-1.5 rounded-lg transition">Lv.1</button>
+            <button type="button" data-skill-tab="2" class="skill-tab-btn text-xs font-extrabold px-3 py-1.5 rounded-lg transition">Lv.2</button>
+            <button type="button" data-skill-tab="3" class="skill-tab-btn text-xs font-extrabold px-3 py-1.5 rounded-lg transition">Lv.3</button>
+            <button type="button" data-skill-tab="4" class="skill-tab-btn text-xs font-extrabold px-3 py-1.5 rounded-lg transition">Lv.4</button>
+            <button type="button" data-skill-tab="5" class="skill-tab-btn text-xs font-extrabold px-3 py-1.5 rounded-lg transition">Lv.5</button>
+            <button type="button" data-skill-tab="all" class="skill-tab-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">📋 全部表示</button>
+          </div>
+          <span class="text-[11px] text-slate-400">🔍 画像タップで拡大表示</span>
+        </div>
+
+        <div id="skill-viewer-body" class="space-y-4">
+          <!-- JSで自動生成 -->
+        </div>
+      </div>
     </section>
 
     <!-- ④ 30分間の立ち回りタイムライン（画像付き図解） -->
@@ -444,120 +467,124 @@
           <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>進軍加速器Ⅱ</span><code class="text-sky-300">march-2</code></div>
           <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>出撃召喚</span><code class="text-sky-300">deploy-call</code></div>
           <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>ユキヒョウ</span><code class="text-sky-300">snow-leopard</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>スキル全体図</span><code class="text-sky-300">skill-all</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>スキルLv.1</span><code class="text-sky-300">skill-lv1</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>スキルLv.2</span><code class="text-sky-300">skill-lv2</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>スキルLv.3</span><code class="text-sky-300">skill-lv3</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>スキルLv.4</span><code class="text-sky-300">skill-lv4</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>スキルLv.5</span><code class="text-sky-300">skill-lv5</code></div>
         </div>
       </div>
     </details>
 
   </div>
 
+  <!-- 画像拡大モーダル（ライトボックス） -->
+  <div id="img-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="closeImgModal()">
+    <div class="relative max-w-4xl w-full flex flex-col items-center gap-2" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between text-xs text-slate-300 px-1">
+        <span id="img-modal-caption" class="font-bold"></span>
+        <button type="button" onclick="closeImgModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold border border-slate-600">✕ 閉じる</button>
+      </div>
+      <img id="img-modal-src" src="" alt="拡大画像" class="w-full max-h-[82vh] object-contain rounded-xl border border-slate-700 shadow-2xl">
+    </div>
+  </div>
+
   <script>
     // =========================================================
-    // 1. スキルデータ＆ビルドシミュレーター
+    // 1. スキル図解ビューアー（6枚画像タブ ＋ 拡大モーダル）
     // =========================================================
-    const SKILLS = [
+    const SKILL_CARDS = [
       {
-        lv: 1, exp: "200 EXP",
-        left:  { name: "自動獲得", desc: "毎分 +1,080 オリハルコンを自動獲得（完全放置・駐屯向き）" },
-        right: { name: "パエトーン討伐ボーナス", desc: "パエトーン兵士を1体倒すごとに +1,500 オリハルコン獲得" },
-        rec: { active: "right", garrison: "left" },
-        tip: "Lv5まで上げながら戦う王道スタイルは「右」一択。中〜重課金で高Lv鉱脈をずっと占領し続けるなら「左」も強力。"
+        lv: "1",
+        img: "skill-lv1",
+        title: "Lv.1（目安 200 EXP）：右「兵士撃破」がおすすめ",
+        note: "Lv5まで育成しながら稼ぐなら右一択！赤丸が出たら出征中でも即学習しましょう。"
       },
       {
-        lv: 2, exp: "500 EXP",
-        left:  { name: "出征部隊数増加", desc: "1回で派遣できる部隊数 +12,000（戦闘・防衛が有利に）" },
-        right: { name: "行軍速度アップ", desc: "兵士の出征移動速度 +25%（先着率＆討伐回転率アップ）" },
-        rec: { active: "right", garrison: "left" },
-        tip: "先着やパエ狩りの回転を優先するなら「右」。高Lv鉱脈・製錬所の奪い合いに勝ちたい強者は「左」がおすすめ。"
+        lv: "2",
+        img: "skill-lv2",
+        title: "Lv.2（目安 500 EXP）：右「出征速度UP +25%」がおすすめ",
+        note: "回転率が正義！中〜重課金で製錬所や高Lv鉱脈を奪い合う人は左（総力+25%）も強力です。"
       },
       {
-        lv: 3, exp: "900 EXP",
-        left:  { name: "占領成功ボーナス", desc: "ノーマル鉱脈の占領成功で +5,000（1分に1回発動・最重要！）" },
-        right: { name: "占領失敗ボーナス", desc: "占領失敗時に +5,000（1分に1回発動）" },
-        rec: { active: "left", garrison: "left" },
-        tip: "基本「左」一択！敗北は英雄5分クールダウンになるため右は非推奨。1分ごとに鉱脈を抜き差し（スワップ）して毎回+5,000稼ぎましょう。"
+        lv: "3",
+        img: "skill-lv3",
+        title: "Lv.3（目安 900 EXP）：左「鉱脈占領時 +5,000」が必須！",
+        note: "1分に1回ノーマル鉱脈を抜き差し（スワップ）するだけで毎回+5,000pt稼げる最重要スキルです。"
       },
       {
-        lv: 4, exp: "1,500 EXP",
-        left:  { name: "採集効率アップ", desc: "鉱脈占領時のオリハルコン獲得効率 +15%（噴火も時短！）" },
-        right: { name: "回復時間短縮", desc: "敗北時の英雄クールダウンを30%短縮" },
-        rec: { active: "left", garrison: "left" },
-        tip: "負けない立ち回りが基本なので「左」一択！噴火鉱脈の採集も20秒→約17秒へ短縮されます。"
+        lv: "4",
+        img: "skill-lv4",
+        title: "Lv.4（目安 1,500 EXP）：左「獲得効率 +15%」がおすすめ",
+        note: "噴火鉱脈の採集も速くなります。⚠️ 出発前に取得・反映させるのを忘れずに！"
       },
       {
-        lv: 5, exp: "2,200 EXP前後",
-        left:  { name: "略奪の達人", desc: "他プレイヤーの部隊撃破でオリハルコン獲得（対人戦闘狂向け）" },
-        right: { name: "採集ブースター", desc: "60秒間、オリハルコン採集速度 +50%（CD5分・出征前発動必須）" },
-        rec: { active: "right", garrison: "right" },
-        tip: "「右」が圧倒的におすすめ！残り20:05と10:05（噴火鉱脈の直前）に発動→全部隊出征で約11秒掘りが最強です。"
+        lv: "5",
+        img: "skill-lv5",
+        title: "Lv.5（終盤目標）：右「採掘系バフ（速度+50%）」が最強！",
+        note: "⚠️ 残り20:05と10:05の「出征前」に押してから噴火鉱脈に出すのが鉄則です！"
       }
     ];
 
-    let currentBuild = "active";
+    let currentSkillTab = "1";
 
-    function renderSkills() {
-      const banner = document.getElementById("build-summary-banner");
-      if (currentBuild === "active") {
-        banner.innerHTML = `<strong class="text-orange-300">🔥 王道アクティブ型（右・右・左・左・右）：</strong> 無〜微課金から上位勢まで一番おすすめの標準ビルド。パエトーン狩り＋1分スワップ＋噴火L5ブーストで最高効率を出します。`;
-      } else {
-        banner.innerHTML = `<strong class="text-sky-300">🛡️ 駐屯・まったり型（左・左・左・左・右）：</strong> 戦力が高くLv2〜3鉱脈を守り切れる人、または操作を少なめにして安定して稼ぎたい方向けのビルドです。`;
-      }
-
-      document.querySelectorAll(".build-btn").forEach(btn => {
-        const active = btn.dataset.build === currentBuild;
-        btn.className = `build-btn text-xs font-bold px-3 py-1.5 rounded-lg transition ${
+    function renderSkillViewer() {
+      document.querySelectorAll(".skill-tab-btn").forEach(btn => {
+        const active = btn.dataset.skillTab === currentSkillTab;
+        btn.className = `skill-tab-btn text-xs font-extrabold px-3 py-1.5 rounded-lg transition ${
           active
             ? "bg-orange-500 text-slate-950 shadow"
             : "text-slate-300 hover:text-white hover:bg-slate-800"
         }`;
       });
 
-      document.getElementById("skill-list").innerHTML = SKILLS.map(s => {
-        const pick = s.rec[currentBuild];
-        const leftCls = pick === "left"
-          ? "border-orange-400/70 bg-orange-500/10 ring-1 ring-orange-400/40"
-          : "border-slate-700/60 bg-slate-900/50 opacity-75";
-        const rightCls = pick === "right"
-          ? "border-orange-400/70 bg-orange-500/10 ring-1 ring-orange-400/40"
-          : "border-slate-700/60 bg-slate-900/50 opacity-75";
-        return `
-          <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl p-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">Lv.${s.lv}</span>
-                <span class="text-[11px] text-slate-400">累計目安: ${s.exp}</span>
-              </div>
-              <span class="text-xs font-bold text-orange-300">推奨：${pick === "left" ? "⬅️ 左" : "➡️ 右"}</span>
-            </div>
+      const list = currentSkillTab === "all"
+        ? SKILL_CARDS
+        : SKILL_CARDS.filter(c => c.lv === currentSkillTab);
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              <div class="border rounded-lg p-2.5 ${leftCls}">
-                <div class="flex items-center justify-between text-xs font-bold mb-0.5">
-                  <span class="text-white">⬅️ 左：${s.left.name}</span>
-                  ${pick === "left" ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500 text-slate-950 font-black">推奨</span>' : ''}
-                </div>
-                <p class="text-[11px] text-slate-300">${s.left.desc}</p>
-              </div>
-              <div class="border rounded-lg p-2.5 ${rightCls}">
-                <div class="flex items-center justify-between text-xs font-bold mb-0.5">
-                  <span class="text-white">➡️ 右：${s.right.name}</span>
-                  ${pick === "right" ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500 text-slate-950 font-black">推奨</span>' : ''}
-                </div>
-                <p class="text-[11px] text-slate-300">${s.right.desc}</p>
-              </div>
-            </div>
-
-            <div class="text-[11px] text-slate-400 mt-2">💬 ${s.tip}</div>
+      document.getElementById("skill-viewer-body").innerHTML = list.map(c => `
+        <div class="bg-slate-900/75 border border-slate-700/70 rounded-2xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-white">${c.title}</div>
           </div>
-        `;
-      }).join("");
+          <div class="rounded-xl overflow-hidden border border-slate-700/70 bg-slate-950 cursor-zoom-in group" onclick="openImgModal('./images/${c.img}', '${c.title}')">
+            <img
+              src="./images/${c.img}.png"
+              alt="${c.title}"
+              class="w-full h-auto block group-hover:scale-[1.01] transition duration-200"
+              onerror="handleMineImgError(this, './images/${c.img}')"
+            >
+            <div class="hidden p-6 text-center text-xs text-slate-400 justify-center">
+              ${c.title}（${c.img}）
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">💡 ${c.note}</p>
+        </div>
+      `).join("");
     }
 
-    document.querySelectorAll(".build-btn").forEach(btn => {
+    document.querySelectorAll(".skill-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        currentBuild = btn.dataset.build;
-        renderSkills();
+        currentSkillTab = btn.dataset.skillTab;
+        renderSkillViewer();
       });
     });
+
+    function openImgModal(basePath, caption) {
+      const modal = document.getElementById("img-modal");
+      const img = document.getElementById("img-modal-src");
+      document.getElementById("img-modal-caption").textContent = caption;
+      delete img.dataset.extStep;
+      img.style.display = "block";
+      img.onerror = function () { handleMineImgError(this, basePath); };
+      img.src = basePath + ".png";
+      modal.classList.remove("hidden");
+    }
+
+    function closeImgModal() {
+      document.getElementById("img-modal").classList.add("hidden");
+    }
 
     // =========================================================
     // 2. 本番アシスト・コックピット（30分タイマー＆フェーズナビ）
@@ -919,7 +946,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      renderSkills();
+      renderSkillViewer();
       updateTimerUI();
     });
   </script>
