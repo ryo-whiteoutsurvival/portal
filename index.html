@@ -548,8 +548,10 @@
     }
 
     @media (max-width: 760px) {
-      .hero { padding: 14px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 14px; }
+      .hero { padding: 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 0; }
+      .hero-banner-box::after { background: linear-gradient(180deg, transparent 78%, rgba(10, 18, 33, 0.7) 100%); }
+      .hero-side { border-left: none; border-top: 1px solid rgba(186, 230, 253, 0.16); padding: 18px 16px; }
       .day-number { font-size: 54px; }
       .next-card { padding: 18px 16px; }
       .hero-showcase-grid { grid-template-columns: 1fr; }
