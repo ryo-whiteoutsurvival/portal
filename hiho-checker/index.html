@@ -213,45 +213,83 @@
       gap: 6px;
     }
 
-    /* Target Skin Selector */
+    /* Target Skin Selector（画像メインカード） */
     .target-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
-    }
-
-    @media (max-width: 540px) {
-      .target-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .target-btn {
       background: var(--bg-card-sub);
-      border: 1.5px solid rgba(125, 211, 252, 0.2);
-      border-radius: 12px;
-      padding: 12px 10px;
+      border: 1.5px solid rgba(125, 211, 252, 0.22);
+      border-radius: 14px;
+      padding: 10px;
       color: var(--text-main);
-      text-align: left;
+      text-align: center;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .target-btn:hover {
+      transform: translateY(-2px);
       border-color: var(--accent-cyan);
     }
 
     .target-btn.selected {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(14, 31, 61, 0.95));
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.2), rgba(14, 31, 61, 0.96));
       border-color: var(--accent-gold);
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 8px 20px rgba(251, 191, 36, 0.14);
     }
 
-    .target-icon {
-      font-size: 20px;
-      margin-bottom: 4px;
+    .target-img-wrap {
+      width: 100%;
+      height: 118px;
+      border-radius: 10px;
+      background: radial-gradient(circle at center, rgba(30, 58, 108, 0.72), rgba(7, 18, 36, 0.92));
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 9px;
+      padding: 6px;
+    }
+
+    .target-btn.selected .target-img-wrap {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .target-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .target-btn:hover .target-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .target-emoji-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+    .target-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
     }
 
     .target-name {
@@ -259,14 +297,36 @@
       font-weight: 800;
       display: block;
       color: #ffffff;
+      line-height: 1.35;
     }
 
     .target-cost {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent-gold);
-      margin-top: 2px;
+      margin-top: 3px;
       display: block;
+    }
+
+    @media (max-width: 560px) {
+      .target-grid {
+        grid-template-columns: 1fr;
+      }
+      .target-btn {
+        flex-direction: row;
+        text-align: left;
+        gap: 12px;
+        padding: 10px 12px;
+      }
+      .target-img-wrap {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      .target-info {
+        align-items: flex-start;
+      }
     }
 
     /* Inputs */
@@ -402,11 +462,41 @@
       font-size: 22px;
       font-weight: 900;
       color: var(--accent-gold);
-      margin-top: 2px;
+      margin-top: 4px;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .mini-icon-wrap {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: rgba(14, 31, 61, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+
+    .mini-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mini-icon-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
     }
 
     .metric-bonus {
@@ -423,7 +513,7 @@
     .metric-sub {
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .success-banner {
@@ -821,7 +911,7 @@
       margin-top: 8px;
     }
 
-    /* 管理者メモ（画像ファイル一覧折りたたみ） */
+    /* 管理者メモ */
     .admin-memo {
       background: rgba(14, 31, 61, 0.55);
       border: 1px solid var(--border-ice);
@@ -848,7 +938,7 @@
     }
     .admin-file-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 8px;
       margin-top: 8px;
     }
@@ -927,19 +1017,48 @@
         <div class="card-title">🎯 STEP 1：狙いのアイテム（永久スキン）を選択</div>
         <div class="target-grid">
           <button type="button" class="target-btn" data-roses="280" data-name="スノーバイク（永久）" onclick="selectTarget(this)">
-            <span class="target-icon">🏍️</span>
-            <span class="target-name">スノーバイク（永久）</span>
-            <span class="target-cost">必要バラ：280個</span>
+            <div class="target-img-wrap">
+              <img
+                src="./images/skin-bike.png"
+                alt="スノーバイク（永久）"
+                onerror="handleHihoImgError(this, './images/skin-bike')"
+              />
+              <div class="target-emoji-fallback">🏍️</div>
+            </div>
+            <div class="target-info">
+              <span class="target-name">スノーバイク（永久）</span>
+              <span class="target-cost">必要バラ：280個</span>
+            </div>
           </button>
+
           <button type="button" class="target-btn" data-roses="480" data-name="重装マンモス（永久）" onclick="selectTarget(this)">
-            <span class="target-icon">🦣</span>
-            <span class="target-name">重装マンモス（永久）</span>
-            <span class="target-cost">必要バラ：480個</span>
+            <div class="target-img-wrap">
+              <img
+                src="./images/skin-mammoth.png"
+                alt="重装マンモス（永久）"
+                onerror="handleHihoImgError(this, './images/skin-mammoth')"
+              />
+              <div class="target-emoji-fallback">🦣</div>
+            </div>
+            <div class="target-info">
+              <span class="target-name">重装マンモス（永久）</span>
+              <span class="target-cost">必要バラ：480個</span>
+            </div>
           </button>
+
           <button type="button" class="target-btn selected" data-roses="1500" data-name="風車 / 鍛炉の都市（永久）" onclick="selectTarget(this)">
-            <span class="target-icon">🏰</span>
-            <span class="target-name">風車 / 鍛炉の都市（永久）</span>
-            <span class="target-cost">必要バラ：1,500個</span>
+            <div class="target-img-wrap">
+              <img
+                src="./images/skin-city.png"
+                alt="風車 / 鍛炉の都市（永久）"
+                onerror="handleHihoImgError(this, './images/skin-city')"
+              />
+              <div class="target-emoji-fallback">🏰</div>
+            </div>
+            <div class="target-info">
+              <span class="target-name">風車 / 鍛炉の都市（永久）</span>
+              <span class="target-cost">必要バラ：1,500個</span>
+            </div>
           </button>
         </div>
 
@@ -978,12 +1097,32 @@
         <div class="result-row-top">
           <div class="metric-box">
             <div class="metric-label">あと必要な「氷結のバラ」</div>
-            <div class="metric-val" id="needRoses">1,500 個</div>
+            <div class="metric-val">
+              <span class="mini-icon-wrap">
+                <img
+                  src="./images/rose.png"
+                  alt="氷結のバラ"
+                  onerror="handleHihoImgError(this, './images/rose')"
+                />
+                <span class="mini-icon-fallback">🌹</span>
+              </span>
+              <span id="needRoses">1,500 個</span>
+            </div>
             <div class="metric-sub" id="targetLabel">目標：風車 / 鍛炉の都市（1,500個）</div>
           </div>
           <div class="metric-box">
             <div class="metric-label">必要「秘宝鍵石」の目安（堅実90%・不足分）</div>
-            <div class="metric-val ice" id="needKeys">約 17,757 個</div>
+            <div class="metric-val ice">
+              <span class="mini-icon-wrap">
+                <img
+                  src="./images/key.png"
+                  alt="秘宝鍵石"
+                  onerror="handleHihoImgError(this, './images/key')"
+                />
+                <span class="mini-icon-fallback">🗝️</span>
+              </span>
+              <span id="needKeys">約 17,757 個</span>
+            </div>
             <div class="metric-sub" id="keyRateNote">確率分岐点テーブル＋線形補間（手持ち鍵石差引後）</div>
           </div>
         </div>
@@ -1201,10 +1340,14 @@
 
     <!-- 管理者メモ：画像ファイル名一覧 -->
     <details class="admin-memo">
-      <summary>🖼️ 管理者メモ：宝箱・報酬アイコン画像の置き方（クリックで開閉）</summary>
+      <summary>🖼️ 管理者メモ：必要な画像ファイル名一覧（hiho-checker/images/）</summary>
       <div class="admin-memo-body">
-        <p><code>hiho-checker/images/</code> フォルダに以下のファイル名（.png / .jpg どちらでも自動対応）で画像を置くと、9マスボードが自動で本物画像に切り替わります。</p>
+        <p><code>hiho-checker/images/</code> フォルダに以下のファイル名（.png / .jpg どちらでも自動対応）で画像を入れてください。</p>
         <div class="admin-file-grid">
+          <div class="admin-file-item"><span>スノーバイク</span><code>skin-bike</code></div>
+          <div class="admin-file-item"><span>重装マンモス</span><code>skin-mammoth</code></div>
+          <div class="admin-file-item"><span>都市スキン</span><code>skin-city</code></div>
+          <div class="admin-file-item"><span>秘宝鍵石</span><code>key</code></div>
           <div class="admin-file-item"><span>華麗（赤）宝箱</span><code>chest-red</code></div>
           <div class="admin-file-item"><span>精緻（金）宝箱</span><code>chest-gold</code></div>
           <div class="admin-file-item"><span>普通（銀）宝箱</span><code>chest-silver</code></div>
