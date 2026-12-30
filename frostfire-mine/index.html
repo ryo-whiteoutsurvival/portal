@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>燃霜鉱区 完全攻略ガイド | 同盟ポータル</title>
+  <!-- 画像読み込みエラー対策を最優先で定義（スマホ遅延対策） -->
+  <script>
+    function handleMineImgError(img, basePath) {
+      var exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG', '.JPEG'];
+      var step = Number(img.dataset.extStep || 0);
+      if (step < exts.length) {
+        img.dataset.extStep = step + 1;
+        img.src = basePath + exts[step];
+      } else {
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.classList.remove('hidden');
+          img.nextElementSibling.style.display = 'flex';
+        }
+      }
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +79,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-extrabold text-white">燃霜鉱区 攻略＆本番アシスト</h1>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">v1.2</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">v1.3</span>
           </div>
           <p class="text-[11px] text-slate-400">30分コックピット・スキル最適解・立ち回り図解</p>
         </div>
@@ -299,7 +316,6 @@
       </h2>
 
       <div class="space-y-3">
-        <!-- フェーズ1 -->
         <div class="bg-slate-900/75 border-l-4 border-sky-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
           <div class="w-16 h-16 rounded-xl bg-slate-950 border border-sky-400/40 overflow-hidden shrink-0 flex items-center justify-center">
             <img src="./images/move.png" alt="都市移転" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/move')">
@@ -317,7 +333,6 @@
           </div>
         </div>
 
-        <!-- フェーズ2 -->
         <div class="bg-slate-900/75 border-l-4 border-emerald-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
           <div class="flex gap-2 shrink-0">
             <div class="w-16 h-16 rounded-xl bg-slate-950 border border-emerald-400/40 overflow-hidden flex items-center justify-center">
@@ -341,7 +356,6 @@
           </div>
         </div>
 
-        <!-- フェーズ3 -->
         <div class="bg-slate-900/75 border-l-4 border-orange-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
           <div class="flex gap-2 shrink-0">
             <div class="w-16 h-16 rounded-xl bg-slate-950 border border-orange-400/50 overflow-hidden flex items-center justify-center">
@@ -366,7 +380,6 @@
           </div>
         </div>
 
-        <!-- フェーズ4 -->
         <div class="bg-slate-900/75 border-l-4 border-violet-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
           <div class="w-16 h-16 rounded-xl bg-slate-950 border border-violet-400/40 overflow-hidden shrink-0 flex items-center justify-center">
             <img src="./images/smelter.png" alt="中央製錬所" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/smelter')">
@@ -438,24 +451,6 @@
   </div>
 
   <script>
-    // =========================================================
-    // 0. 画像フォールバック共通関数
-    // =========================================================
-    function handleMineImgError(img, basePath) {
-      const exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
-      const step = Number(img.dataset.extStep || 0);
-      if (step < exts.length) {
-        img.dataset.extStep = step + 1;
-        img.src = basePath + exts[step];
-      } else {
-        img.style.display = 'none';
-        if (img.nextElementSibling) {
-          img.nextElementSibling.classList.remove('hidden');
-          img.nextElementSibling.style.display = 'flex';
-        }
-      }
-    }
-
     // =========================================================
     // 1. スキルデータ＆ビルドシミュレーター
     // =========================================================
