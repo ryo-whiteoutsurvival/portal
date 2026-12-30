@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>燃霜鉱区 完全攻略ガイド | 同盟ポータル</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(249, 115, 22, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 5%, rgba(56, 189, 248, 0.14), transparent 40%),
+        linear-gradient(180deg, #070c18 0%, #0d1526 50%, #070b14 100%);
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased pb-16">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-900/85 border-b border-slate-700/60">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-sky-500 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0 text-lg">
+          🌋
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
+            燃霜鉱区 攻略ガイド
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">v1.0</span>
+          </h1>
+          <p class="text-[11px] text-slate-400">30分間の立ち回り・スキル最適解・本番タイマー</p>
+        </div>
+      </div>
+
+      <a href="../" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600/70 transition flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        ポータルへ戻る
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- ① 本番・練習用 30分攻略タイマー -->
+    <section class="bg-gradient-to-br from-slate-800/85 to-slate-900/95 border border-orange-500/40 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">⏱ 本番アシストタイマー</span>
+            <span id="timer-phase-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-600">待機中</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white">燃霜 30分フェーズタイマー</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            開始と同時に押すと、噴火鉱脈の15秒前（Lv5スキル準備）や製錬所解放を通知します。
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 bg-slate-950/70 border border-slate-700/70 rounded-2xl px-4 py-3">
+          <div class="text-center sm:text-left min-w-[115px]">
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider">残り時間</div>
+            <div id="timer-display" class="text-3xl font-black text-sky-300 tabular-nums leading-tight">30:00</div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="btn-timer-start" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 transition">
+              ▶ スタート
+            </button>
+            <button id="btn-timer-reset" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+              リセット
+            </button>
+            <button id="btn-sound-toggle" type="button" class="text-xs font-semibold px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition" title="通知音の切り替え">
+              🔇 音OFF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 次の合図アラートバー -->
+      <div id="timer-alert-box" class="mt-4 bg-slate-950/60 border border-slate-700/60 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="timer-next-event" class="text-slate-200 font-medium">
+          次の合図：<strong class="text-sky-300">27:00（偵察終了・パエトーン狩り開始）</strong>
+        </div>
+        <button id="btn-swap-ping" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 transition">
+          🔄 1分スワップ計測：<span id="swap-countdown">待機</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ② 基本ルール・参加条件・有効バフ -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- 基本ルール＆チェックリスト -->
+      <div class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center text-xs font-bold">1</span>
+            基本ルール ＆ 入場前チェック
+          </h2>
+          <ul class="text-xs text-slate-300 space-y-1.5 mt-3 leading-relaxed">
+            <li>• <strong class="text-white">完全ソロイベント</strong>（大溶鉱炉Lv16以上／2週に1度・火曜開催）</li>
+            <li>• <strong class="text-emerald-300">兵士の損失ゼロ！</strong>（戦場専用兵士が無制限。ただし負けると英雄が5分クールダウン）</li>
+            <li>• <strong class="text-white">開催時間帯（JST）：</strong> 11:00 / 14:00 / 20:00 / 23:00 / 01:00 / 03:00 / 06:00</li>
+            <li>• <strong class="text-amber-300">目玉報酬：</strong> 領主宝石の強化素材（約15万オリハルコンで主要採集報酬コンプ）</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-900/75 border border-slate-700/60 rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-bold text-sky-300 mb-1">📋 入場5分前チェックリスト</div>
+          <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+            <input type="checkbox" class="rounded accent-sky-400 w-4 h-4">
+            <span>出征中・採集中の部隊が<strong>0部隊</strong>（全軍帰還済み）</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+            <input type="checkbox" class="rounded accent-sky-400 w-4 h-4">
+            <span>都市強化バフ（出撃容量・行軍速度など）を確認</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+            <input type="checkbox" class="rounded accent-sky-400 w-4 h-4">
+            <span>ペットスキルは<strong>ユキヒョウ</strong>のみ有効（他ペットは戦闘前確認）</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- バフ適用＆専門家ケイシー -->
+      <div class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-xs font-bold">2</span>
+            効くバフ・効かないバフ ＆ 移動仕様
+          </h2>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-emerald-950/35 border border-emerald-500/30 rounded-xl p-3">
+              <div class="font-bold text-emerald-300 mb-1.5">⭕ 有効なもの</div>
+              <ul class="space-y-1 text-slate-300 text-[11.5px]">
+                <li>• 英雄Lv / 装備 / スキル</li>
+                <li>• 都市強化（攻撃/防御/容量）</li>
+                <li>• 暁の島 / ステーションバフ</li>
+                <li>• 行軍加速アイテム</li>
+                <li>• ペット「ユキヒョウ」</li>
+              </ul>
+            </div>
+            <div class="bg-rose-950/35 border border-rose-500/30 rounded-xl p-3">
+              <div class="font-bold text-rose-300 mb-1.5">❌ 無効なもの</div>
+              <ul class="space-y-1 text-slate-300 text-[11.5px]">
+                <li>• 執政官スキル</li>
+                <li>• 官職任命バフ</li>
+                <li>• 同盟領地スキル</li>
+                <li>• エラスモ等の他ペット</li>
+                <li>• （ダイヤ温存なら無バフOK）</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/75 border border-slate-700/60 rounded-xl p-3 text-xs text-slate-300 leading-relaxed">
+          <strong class="text-amber-300">✈️ 都市移転の仕様：</strong>
+          <strong>6分に1回、無料移転</strong>ができます。クールダウン中も「上級都市移転」アイテムを最大5回まで使用可能です。
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 燃霜スキル選択ガイド（ビルド切り替えシミュレーター） -->
+    <section class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 flex items-center justify-center text-xs font-bold">3</span>
+            燃霜スキル最適ルート（パエトーン討伐で解放）
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Lv1兵士=75EXP / Lv2兵士=150EXP。赤丸が付いたら出征中でもすぐ学習しましょう！</p>
+        </div>
+
+        <!-- ビルド切替ボタン -->
+        <div class="inline-flex flex-wrap gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-700">
+          <button type="button" data-build="active" class="build-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">
+            🔥 王道アクティブ（右右左左右）
+          </button>
+          <button type="button" data-build="garrison" class="build-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">
+            🛡️ 駐屯・まったり型（左左左左右）
+          </button>
+        </div>
+      </div>
+
+      <div id="build-summary-banner" class="mb-4 bg-slate-900/80 border border-sky-500/30 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+        <!-- JSで更新 -->
+      </div>
+
+      <div id="skill-list" class="space-y-2.5">
+        <!-- JSで5段階生成 -->
+      </div>
+    </section>
+
+    <!-- ④ 30分間の立ち回りタイムライン -->
+    <section class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <h2 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+        <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-xs font-bold">4</span>
+        30分間の立ち回りタイムライン
+      </h2>
+
+      <div class="space-y-3">
+        <!-- フェーズ1 -->
+        <div class="bg-slate-900/75 border-l-4 border-sky-400 rounded-r-xl p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-sky-300">残り 30:00 〜 27:00（開幕3分間）</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">偵察・場所決め</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">強い人が少なく「パエトーン＋鉱脈」が密集した場所へ移転準備</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            最初の3分間は戦闘できません。無〜微課金は激戦区の中央（Lv3鉱脈）を避け、<strong>Lv1とLv2鉱脈の境目で周囲に他プレイヤーが少ない場所</strong>を見つけて、開幕と同時に無料移転します。
+          </p>
+        </div>
+
+        <!-- フェーズ2 -->
+        <div class="bg-slate-900/75 border-l-4 border-emerald-400 rounded-r-xl p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-emerald-300">残り 27:00 〜 20:00（序盤・スキル解放）</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">パエ狩り＆欠片拾い</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">パエトーン狩りで一気にスキル解放 ＋ 鉱脈1発殴り＆欠片回収</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            パエトーン兵士（Lv2推奨）を複数部隊で狩り、<strong>L3左スキル</strong>まで最速で開けます。同時に、警備兵付きのノーマル鉱脈を1部隊で叩いてすぐ撤退すると<strong>「オリハルコンの欠片」が3つ散らばる</strong>ので、<strong>イベント専用別枠スロット</strong>で休まず拾い続けます！
+          </p>
+        </div>
+
+        <!-- フェーズ3 -->
+        <div class="bg-slate-900/75 border-l-4 border-orange-400 rounded-r-xl p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-orange-300">残り 20:00 ＆ 残り 10:00（各2分間）</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-400/30">最重要：噴火鉱脈</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">【鉄則】残り20:05・10:05に「L5右スキル」を発動してから全部隊出征！</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            開始10分後（残り20:00）と20分後（残り10:00）に青い「噴火鉱脈」が大量発生します（20秒で4,000個以上）。<br>
+            <strong class="text-amber-300">⚠️ 超重要：</strong>L5右スキル（採集速度+50%）は<strong>「出征前」に押さないと効果が乗りません！</strong> 噴火10秒前には部隊を帰還させてスキルを押し、空いている噴火鉱脈へ全軍突撃しましょう（通常20秒→約11秒で掘り終えます）。
+          </p>
+        </div>
+
+        <!-- フェーズ4 -->
+        <div class="bg-slate-900/75 border-l-4 border-violet-400 rounded-r-xl p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-violet-300">残り 07:00 〜 00:00（終盤）</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30">製錬所 or 外周稼ぎ</span>
+          </div>
+          <h3 class="text-sm font-bold text-white mb-1">中央「製錬所」の解放！戦力次第で行くか捨てるか即判断</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            残り7分で中央の製錬所シールドが解けます（占領時間の累計10位以内に追加報酬）。
+            <br>• <strong class="text-white">戦力に自信あり：</strong> 解放直前に隣へ移転し、1〜2軍をすぐ送り込んで占領時間を稼ぐ。
+            <br>• <strong class="text-white">無〜微課金・格上多数：</strong> <strong>製錬所はスルーが正解！</strong> 周囲が中央に集まった隙に、外周のLv2〜3鉱脈・1分スワップ・欠片拾いを続けた方が確実に順位が上がります。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 差がつくコツ ＆ 絶対NG行動 -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-slate-800/55 border border-emerald-500/30 rounded-2xl p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-emerald-300 mb-2.5 flex items-center gap-1.5">
+          💡 スコアが2倍伸びる3大テクニック
+        </h3>
+        <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+          <li><strong class="text-white">1. 「1分スワップ」を止めない：</strong> L3左取得後、1分に1回だけ鉱脈を抜き差しして再占領すると毎回+5,000pt（20回で約10万pt！）。同じ鉱脈でも一度抜いて入り直せば発動します。</li>
+          <li><strong class="text-white">2. 別枠の欠片拾いを遊ばせない：</strong> 専用スロットで落ちているオリハルコンを拾い続けます（Lv1計4,000 / Lv2計5,000 / Lv3計6,000）。他人が叩いて放置した欠片も横取りOK！</li>
+          <li><strong class="text-white">3. 終盤は全軍を鉱脈へ：</strong> 残り2〜3分でパエトーンがいなくなったら、全行軍をLv2〜3鉱脈に放り込んで最後まで掘り切ります。</li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-800/55 border border-rose-500/30 rounded-2xl p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-rose-300 mb-2.5 flex items-center gap-1.5">
+          🚫 やってはいけない最大の失点（NG集）
+        </h3>
+        <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+          <li><strong class="text-white">1. 負ける勝負に固執する：</strong> 防衛や奪い合いで敗北すると、その英雄が<strong>5分間使用不能</strong>になり行軍枠が丸々消えます。格上が来たら即撤退して隣の鉱脈へ！</li>
+          <li><strong class="text-white">2. 出発後に採集スキルを押す：</strong> L4・L5の採集効率バフは<strong>「出征前」に発動していないと無効</strong>です。スキル取得直後や移転後に一度戻して入れ直しましょう。</li>
+          <li><strong class="text-white">3. 他人の目の前で噴火・欠片を取り合う：</strong> 競争が起きたら即諦めて反対側へ飛ぶ方が時間ロスが少なく稼げます。</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. スキルデータ＆ビルドシミュレーター
+    // =========================================================
+    const SKILLS = [
+      {
+        lv: 1, exp: "200 EXP",
+        left:  { name: "自動獲得", desc: "毎分 +1,080 オリハルコンを自動獲得（完全放置・駐屯向き）" },
+        right: { name: "パエトーン討伐ボーナス", desc: "パエトーン兵士を1体倒すごとに +1,500 オリハルコン獲得" },
+        rec: { active: "right", garrison: "left" },
+        tip: "Lv5まで上げながら戦う王道スタイルは「右」一択。中〜重課金で高Lv鉱脈をずっと占領し続けるなら「左」も強力。"
+      },
+      {
+        lv: 2, exp: "500 EXP",
+        left:  { name: "出征部隊数増加", desc: "1回で派遣できる部隊数 +12,000（戦闘・防衛が有利に）" },
+        right: { name: "行軍速度アップ", desc: "兵士の出征移動速度 +25%（先着率＆討伐回転率アップ）" },
+        rec: { active: "right", garrison: "left" },
+        tip: "先着やパエ狩りの回転を優先するなら「右」。高Lv鉱脈・製錬所の奪い合いに勝ちたい強者は「左」がおすすめ。"
+      },
+      {
+        lv: 3, exp: "900 EXP",
+        left:  { name: "占領成功ボーナス", desc: "ノーマル鉱脈の占領成功で +5,000（1分に1回発動・最重要！）" },
+        right: { name: "占領失敗ボーナス", desc: "占領失敗時に +5,000（1分に1回発動）" },
+        rec: { active: "left", garrison: "left" },
+        tip: "基本「左」一択！敗北は英雄5分クールダウンになるため右は非推奨。1分ごとに鉱脈を抜き差し（スワップ）して毎回+5,000稼ぎましょう。"
+      },
+      {
+        lv: 4, exp: "1,500 EXP",
+        left:  { name: "採集効率アップ", desc: "鉱脈占領時のオリハルコン獲得効率 +15%（噴火も時短！）" },
+        right: { name: "回復時間短縮", desc: "敗北時の英雄クールダウンを30%短縮" },
+        rec: { active: "left", garrison: "left" },
+        tip: "負けない立ち回りが基本なので「左」一択！噴火鉱脈の採集も20秒→約17秒へ短縮されます。"
+      },
+      {
+        lv: 5, exp: "2,200 EXP前後",
+        left:  { name: "略奪の達人", desc: "他プレイヤーの部隊撃破でオリハルコン獲得（対人戦闘狂向け）" },
+        right: { name: "採集ブースター", desc: "60秒間、オリハルコン採集速度 +50%（CD5分・出征前発動必須）" },
+        rec: { active: "right", garrison: "right" },
+        tip: "「右」が圧倒的におすすめ！残り20:05と10:05（噴火鉱脈の直前）に発動→全部隊出征で約11秒掘りが最強です。"
+      }
+    ];
+
+    let currentBuild = "active";
+
+    function renderSkills() {
+      const banner = document.getElementById("build-summary-banner");
+      if (currentBuild === "active") {
+        banner.innerHTML = `<strong class="text-orange-300">🔥 王道アクティブ型（右・右・左・左・右）：</strong> 無〜微課金から上位勢まで一番おすすめの標準ビルド。パエトーン狩り＋1分スワップ＋噴火L5ブーストで最高効率を出します。`;
+      } else {
+        banner.innerHTML = `<strong class="text-sky-300">🛡️ 駐屯・まったり型（左・左・左・左・右）：</strong> 戦力が高くLv2〜3鉱脈を守り切れる人、または操作を少なめにして安定して稼ぎたい方向けのビルドです。`;
+      }
+
+      document.querySelectorAll(".build-btn").forEach(btn => {
+        const active = btn.dataset.build === currentBuild;
+        btn.className = `build-btn text-xs font-bold px-3 py-1.5 rounded-lg transition ${
+          active
+            ? "bg-orange-500 text-slate-950 shadow"
+            : "text-slate-300 hover:text-white hover:bg-slate-800"
+        }`;
+      });
+
+      document.getElementById("skill-list").innerHTML = SKILLS.map(s => {
+        const pick = s.rec[currentBuild];
+        const leftCls = pick === "left"
+          ? "border-orange-400/70 bg-orange-500/10 ring-1 ring-orange-400/40"
+          : "border-slate-700/60 bg-slate-900/50 opacity-75";
+        const rightCls = pick === "right"
+          ? "border-orange-400/70 bg-orange-500/10 ring-1 ring-orange-400/40"
+          : "border-slate-700/60 bg-slate-900/50 opacity-75";
+        return `
+          <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">Lv.${s.lv}</span>
+                <span class="text-[11px] text-slate-400">累計目安: ${s.exp}</span>
+              </div>
+              <span class="text-xs font-bold text-orange-300">推奨：${pick === "left" ? "⬅️ 左" : "➡️ 右"}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              <div class="border rounded-lg p-2.5 ${leftCls}">
+                <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                  <span class="text-white">⬅️ 左：${s.left.name}</span>
+                  ${pick === "left" ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500 text-slate-950 font-black">推奨</span>' : ''}
+                </div>
+                <p class="text-[11px] text-slate-300">${s.left.desc}</p>
+              </div>
+              <div class="border rounded-lg p-2.5 ${rightCls}">
+                <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+                  <span class="text-white">➡️ 右：${s.right.name}</span>
+                  ${pick === "right" ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-500 text-slate-950 font-black">推奨</span>' : ''}
+                </div>
+                <p class="text-[11px] text-slate-300">${s.right.desc}</p>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-400 mt-2">💬 ${s.tip}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".build-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentBuild = btn.dataset.build;
+        renderSkills();
+      });
+    });
+
+    // =========================================================
+    // 2. 本番アシスト 30分タイマー ＆ 1分スワップ計測
+    // =========================================================
+    let remainSec = 1800;
+    let timerId = null;
+    let soundOn = false;
+    let audioCtx = null;
+    let swapSec = 0;
+    let swapId = null;
+
+    function playBeep(freq = 880, duration = 0.16) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timer-display").textContent = formatTime(remainSec);
+      const badge = document.getElementById("timer-phase-badge");
+      const nextEl = document.getElementById("timer-next-event");
+
+      if (remainSec === 1800 && !timerId) {
+        badge.textContent = "待機中";
+        nextEl.innerHTML = `次の合図：<strong class="text-sky-300">27:00（偵察終了・パエトーン狩り開始）</strong>`;
+        return;
+      }
+
+      if (remainSec > 1620) {
+        badge.textContent = "偵察タイム（戦闘不可）";
+        nextEl.innerHTML = `次の合図：<strong class="text-sky-300">27:00（あと${remainSec - 1620}秒で開始！）</strong>`;
+      } else if (remainSec > 1215) {
+        badge.textContent = "序盤：パエ狩り＆欠片拾い";
+        nextEl.innerHTML = `次の合図：<strong class="text-orange-300">20:15（第1回 噴火鉱脈の15秒前！全部隊帰還＆Lv5右準備）</strong>`;
+      } else if (remainSec > 1200) {
+        badge.textContent = "🔥 まもなく第1噴火！";
+        nextEl.innerHTML = `<strong class="text-amber-300">⚠️ 今すぐLv5右スキル発動準備！20:00で一斉出征！</strong>`;
+      } else if (remainSec > 615) {
+        badge.textContent = "中盤：スワップ＆パエ狩り";
+        nextEl.innerHTML = `次の合図：<strong class="text-orange-300">10:15（第2回 噴火鉱脈の15秒前！Lv5右準備）</strong>`;
+      } else if (remainSec > 600) {
+        badge.textContent = "🔥 まもなく第2噴火！";
+        nextEl.innerHTML = `<strong class="text-amber-300">⚠️ 今すぐLv5右スキル発動準備！10:00で一斉出征！</strong>`;
+      } else if (remainSec > 435) {
+        badge.textContent = "終盤戦準備";
+        nextEl.innerHTML = `次の合図：<strong class="text-violet-300">07:15（中央「製錬所」解放15秒前！）</strong>`;
+      } else if (remainSec > 0) {
+        badge.textContent = "⚔️ ラストスパート（製錬所解放中）";
+        nextEl.innerHTML = `終了まで <strong class="text-sky-300">${formatTime(remainSec)}</strong>（最後まで鉱脈採掘＆欠片拾い！）`;
+      } else {
+        badge.textContent = "終了！";
+        nextEl.innerHTML = `<strong class="text-emerald-300">お疲れさまでした！</strong>`;
+      }
+    }
+
+    document.getElementById("btn-timer-start").addEventListener("click", (e) => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        e.currentTarget.textContent = "▶ 再開";
+        return;
+      }
+      if (soundOn && !audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) {}
+      }
+      e.currentTarget.textContent = "⏸ 一時停止";
+      timerId = setInterval(() => {
+        if (remainSec > 0) {
+          remainSec--;
+          // 重要タイミング通知（27:00, 20:15, 20:00, 10:15, 10:00, 07:15, 07:00, 00:00）
+          if ([1620, 1215, 1200, 615, 600, 435, 420, 0].includes(remainSec)) {
+            playBeep(remainSec === 1215 || remainSec === 615 ? 1046 : 880, 0.25);
+          }
+          updateTimerUI();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+          document.getElementById("btn-timer-start").textContent = "▶ スタート";
+        }
+      }, 1000);
+    });
+
+    document.getElementById("btn-timer-reset").addEventListener("click", () => {
+      clearInterval(timerId);
+      timerId = null;
+      remainSec = 1800;
+      document.getElementById("btn-timer-start").textContent = "▶ スタート";
+      updateTimerUI();
+    });
+
+    document.getElementById("btn-sound-toggle").addEventListener("click", (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? "🔊 音ON" : "🔇 音OFF";
+      if (soundOn) playBeep(784, 0.12);
+    });
+
+    // 1分スワップ用ミニカウントダウン
+    document.getElementById("btn-swap-ping").addEventListener("click", () => {
+      clearInterval(swapId);
+      swapSec = 60;
+      const el = document.getElementById("swap-countdown");
+      el.textContent = "60秒";
+      swapId = setInterval(() => {
+        swapSec--;
+        if (swapSec > 0) {
+          el.textContent = `${swapSec}秒`;
+        } else {
+          clearInterval(swapId);
+          swapId = null;
+          el.textContent = "🔔 抜き差しOK!";
+          playBeep(1174, 0.22);
+        }
+      }, 1000);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSkills();
+      updateTimerUI();
+    });
+  </script>
+</body>
+</html>
