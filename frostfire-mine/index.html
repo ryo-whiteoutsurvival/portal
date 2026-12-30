@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -24,89 +24,188 @@
     body {
       background:
         radial-gradient(circle at 15% 0%, rgba(249, 115, 22, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 5%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 5%, rgba(56, 189, 248, 0.16), transparent 40%),
         linear-gradient(180deg, #070c18 0%, #0d1526 50%, #070b14 100%);
       min-height: 100vh;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    @keyframes warnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
+      50% { box-shadow: 0 0 24px 2px rgba(249, 115, 22, 0.7); }
+    }
+    .warn-pulse {
+      animation: warnPulse 1.4s infinite;
+    }
   </style>
 </head>
 <body class="text-slate-100 font-sans antialiased pb-16">
 
-  <!-- ヘッダー -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-900/85 border-b border-slate-700/60">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-sky-500 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0 text-lg">
-          🌋
+  <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 space-y-6">
+
+    <!-- トップヘッダー（燃霜バナー一体型） -->
+    <header class="bg-slate-900/90 border border-sky-400/25 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="relative w-full aspect-video bg-slate-950 border-b border-slate-700/60 overflow-hidden">
+        <img
+          src="../images/frostfire-banner.png"
+          alt="燃霜鉱区攻略ガイド"
+          class="w-full h-full object-cover block"
+          onerror="handleMineImgError(this, '../images/frostfire-banner')"
+        >
+        <div class="hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 to-sky-950">
+          <div class="text-3xl mb-1">🌋</div>
+          <div class="text-xl font-black text-white">燃霜鉱区 完全攻略ガイド</div>
         </div>
+      </div>
+      <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-slate-900/95">
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
-            燃霜鉱区 攻略ガイド
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">v1.0</span>
-          </h1>
-          <p class="text-[11px] text-slate-400">30分間の立ち回り・スキル最適解・本番タイマー</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold text-white">燃霜鉱区 攻略＆本番アシスト</h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">v1.1</span>
+          </div>
+          <p class="text-[11px] text-slate-400">30分コックピット・スキル最適解・立ち回り図解</p>
+        </div>
+        <a href="../" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600/70 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          ポータルへ戻る
+        </a>
+      </div>
+    </header>
+
+    <!-- ① 本番アシスト・コックピット（司令室） -->
+    <section class="bg-gradient-to-br from-slate-800/85 to-slate-950/95 border border-sky-500/35 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+      <!-- 上段：タイマー＆時間調整 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-700/60">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/40">⏱ 本番アシスト・コックピット</span>
+            <span id="timer-phase-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-600">待機中</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">30分リアルタイム司令室</h2>
+          <p class="text-xs text-slate-400">途中から始めた場合は「±1分 / ±10秒」でゲーム内の残り時間にピタッと合わせられます。</p>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-700/80 rounded-2xl p-3 sm:px-4 flex flex-col sm:flex-row items-center gap-3">
+          <div class="text-center sm:text-left min-w-[120px]">
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider">残り時間</div>
+            <div id="timer-display" class="text-4xl font-black text-sky-300 tabular-nums leading-none mt-0.5">30:00</div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 items-center sm:items-end">
+            <div class="flex flex-wrap justify-center gap-1.5">
+              <button id="btn-timer-start" type="button" class="text-xs font-extrabold px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 transition shadow">
+                ▶ スタート
+              </button>
+              <button id="btn-timer-reset" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+                リセット
+              </button>
+              <button id="btn-sound-toggle" type="button" class="text-xs font-semibold px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition">
+                🔇 音OFF
+              </button>
+            </div>
+            <!-- 時間合わせボタン -->
+            <div class="flex items-center gap-1 text-[11px]">
+              <span class="text-slate-500 mr-0.5">微調整:</span>
+              <button type="button" onclick="adjustTime(60)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">+1分</button>
+              <button type="button" onclick="adjustTime(10)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">+10秒</button>
+              <button type="button" onclick="adjustTime(-10)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">-10秒</button>
+              <button type="button" onclick="adjustTime(-60)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">-1分</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <a href="../" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600/70 transition flex items-center gap-1">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        ポータルへ戻る
-      </a>
-    </div>
-  </header>
+      <!-- 30分横長プログレスバー -->
+      <div class="space-y-2 pt-1 pb-2">
+        <div class="relative w-full h-3 bg-slate-950 rounded-full border border-slate-700/80 overflow-visible">
+          <div id="timeline-progress-fill" class="h-full bg-gradient-to-r from-sky-500 via-orange-400 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <!-- イベント目印ピン -->
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-sky-300 border-2 border-slate-950" style="left: 10%;" title="27:00 偵察終了・移転"></div>
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-400 border-2 border-slate-950" style="left: 33.3%;" title="20:00 第1回噴火"></div>
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-400 border-2 border-slate-950" style="left: 66.7%;" title="10:00 第2回噴火"></div>
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-violet-400 border-2 border-slate-950" style="left: 76.7%;" title="07:00 製錬所解放"></div>
+        </div>
+        <div class="relative h-5 text-[10px] font-bold text-slate-400 select-none">
+          <span class="absolute left-0">30:00</span>
+          <span class="absolute -translate-x-1/2 text-sky-300" style="left: 10%;">27:00 移転</span>
+          <span class="absolute -translate-x-1/2 text-orange-300" style="left: 33.3%;">20:00 噴火①</span>
+          <span class="absolute -translate-x-1/2 text-orange-300" style="left: 66.7%;">10:00 噴火②</span>
+          <span class="absolute -translate-x-1/2 text-violet-300" style="left: 76.7%;">07:00 製錬</span>
+          <span class="absolute right-0">00:00</span>
+        </div>
+      </div>
 
-  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
-
-    <!-- ① 本番・練習用 30分攻略タイマー -->
-    <section class="bg-gradient-to-br from-slate-800/85 to-slate-900/95 border border-orange-500/40 rounded-2xl p-4 sm:p-6 shadow-xl">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-1">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30">⏱ 本番アシストタイマー</span>
-            <span id="timer-phase-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-600">待機中</span>
+      <!-- 中段：今やるべきこと（大型画像＋指示カード） -->
+      <div id="phase-action-card" class="bg-slate-900/90 border-2 border-sky-500/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 transition">
+        <div id="phase-img-box" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-slate-950 border-2 border-sky-400/50 overflow-hidden shrink-0 flex items-center justify-center shadow-lg">
+          <!-- JSでフェーズ切替時のみ更新 -->
+        </div>
+        <div class="flex-1 text-center sm:text-left space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span id="phase-kicker" class="text-[11px] font-black px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30">PHASE</span>
+            <span id="phase-countdown-text" class="text-xs font-extrabold text-amber-300 tabular-nums">次の合図まで --:--</span>
           </div>
-          <h2 class="text-base sm:text-lg font-bold text-white">燃霜 30分フェーズタイマー</h2>
-          <p class="text-xs text-slate-400 mt-0.5">
-            開始と同時に押すと、噴火鉱脈の15秒前（Lv5スキル準備）や製錬所解放を通知します。
+          <h3 id="phase-title" class="text-base sm:text-lg font-black text-white leading-snug">
+            スタートで30分タイマーを開始
+          </h3>
+          <p id="phase-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            イベント開始と同時にスタートを押すと、今やるべき行動が大きく表示されます。
           </p>
         </div>
-
-        <div class="flex flex-col sm:flex-row items-center gap-3 bg-slate-950/70 border border-slate-700/70 rounded-2xl px-4 py-3">
-          <div class="text-center sm:text-left min-w-[115px]">
-            <div class="text-[10px] text-slate-400 uppercase tracking-wider">残り時間</div>
-            <div id="timer-display" class="text-3xl font-black text-sky-300 tabular-nums leading-tight">30:00</div>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <button id="btn-timer-start" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 transition">
-              ▶ スタート
-            </button>
-            <button id="btn-timer-reset" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
-              リセット
-            </button>
-            <button id="btn-sound-toggle" type="button" class="text-xs font-semibold px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition" title="通知音の切り替え">
-              🔇 音OFF
-            </button>
-          </div>
-        </div>
       </div>
 
-      <!-- 次の合図アラートバー -->
-      <div id="timer-alert-box" class="mt-4 bg-slate-950/60 border border-slate-700/60 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div id="timer-next-event" class="text-slate-200 font-medium">
-          次の合図：<strong class="text-sky-300">27:00（偵察終了・パエトーン狩り開始）</strong>
-        </div>
-        <button id="btn-swap-ping" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 transition">
-          🔄 1分スワップ計測：<span id="swap-countdown">待機</span>
+      <!-- 下段：3つの画像付き独立クールダウンボタン -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <!-- 1分スワップ -->
+        <button id="btn-cd-swap" type="button" onclick="triggerSwapCd()" class="bg-slate-900/85 hover:bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-center gap-3 text-left transition">
+          <div class="w-12 h-12 rounded-xl bg-slate-950 border border-sky-400/40 overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="./images/vein.png" alt="ノーマル鉱脈" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/vein')">
+            <span class="hidden text-xl">⛏️</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-white">🔄 1分スワップ (L3左)</div>
+            <div id="cd-swap-status" class="text-xs font-bold text-sky-300 mt-0.5">タップで60秒計測</div>
+            <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+              <div id="cd-swap-bar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- L5右 採集ブースト -->
+        <button id="btn-cd-boost" type="button" onclick="triggerBoostCd()" class="bg-slate-900/85 hover:bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-center gap-3 text-left transition">
+          <div class="w-12 h-12 rounded-xl bg-slate-950 border border-amber-400/40 overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="./images/skill-5r.png" alt="採集ブースター" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/skill-5r')">
+            <span class="hidden text-xl">⚡</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-white">⚡ 採集ブースト (L5右)</div>
+            <div id="cd-boost-status" class="text-xs font-bold text-amber-300 mt-0.5">発動時にタップ (CD5分)</div>
+            <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+              <div id="cd-boost-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- 無料都市移転 -->
+        <button id="btn-cd-move" type="button" onclick="triggerMoveCd()" class="bg-slate-900/85 hover:bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-center gap-3 text-left transition">
+          <div class="w-12 h-12 rounded-xl bg-slate-950 border border-emerald-400/40 overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="./images/move.png" alt="都市移転" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/move')">
+            <span class="hidden text-xl">✈️</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-white">✈️ 無料移転 (CD6分)</div>
+            <div id="cd-move-status" class="text-xs font-bold text-emerald-300 mt-0.5">移転時にタップ (CD6分)</div>
+            <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+              <div id="cd-move-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
         </button>
       </div>
     </section>
 
     <!-- ② 基本ルール・参加条件・有効バフ -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- 基本ルール＆チェックリスト -->
       <div class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2">
@@ -138,7 +237,6 @@
         </div>
       </div>
 
-      <!-- バフ適用＆専門家ケイシー -->
       <div class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col justify-between gap-4">
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2 mb-3">
@@ -169,14 +267,20 @@
           </div>
         </div>
 
-        <div class="bg-slate-900/75 border border-slate-700/60 rounded-xl p-3 text-xs text-slate-300 leading-relaxed">
-          <strong class="text-amber-300">✈️ 都市移転の仕様：</strong>
-          <strong>6分に1回、無料移転</strong>ができます。クールダウン中も「上級都市移転」アイテムを最大5回まで使用可能です。
+        <div class="bg-slate-900/75 border border-slate-700/60 rounded-xl p-3 flex items-center gap-3 text-xs text-slate-300 leading-relaxed">
+          <div class="w-11 h-11 rounded-lg bg-slate-950 border border-amber-400/30 overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="./images/move.png" alt="都市移転" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/move')">
+            <span class="hidden text-xl">✈️</span>
+          </div>
+          <div>
+            <strong class="text-amber-300">都市移転の仕様：</strong>
+            <strong>6分に1回、無料移転</strong>ができます。クールダウン中も「上級都市移転」アイテムを最大5回まで使用可能です。
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ③ 燃霜スキル選択ガイド（ビルド切り替えシミュレーター） -->
+    <!-- ③ 燃霜スキル選択ガイド -->
     <section class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-6 shadow-xl">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
@@ -187,7 +291,6 @@
           <p class="text-xs text-slate-400 mt-0.5">Lv1兵士=75EXP / Lv2兵士=150EXP。赤丸が付いたら出征中でもすぐ学習しましょう！</p>
         </div>
 
-        <!-- ビルド切替ボタン -->
         <div class="inline-flex flex-wrap gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-700">
           <button type="button" data-build="active" class="build-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">
             🔥 王道アクティブ（右右左左右）
@@ -198,72 +301,102 @@
         </div>
       </div>
 
-      <div id="build-summary-banner" class="mb-4 bg-slate-900/80 border border-sky-500/30 rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
-        <!-- JSで更新 -->
-      </div>
-
-      <div id="skill-list" class="space-y-2.5">
-        <!-- JSで5段階生成 -->
-      </div>
+      <div id="build-summary-banner" class="mb-4 bg-slate-900/80 border border-sky-500/30 rounded-xl p-3 text-xs text-slate-200 leading-relaxed"></div>
+      <div id="skill-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- ④ 30分間の立ち回りタイムライン -->
+    <!-- ④ 30分間の立ち回りタイムライン（画像付き図解） -->
     <section class="bg-slate-800/55 backdrop-blur border border-slate-700/70 rounded-2xl p-4 sm:p-6 shadow-xl">
       <h2 class="text-base font-bold text-white flex items-center gap-2 mb-4">
         <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-xs font-bold">4</span>
-        30分間の立ち回りタイムライン
+        30分間の立ち回りタイムライン（図解）
       </h2>
 
       <div class="space-y-3">
         <!-- フェーズ1 -->
-        <div class="bg-slate-900/75 border-l-4 border-sky-400 rounded-r-xl p-3.5 sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <span class="text-xs font-extrabold text-sky-300">残り 30:00 〜 27:00（開幕3分間）</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">偵察・場所決め</span>
+        <div class="bg-slate-900/75 border-l-4 border-sky-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+          <div class="w-16 h-16 rounded-xl bg-slate-950 border border-sky-400/40 overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="./images/move.png" alt="都市移転" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/move')">
+            <span class="hidden text-2xl">✈️</span>
           </div>
-          <h3 class="text-sm font-bold text-white mb-1">強い人が少なく「パエトーン＋鉱脈」が密集した場所へ移転準備</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            最初の3分間は戦闘できません。無〜微課金は激戦区の中央（Lv3鉱脈）を避け、<strong>Lv1とLv2鉱脈の境目で周囲に他プレイヤーが少ない場所</strong>を見つけて、開幕と同時に無料移転します。
-          </p>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold text-sky-300">残り 30:00 〜 27:00（開幕3分間）</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">偵察・場所決め</span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">強い人が少なく「パエトーン＋鉱脈」が密集した場所へ移転準備</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              最初の3分間は戦闘不可。無〜微課金は中央（Lv3鉱脈）の激戦区を避け、<strong>Lv1とLv2鉱脈の境目で過疎な場所</strong>を見つけ、27:00と同時に無料移転します。
+            </p>
+          </div>
         </div>
 
         <!-- フェーズ2 -->
-        <div class="bg-slate-900/75 border-l-4 border-emerald-400 rounded-r-xl p-3.5 sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <span class="text-xs font-extrabold text-emerald-300">残り 27:00 〜 20:00（序盤・スキル解放）</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">パエ狩り＆欠片拾い</span>
+        <div class="bg-slate-900/75 border-l-4 border-emerald-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+          <div class="flex gap-2 shrink-0">
+            <div class="w-16 h-16 rounded-xl bg-slate-950 border border-emerald-400/40 overflow-hidden flex items-center justify-center">
+              <img src="./images/phaethon.png" alt="パエトーン" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/phaethon')">
+              <span class="hidden text-2xl">⚔️</span>
+            </div>
+            <div class="w-16 h-16 rounded-xl bg-slate-950 border border-emerald-400/40 overflow-hidden flex items-center justify-center">
+              <img src="./images/shard.png" alt="オリハルコン欠片" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/shard')">
+              <span class="hidden text-2xl">💎</span>
+            </div>
           </div>
-          <h3 class="text-sm font-bold text-white mb-1">パエトーン狩りで一気にスキル解放 ＋ 鉱脈1発殴り＆欠片回収</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            パエトーン兵士（Lv2推奨）を複数部隊で狩り、<strong>L3左スキル</strong>まで最速で開けます。同時に、警備兵付きのノーマル鉱脈を1部隊で叩いてすぐ撤退すると<strong>「オリハルコンの欠片」が3つ散らばる</strong>ので、<strong>イベント専用別枠スロット</strong>で休まず拾い続けます！
-          </p>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold text-emerald-300">残り 27:00 〜 20:00（序盤・スキル解放）</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">パエ狩り＆欠片拾い</span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">パエトーン狩りで最速スキル解放 ＋ 鉱脈1発殴り＆欠片回収</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              パエトーン（Lv2推奨）を狩って<strong>L3左スキル</strong>まで急ぎます。同時に警備兵付き鉱脈を1部隊で殴って即撤退すると<strong>「欠片」が3つ散らばる</strong>ので、<strong>イベント専用別枠スロット</strong>で休まず拾い続けます！
+            </p>
+          </div>
         </div>
 
         <!-- フェーズ3 -->
-        <div class="bg-slate-900/75 border-l-4 border-orange-400 rounded-r-xl p-3.5 sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <span class="text-xs font-extrabold text-orange-300">残り 20:00 ＆ 残り 10:00（各2分間）</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-400/30">最重要：噴火鉱脈</span>
+        <div class="bg-slate-900/75 border-l-4 border-orange-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+          <div class="flex gap-2 shrink-0">
+            <div class="w-16 h-16 rounded-xl bg-slate-950 border border-orange-400/50 overflow-hidden flex items-center justify-center">
+              <img src="./images/skill-5r.png" alt="L5右スキル" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/skill-5r')">
+              <span class="hidden text-2xl">⚡</span>
+            </div>
+            <div class="w-16 h-16 rounded-xl bg-slate-950 border border-orange-400/50 overflow-hidden flex items-center justify-center">
+              <img src="./images/erupting.png" alt="噴火鉱脈" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/erupting')">
+              <span class="hidden text-2xl">🌋</span>
+            </div>
           </div>
-          <h3 class="text-sm font-bold text-white mb-1">【鉄則】残り20:05・10:05に「L5右スキル」を発動してから全部隊出征！</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            開始10分後（残り20:00）と20分後（残り10:00）に青い「噴火鉱脈」が大量発生します（20秒で4,000個以上）。<br>
-            <strong class="text-amber-300">⚠️ 超重要：</strong>L5右スキル（採集速度+50%）は<strong>「出征前」に押さないと効果が乗りません！</strong> 噴火10秒前には部隊を帰還させてスキルを押し、空いている噴火鉱脈へ全軍突撃しましょう（通常20秒→約11秒で掘り終えます）。
-          </p>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold text-orange-300">残り 20:00 ＆ 残り 10:00（各2分間）</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-400/30">最重要：噴火鉱脈</span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">【鉄則】残り20:05・10:05に「L5右スキル」を発動してから全部隊出征！</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              開始10分・20分で青い「噴火鉱脈」が大量発生（20秒で4,000個以上）。<br>
+              <strong class="text-amber-300">⚠️ 超重要：</strong>L5右スキル（採集+50%）は<strong>「出征前」に押さないと無効！</strong> 10秒前には部隊を戻して発動し、全軍突撃で約11秒掘りを連打します。
+            </p>
+          </div>
         </div>
 
         <!-- フェーズ4 -->
-        <div class="bg-slate-900/75 border-l-4 border-violet-400 rounded-r-xl p-3.5 sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-            <span class="text-xs font-extrabold text-violet-300">残り 07:00 〜 00:00（終盤）</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30">製錬所 or 外周稼ぎ</span>
+        <div class="bg-slate-900/75 border-l-4 border-violet-400 rounded-r-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+          <div class="w-16 h-16 rounded-xl bg-slate-950 border border-violet-400/40 overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="./images/smelter.png" alt="中央製錬所" class="w-full h-full object-cover" onerror="handleMineImgError(this, './images/smelter')">
+            <span class="hidden text-2xl">🏛️</span>
           </div>
-          <h3 class="text-sm font-bold text-white mb-1">中央「製錬所」の解放！戦力次第で行くか捨てるか即判断</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            残り7分で中央の製錬所シールドが解けます（占領時間の累計10位以内に追加報酬）。
-            <br>• <strong class="text-white">戦力に自信あり：</strong> 解放直前に隣へ移転し、1〜2軍をすぐ送り込んで占領時間を稼ぐ。
-            <br>• <strong class="text-white">無〜微課金・格上多数：</strong> <strong>製錬所はスルーが正解！</strong> 周囲が中央に集まった隙に、外周のLv2〜3鉱脈・1分スワップ・欠片拾いを続けた方が確実に順位が上がります。
-          </p>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold text-violet-300">残り 07:00 〜 00:00（終盤）</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30">製錬所 or 外周稼ぎ</span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">中央「製錬所」の解放！戦力次第で行くか捨てるか即判断</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              • <strong class="text-white">戦力に自信あり：</strong> 解放直前に隣へ移転し、1〜2軍を送り込んで占領時間トップ10を狙う。
+              <br>• <strong class="text-white">無〜微課金・格上多数：</strong> <strong>製錬所はスルーが正解！</strong> 周囲が中央に集まった隙に、外周のLv2〜3鉱脈・1分スワップ・欠片拾いを続ける方が高順位になります。
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -293,9 +426,46 @@
       </div>
     </section>
 
-  </main>
+    <!-- 管理者メモ：画像ファイル名一覧 -->
+    <details class="bg-slate-900/60 border border-slate-700/60 rounded-2xl overflow-hidden">
+      <summary class="px-4 py-3 text-xs font-bold text-slate-400 cursor-pointer hover:text-white select-none">
+        🖼️ 管理者メモ：必要な画像ファイル名一覧（frostfire-mine/images/）
+      </summary>
+      <div class="px-4 pb-4 pt-2 border-t border-slate-800 text-xs text-slate-400 space-y-2">
+        <p><code>frostfire-mine/images/</code> に以下の名前（.png / .jpg どちらでも自動対応）で配置してください。</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>都市移転</span><code class="text-sky-300">move</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>パエトーン</span><code class="text-sky-300">phaethon</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>ノーマル鉱脈</span><code class="text-sky-300">vein</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>欠片</span><code class="text-sky-300">shard</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>噴火鉱脈</span><code class="text-sky-300">erupting</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>製錬所</span><code class="text-sky-300">smelter</code></div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span>L5右スキル</span><code class="text-sky-300">skill-5r</code></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
 
   <script>
+    // =========================================================
+    // 0. 画像フォールバック共通関数
+    // =========================================================
+    function handleMineImgError(img, basePath) {
+      const exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
+      const step = Number(img.dataset.extStep || 0);
+      if (step < exts.length) {
+        img.dataset.extStep = step + 1;
+        img.src = basePath + exts[step];
+      } else {
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.classList.remove('hidden');
+          img.nextElementSibling.style.display = 'flex';
+        }
+      }
+    }
+
     // =========================================================
     // 1. スキルデータ＆ビルドシミュレーター
     // =========================================================
@@ -405,16 +575,15 @@
     });
 
     // =========================================================
-    // 2. 本番アシスト 30分タイマー ＆ 1分スワップ計測
+    // 2. 本番アシスト・コックピット（30分タイマー＆フェーズナビ）
     // =========================================================
     let remainSec = 1800;
     let timerId = null;
     let soundOn = false;
     let audioCtx = null;
-    let swapSec = 0;
-    let swapId = null;
+    let lastPhaseKey = "";
 
-    function playBeep(freq = 880, duration = 0.16) {
+    function playBeep(freq = 880, duration = 0.18) {
       if (!soundOn) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -422,7 +591,7 @@
         const gain = audioCtx.createGain();
         osc.type = "sine";
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -432,47 +601,193 @@
     }
 
     function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
+      const sClamped = Math.max(0, sec);
+      const m = String(Math.floor(sClamped / 60)).padStart(2, "0");
+      const s = String(sClamped % 60).padStart(2, "0");
       return `${m}:${s}`;
+    }
+
+    function getPhaseInfo(sec, isRunning) {
+      if (sec === 1800 && !isRunning) {
+        return {
+          key: "wait",
+          badge: "待機中",
+          kicker: "READY",
+          img: "move",
+          emoji: "✈️",
+          title: "入場したら「▶ スタート」を押して開始！",
+          desc: "最初の3分間（27:00まで）は戦闘不可の偵察タイムです。周囲の鉱脈とパエトーンを偵察しながら移転先を決めましょう。",
+          cardCls: "border-sky-500/40 bg-slate-900/90",
+          countdownLabel: "30分フルタイム待機中"
+        };
+      }
+      if (sec > 1620) {
+        return {
+          key: "recon",
+          badge: "偵察タイム（戦闘不可）",
+          kicker: "30:00 〜 27:00",
+          img: "move",
+          emoji: "✈️",
+          title: "過疎地（Lv1〜Lv2境界）へ 27:00 と同時に無料移転！",
+          desc: "強いプレイヤーが少なく、近くにLv1〜2鉱脈とパエトーンが密集している場所を探してください。",
+          cardCls: "border-sky-400/60 bg-slate-900/90",
+          countdownLabel: `戦闘開始＆移転まで あと ${formatTime(sec - 1620)}`
+        };
+      }
+      if (sec > 1215) {
+        return {
+          key: "early",
+          badge: "序盤：パエ狩り＆欠片拾い",
+          kicker: "27:00 〜 20:15",
+          img: "phaethon",
+          emoji: "⚔️",
+          title: "パエトーン狩りで「L3左」解放 → 欠片拾い＆1分スワップ！",
+          desc: "Lv2パエトーンを狩ってスキルを上げつつ、警備付き鉱脈を1発叩いて即撤退→専用枠で「欠片」を拾い続けましょう。",
+          cardCls: "border-emerald-400/50 bg-slate-900/90",
+          countdownLabel: `第1噴火15秒前まで あと ${formatTime(sec - 1215)}`
+        };
+      }
+      if (sec > 1200) {
+        return {
+          key: "erupt1_warn",
+          badge: "🚨 第1噴火 15秒前！",
+          kicker: "⚠️ 20:15 〜 20:00",
+          img: "skill-5r",
+          emoji: "⚡",
+          title: "今すぐ全部隊を帰還 ＆「L5右スキル」発動準備！",
+          desc: "L5右（採集+50%）は「出征前」に押さないと無効です！空いている青い山にすぐ出せるよう準備！",
+          cardCls: "border-orange-400 bg-orange-950/35 warn-pulse",
+          countdownLabel: `第1噴火 出現まで あと ${sec - 1200} 秒！`
+        };
+      }
+      if (sec > 1080) {
+        return {
+          key: "erupt1",
+          badge: "🌋 第1回 噴火タイム！",
+          kicker: "20:00 〜 18:00",
+          img: "erupting",
+          emoji: "🌋",
+          title: "青い「噴火鉱脈」へ全軍突撃！（約11秒で4,000個以上回収）",
+          desc: "空いている噴火鉱脈を連続で掘り切りましょう。他人の目の前で競争になったら即反対側へ！",
+          cardCls: "border-orange-400/80 bg-orange-950/25",
+          countdownLabel: `第1噴火 終了まで あと ${formatTime(sec - 1080)}`
+        };
+      }
+      if (sec > 615) {
+        return {
+          key: "mid",
+          badge: "中盤：スワップ＆欠片拾い",
+          kicker: "18:00 〜 10:15",
+          img: "shard",
+          emoji: "💎",
+          title: "「1分スワップ(+5,000)」＆「欠片拾い」でスコアを量産！",
+          desc: "下の「1分スワップ」ボタンを押しながら1分に1回鉱脈を抜き差し！無料移転(6分CD)で次の空き地へ飛ぶのも有効です。",
+          cardCls: "border-sky-400/50 bg-slate-900/90",
+          countdownLabel: `第2噴火15秒前まで あと ${formatTime(sec - 615)}`
+        };
+      }
+      if (sec > 600) {
+        return {
+          key: "erupt2_warn",
+          badge: "🚨 第2噴火 15秒前！",
+          kicker: "⚠️ 10:15 〜 10:00",
+          img: "skill-5r",
+          emoji: "⚡",
+          title: "全部隊帰還 ＆「L5右スキル」を再発動準備！",
+          desc: "1回目のクールダウン（5分）が明けています！必ず「出征前」にL5右を発動してから全部隊を出しましょう！",
+          cardCls: "border-orange-400 bg-orange-950/35 warn-pulse",
+          countdownLabel: `第2噴火 出現まで あと ${sec - 600} 秒！`
+        };
+      }
+      if (sec > 480) {
+        return {
+          key: "erupt2",
+          badge: "🌋 第2回 噴火タイム！",
+          kicker: "10:00 〜 08:00",
+          img: "erupting",
+          emoji: "🌋",
+          title: "第2回 噴火鉱脈へ全軍突撃！取りこぼしなく掘り切る！",
+          desc: "噴火タイムが終わるとすぐ07:00に中央製錬所が開きます。中央を狙うなら残り07:15頃に準備を。",
+          cardCls: "border-orange-400/80 bg-orange-950/25",
+          countdownLabel: `第2噴火 終了まで あと ${formatTime(sec - 480)}`
+        };
+      }
+      if (sec > 420) {
+        return {
+          key: "pre_smelter",
+          badge: "終盤準備：製錬所直前",
+          kicker: "08:00 〜 07:00",
+          img: "smelter",
+          emoji: "🏛️",
+          title: "まもなく中央「製錬所」解放！攻めるか外周で稼ぐか即判断",
+          desc: "戦力上位なら製錬所の隣へ移転＆占領準備。無〜微課金なら中央はスルーし、手薄になった外周Lv2〜3鉱脈を狙いましょう！",
+          cardCls: "border-violet-400/60 bg-violet-950/20",
+          countdownLabel: `製錬所 解放まで あと ${sec - 420} 秒`
+        };
+      }
+      if (sec > 0) {
+        return {
+          key: "endgame",
+          badge: "⚔️ 終盤戦（製錬所解放中）",
+          kicker: "07:00 〜 00:00",
+          img: "smelter",
+          emoji: "🏛️",
+          title: "製錬所保持 or 外周Lv2〜3鉱脈・1分スワップ・欠片拾い！",
+          desc: "残り2〜3分でパエトーンがいなくなったら、全行軍を鉱脈に入れて最後まで1ptも無駄なく掘り切りましょう！",
+          cardCls: "border-violet-400/50 bg-slate-900/90",
+          countdownLabel: `終了まで あと ${formatTime(sec)}`
+        };
+      }
+      return {
+        key: "finished",
+        badge: "🎉 終了！",
+        kicker: "FINISHED",
+        img: "shard",
+        emoji: "💎",
+        title: "燃霜鉱区 30分間お疲れさまでした！",
+        desc: "リセットを押すと次の開催に備えられます。",
+        cardCls: "border-emerald-400/60 bg-emerald-950/25",
+        countdownLabel: "00:00 完了"
+      };
     }
 
     function updateTimerUI() {
       document.getElementById("timer-display").textContent = formatTime(remainSec);
-      const badge = document.getElementById("timer-phase-badge");
-      const nextEl = document.getElementById("timer-next-event");
 
-      if (remainSec === 1800 && !timerId) {
-        badge.textContent = "待機中";
-        nextEl.innerHTML = `次の合図：<strong class="text-sky-300">27:00（偵察終了・パエトーン狩り開始）</strong>`;
-        return;
-      }
+      // 30分プログレスバー更新
+      const pct = Math.min(100, Math.max(0, ((1800 - remainSec) / 1800) * 100));
+      document.getElementById("timeline-progress-fill").style.width = `${pct.toFixed(2)}%`;
 
-      if (remainSec > 1620) {
-        badge.textContent = "偵察タイム（戦闘不可）";
-        nextEl.innerHTML = `次の合図：<strong class="text-sky-300">27:00（あと${remainSec - 1620}秒で開始！）</strong>`;
-      } else if (remainSec > 1215) {
-        badge.textContent = "序盤：パエ狩り＆欠片拾い";
-        nextEl.innerHTML = `次の合図：<strong class="text-orange-300">20:15（第1回 噴火鉱脈の15秒前！全部隊帰還＆Lv5右準備）</strong>`;
-      } else if (remainSec > 1200) {
-        badge.textContent = "🔥 まもなく第1噴火！";
-        nextEl.innerHTML = `<strong class="text-amber-300">⚠️ 今すぐLv5右スキル発動準備！20:00で一斉出征！</strong>`;
-      } else if (remainSec > 615) {
-        badge.textContent = "中盤：スワップ＆パエ狩り";
-        nextEl.innerHTML = `次の合図：<strong class="text-orange-300">10:15（第2回 噴火鉱脈の15秒前！Lv5右準備）</strong>`;
-      } else if (remainSec > 600) {
-        badge.textContent = "🔥 まもなく第2噴火！";
-        nextEl.innerHTML = `<strong class="text-amber-300">⚠️ 今すぐLv5右スキル発動準備！10:00で一斉出征！</strong>`;
-      } else if (remainSec > 435) {
-        badge.textContent = "終盤戦準備";
-        nextEl.innerHTML = `次の合図：<strong class="text-violet-300">07:15（中央「製錬所」解放15秒前！）</strong>`;
-      } else if (remainSec > 0) {
-        badge.textContent = "⚔️ ラストスパート（製錬所解放中）";
-        nextEl.innerHTML = `終了まで <strong class="text-sky-300">${formatTime(remainSec)}</strong>（最後まで鉱脈採掘＆欠片拾い！）`;
-      } else {
-        badge.textContent = "終了！";
-        nextEl.innerHTML = `<strong class="text-emerald-300">お疲れさまでした！</strong>`;
+      const info = getPhaseInfo(remainSec, Boolean(timerId));
+      document.getElementById("timer-phase-badge").textContent = info.badge;
+      document.getElementById("phase-countdown-text").textContent = info.countdownLabel;
+
+      // フェーズが変わったときだけ画像とカード内容を差し替え（チラつき防止）
+      if (lastPhaseKey !== info.key) {
+        lastPhaseKey = info.key;
+        const card = document.getElementById("phase-action-card");
+        card.className = `border-2 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 transition ${info.cardCls}`;
+
+        document.getElementById("phase-kicker").textContent = info.kicker;
+        document.getElementById("phase-title").textContent = info.title;
+        document.getElementById("phase-desc").textContent = info.desc;
+
+        document.getElementById("phase-img-box").innerHTML = `
+          <img
+            src="./images/${info.img}.png"
+            alt="${info.title}"
+            class="w-full h-full object-cover"
+            onerror="handleMineImgError(this, './images/${info.img}')"
+          >
+          <span class="hidden text-4xl">${info.emoji}</span>
+        `;
       }
+    }
+
+    function adjustTime(deltaSec) {
+      remainSec = Math.min(1800, Math.max(0, remainSec + deltaSec));
+      lastPhaseKey = "";
+      updateTimerUI();
     }
 
     document.getElementById("btn-timer-start").addEventListener("click", (e) => {
@@ -480,16 +795,17 @@
         clearInterval(timerId);
         timerId = null;
         e.currentTarget.textContent = "▶ 再開";
+        updateTimerUI();
         return;
       }
       if (soundOn && !audioCtx) {
         try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) {}
       }
       e.currentTarget.textContent = "⏸ 一時停止";
+      updateTimerUI();
       timerId = setInterval(() => {
         if (remainSec > 0) {
           remainSec--;
-          // 重要タイミング通知（27:00, 20:15, 20:00, 10:15, 10:00, 07:15, 07:00, 00:00）
           if ([1620, 1215, 1200, 615, 600, 435, 420, 0].includes(remainSec)) {
             playBeep(remainSec === 1215 || remainSec === 615 ? 1046 : 880, 0.25);
           }
@@ -498,6 +814,7 @@
           clearInterval(timerId);
           timerId = null;
           document.getElementById("btn-timer-start").textContent = "▶ スタート";
+          updateTimerUI();
         }
       }, 1000);
     });
@@ -506,6 +823,7 @@
       clearInterval(timerId);
       timerId = null;
       remainSec = 1800;
+      lastPhaseKey = "";
       document.getElementById("btn-timer-start").textContent = "▶ スタート";
       updateTimerUI();
     });
@@ -516,24 +834,106 @@
       if (soundOn) playBeep(784, 0.12);
     });
 
-    // 1分スワップ用ミニカウントダウン
-    document.getElementById("btn-swap-ping").addEventListener("click", () => {
-      clearInterval(swapId);
-      swapSec = 60;
-      const el = document.getElementById("swap-countdown");
-      el.textContent = "60秒";
-      swapId = setInterval(() => {
-        swapSec--;
-        if (swapSec > 0) {
-          el.textContent = `${swapSec}秒`;
+    // =========================================================
+    // 3. 3つの独立クールダウンボタン（スワップ・L5右・無料移転）
+    // =========================================================
+    let swapLeft = 0, swapTimer = null;
+    let boostLeft = 0, boostTimer = null;
+    let moveLeft = 0, moveTimer = null;
+
+    function triggerSwapCd() {
+      clearInterval(swapTimer);
+      swapLeft = 60;
+      const btn = document.getElementById("btn-cd-swap");
+      const status = document.getElementById("cd-swap-status");
+      const bar = document.getElementById("cd-swap-bar");
+
+      const tick = () => {
+        if (swapLeft > 0) {
+          btn.className = "bg-slate-900/85 border border-sky-500/50 rounded-xl p-3 flex items-center gap-3 text-left transition";
+          status.className = "text-xs font-bold text-sky-300 mt-0.5 tabular-nums";
+          status.textContent = `あと ${swapLeft}秒`;
+          bar.style.width = `${((60 - swapLeft) / 60) * 100}%`;
+          bar.className = "h-full bg-sky-400 transition-all duration-300";
         } else {
-          clearInterval(swapId);
-          swapId = null;
-          el.textContent = "🔔 抜き差しOK!";
+          clearInterval(swapTimer);
+          swapTimer = null;
+          btn.className = "bg-emerald-950/50 border border-emerald-400 rounded-xl p-3 flex items-center gap-3 text-left transition";
+          status.className = "text-xs font-extrabold text-emerald-300 mt-0.5";
+          status.textContent = "✅ 抜き差しOK！(+5,000)";
+          bar.style.width = "100%";
+          bar.className = "h-full bg-emerald-400";
           playBeep(1174, 0.22);
         }
-      }, 1000);
-    });
+      };
+      tick();
+      swapTimer = setInterval(() => { swapLeft--; tick(); }, 1000);
+    }
+
+    function triggerBoostCd() {
+      clearInterval(boostTimer);
+      boostLeft = 300; // 最初の60秒が発動中(300→241)、残り240秒がCD(240→1)
+      const btn = document.getElementById("btn-cd-boost");
+      const status = document.getElementById("cd-boost-status");
+      const bar = document.getElementById("cd-boost-bar");
+
+      const tick = () => {
+        if (boostLeft > 240) {
+          const activeSec = boostLeft - 240;
+          btn.className = "bg-orange-950/45 border border-orange-400 rounded-xl p-3 flex items-center gap-3 text-left transition";
+          status.className = "text-xs font-extrabold text-orange-300 mt-0.5 tabular-nums";
+          status.textContent = `🔥 発動中 あと ${activeSec}秒`;
+          bar.style.width = `${(activeSec / 60) * 100}%`;
+          bar.className = "h-full bg-orange-400 transition-all duration-300";
+        } else if (boostLeft > 0) {
+          btn.className = "bg-slate-900/85 border border-slate-700 rounded-xl p-3 flex items-center gap-3 text-left transition";
+          status.className = "text-xs font-bold text-slate-400 mt-0.5 tabular-nums";
+          status.textContent = `⏳ CD あと ${formatTime(boostLeft)}`;
+          bar.style.width = `${((240 - boostLeft) / 240) * 100}%`;
+          bar.className = "h-full bg-amber-400/70 transition-all duration-300";
+        } else {
+          clearInterval(boostTimer);
+          boostTimer = null;
+          btn.className = "bg-amber-950/40 border border-amber-400 rounded-xl p-3 flex items-center gap-3 text-left transition";
+          status.className = "text-xs font-extrabold text-amber-300 mt-0.5";
+          status.textContent = "⚡ 採集ブースト発動OK！";
+          bar.style.width = "100%";
+          bar.className = "h-full bg-amber-400";
+          playBeep(1046, 0.22);
+        }
+      };
+      tick();
+      boostTimer = setInterval(() => { boostLeft--; tick(); }, 1000);
+    }
+
+    function triggerMoveCd() {
+      clearInterval(moveTimer);
+      moveLeft = 360;
+      const btn = document.getElementById("btn-cd-move");
+      const status = document.getElementById("cd-move-status");
+      const bar = document.getElementById("cd-move-bar");
+
+      const tick = () => {
+        if (moveLeft > 0) {
+          btn.className = "bg-slate-900/85 border border-slate-700 rounded-xl p-3 flex items-center gap-3 text-left transition";
+          status.className = "text-xs font-bold text-slate-400 mt-0.5 tabular-nums";
+          status.textContent = `⏳ 無料まで ${formatTime(moveLeft)}`;
+          bar.style.width = `${((360 - moveLeft) / 360) * 100}%`;
+          bar.className = "h-full bg-emerald-400/70 transition-all duration-300";
+        } else {
+          clearInterval(moveTimer);
+          moveTimer = null;
+          btn.className = "bg-emerald-950/45 border border-emerald-400 rounded-xl p-3 flex items-center gap-3 text-left transition";
+          status.className = "text-xs font-extrabold text-emerald-300 mt-0.5";
+          status.textContent = "✈️ 無料移転OK！";
+          bar.style.width = "100%";
+          bar.className = "h-full bg-emerald-400";
+          playBeep(987, 0.2);
+        }
+      };
+      tick();
+      moveTimer = setInterval(() => { moveLeft--; tick(); }, 1000);
+    }
 
     window.addEventListener("DOMContentLoaded", () => {
       renderSkills();
