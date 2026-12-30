@@ -40,26 +40,53 @@
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Header (フルブリードバナー一体型) */
     .header {
-      background: linear-gradient(135deg, rgba(14, 31, 61, 0.95), rgba(24, 52, 99, 0.9));
+      background: linear-gradient(135deg, rgba(14, 31, 61, 0.96), rgba(10, 22, 44, 0.98));
       border: 1px solid var(--border-ice);
-      border-radius: 16px;
-      padding: 18px 20px;
+      border-radius: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      position: relative;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
       overflow: hidden;
     }
 
-    .header::after {
-      content: "❄";
-      position: absolute;
-      right: 16px;
-      top: 8px;
-      font-size: 48px;
-      opacity: 0.12;
-      pointer-events: none;
+    .header-banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0b1830, #162e58);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-ice);
+    }
+
+    .header-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header-banner-fallback {
+      display: none;
+      padding: 22px 20px;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .header-body {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      flex: 1 1 260px;
     }
 
     .badge {
@@ -73,25 +100,40 @@
       border-radius: 999px;
       margin-bottom: 6px;
       letter-spacing: 0.04em;
+      width: fit-content;
     }
 
     .header h1 {
       font-size: 20px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      font-size: 13px;
-      color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
     .header-actions {
-      margin-top: 12px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-portal:hover {
+      background: rgba(56, 189, 248, 0.24);
     }
 
     .btn-copy {
@@ -483,7 +525,7 @@
       border: 1.5px solid rgba(125, 211, 252, 0.35);
       border-radius: 16px;
       padding: 16px;
-      max-width: 470px;
+      max-width: 490px;
       margin: 0 auto 14px;
     }
 
@@ -526,9 +568,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      min-height: 116px;
+      min-height: 132px;
       justify-content: center;
     }
 
@@ -540,41 +582,58 @@
 
     .chest-tile:disabled {
       cursor: default;
-      opacity: 0.92;
+      opacity: 0.95;
     }
 
     .chest-tile.rank-red {
-      border-color: rgba(248, 113, 113, 0.8);
-      box-shadow: inset 0 0 14px rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.85);
+      box-shadow: inset 0 0 14px rgba(239, 68, 68, 0.2);
     }
 
     .chest-tile.rank-gold {
-      border-color: rgba(251, 191, 36, 0.8);
-      box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.18);
     }
 
     .chest-tile.rank-silver {
-      border-color: rgba(148, 163, 184, 0.5);
+      border-color: rgba(148, 163, 184, 0.55);
     }
 
     .chest-tile.opened {
-      background: rgba(7, 18, 36, 0.65);
+      background: rgba(7, 18, 36, 0.72);
       border-style: dashed;
-      border-color: rgba(148, 163, 184, 0.35);
+      border-color: rgba(148, 163, 184, 0.4);
       box-shadow: none;
     }
 
-    .chest-svg-wrap {
-      width: 66px;
-      height: 58px;
+    .chest-media-wrap {
+      width: 72px;
+      height: 72px;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .chest-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .chest-svg-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
       align-items: center;
       justify-content: center;
     }
 
-    .chest-svg-wrap svg {
-      width: 100%;
-      height: 100%;
+    .chest-svg-fallback svg {
+      width: 92%;
+      height: 92%;
       overflow: visible;
     }
 
@@ -591,7 +650,7 @@
     }
 
     .chest-gain {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--accent-gold);
       font-weight: 900;
       text-align: center;
@@ -762,6 +821,53 @@
       margin-top: 8px;
     }
 
+    /* 管理者メモ（画像ファイル一覧折りたたみ） */
+    .admin-memo {
+      background: rgba(14, 31, 61, 0.55);
+      border: 1px solid var(--border-ice);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .admin-memo summary {
+      padding: 12px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      list-style: none;
+    }
+    .admin-memo summary:hover {
+      color: #ffffff;
+    }
+    .admin-memo-body {
+      padding: 12px 16px 16px;
+      border-top: 1px solid rgba(125, 211, 252, 0.15);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .admin-file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .admin-file-item {
+      background: rgba(7, 18, 36, 0.7);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+    .admin-file-item code {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -787,12 +893,25 @@
 </head>
 <body>
   <div class="container">
+    <!-- ヘッダー（ポータル共有バナー連動） -->
     <div class="header">
-      <span class="badge">WHITE OUT SURVIVAL｜同盟共有ツール</span>
-      <h1>❄ 氷結の秘宝 鍵石＆バラ期待値チェッカー</h1>
-      <p>確率分岐点テーブル＋線形補間でサクサク計算（平均・90%・99%目安＆今なら成功確率）と9マス宝箱ボード</p>
-      <div class="header-actions">
-        <button class="btn-copy" onclick="copyChatSummary()">📋 同盟チャット用アドバイスをコピー</button>
+      <div class="header-banner-wrap">
+        <img
+          src="../images/hiho-banner.png"
+          alt="氷結の秘宝 バラシミュレーター"
+          onerror="handleHihoImgError(this, '../images/hiho-banner')"
+        />
+        <div class="header-banner-fallback">
+          <span class="badge">WHITE OUT SURVIVAL｜同盟共有ツール</span>
+          <h1>❄ 氷結の秘宝 鍵石＆バラ期待値チェッカー</h1>
+        </div>
+      </div>
+      <div class="header-body">
+        <p class="header-desc">確率分岐点テーブル＋線形補間でサクサク計算（平均・90%・99%目安＆今なら成功確率）と9マス宝箱ボード</p>
+        <div class="header-actions">
+          <a class="btn-portal" href="../">← ポータルへ</a>
+          <button class="btn-copy" onclick="copyChatSummary()">📋 同盟チャット用コピー</button>
+        </div>
       </div>
     </div>
 
@@ -1079,6 +1198,24 @@
         </div>
       </div>
     </div>
+
+    <!-- 管理者メモ：画像ファイル名一覧 -->
+    <details class="admin-memo">
+      <summary>🖼️ 管理者メモ：宝箱・報酬アイコン画像の置き方（クリックで開閉）</summary>
+      <div class="admin-memo-body">
+        <p><code>hiho-checker/images/</code> フォルダに以下のファイル名（.png / .jpg どちらでも自動対応）で画像を置くと、9マスボードが自動で本物画像に切り替わります。</p>
+        <div class="admin-file-grid">
+          <div class="admin-file-item"><span>華麗（赤）宝箱</span><code>chest-red</code></div>
+          <div class="admin-file-item"><span>精緻（金）宝箱</span><code>chest-gold</code></div>
+          <div class="admin-file-item"><span>普通（銀）宝箱</span><code>chest-silver</code></div>
+          <div class="admin-file-item"><span>秘宝バラ</span><code>rose</code></div>
+          <div class="admin-file-item"><span>火晶</span><code>fire</code></div>
+          <div class="admin-file-item"><span>レジェンドの欠片</span><code>frag</code></div>
+          <div class="admin-file-item"><span>トレジャーボックス</span><code>tbox</code></div>
+          <div class="admin-file-item"><span>英雄装備ラッキー宝箱</span><code>ebox</code></div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <div class="toast" id="toast">同盟チャット用の要約をコピーしました！</div>
@@ -1159,6 +1296,20 @@
       tbox: 0,
       ebox: 0
     };
+
+    function handleHihoImgError(img, basePath) {
+      const exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
+      const step = Number(img.dataset.extStep || 0);
+      if (step < exts.length) {
+        img.dataset.extStep = step + 1;
+        img.src = basePath + exts[step];
+      } else {
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = 'flex';
+        }
+      }
+    }
 
     function getCumulativeOpenBonus(opens) {
       let bonus = 0;
@@ -1418,7 +1569,6 @@
       generateBoard();
     }
 
-    // 日替わりでは盤面をリセットせず、無料更新枠のみ回復させる
     function advanceDay() {
       if (currentDay >= MAX_DAYS) return;
       currentDay += 1;
@@ -1566,9 +1716,9 @@
     }
 
     function rankMeta(rank) {
-      if (rank === "red") return { label: "華麗", cls: "rank-red" };
-      if (rank === "gold") return { label: "精緻", cls: "rank-gold" };
-      return { label: "普通", cls: "rank-silver" };
+      if (rank === "red") return { label: "華麗", cls: "rank-red", img: "chest-red" };
+      if (rank === "gold") return { label: "精緻", cls: "rank-gold", img: "chest-gold" };
+      return { label: "普通", cls: "rank-silver", img: "chest-silver" };
     }
 
     function renderBoard() {
@@ -1587,14 +1737,28 @@
 
         if (!cell.opened) {
           btn.innerHTML = `
-            <div class="chest-svg-wrap">${createChestSvg(cell.rank, idx)}</div>
+            <div class="chest-media-wrap">
+              <img
+                src="./images/${meta.img}.png"
+                alt="${meta.label}宝箱"
+                onerror="handleHihoImgError(this, './images/${meta.img}')"
+              />
+              <div class="chest-svg-fallback">${createChestSvg(cell.rank, idx)}</div>
+            </div>
             <span class="chest-rank">${meta.label}</span>
             <span class="chest-cost">${KEY_PER_CHEST} 鍵石</span>
           `;
         } else {
           const r = cell.reward;
           btn.innerHTML = `
-            <div class="chest-svg-wrap">${createRewardSvg(r.type, idx)}</div>
+            <div class="chest-media-wrap">
+              <img
+                src="./images/${r.type}.png"
+                alt="${r.label}"
+                onerror="handleHihoImgError(this, './images/${r.type}')"
+              />
+              <div class="chest-svg-fallback">${createRewardSvg(r.type, idx)}</div>
+            </div>
             <span class="chest-gain">${r.label} +${r.qty}</span>
             <span class="chest-cost">開封済</span>
           `;
