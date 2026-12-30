@@ -659,29 +659,24 @@
 
   <script>
     // =========================================================
-    // 1. 王国経過日数計算（2026-06-28 基準で 2026-12-28 に 184 日目）
+    // 1. 王国経過日数計算（UTC 0:00 ＝ 日本時間 朝9:00 更新）
+    //    2026-06-28 03:24 (UTC) 開始基準
     // =========================================================
-    const KINGDOM_START_JST = "2026-06-28";
+    const KINGDOM_START_UTC = "2026-06-28";
 
-    const fmt = new Intl.DateTimeFormat("ja-JP", {
-      timeZone: "Asia/Tokyo",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    });
-    const parts = fmt.formatToParts(new Date());
-    const y = parts.find(p => p.type === "year").value;
-    const m = parts.find(p => p.type === "month").value;
-    const d = parts.find(p => p.type === "day").value;
-    const todayIso = `${y}-${m}-${d}`;
+    const now = new Date();
+    const utcY = now.getUTCFullYear();
+    const utcM = String(now.getUTCMonth() + 1).padStart(2, "0");
+    const utcD = String(now.getUTCDate()).padStart(2, "0");
+    const gameTodayIso = `${utcY}-${utcM}-${utcD}`;
 
     const toUtcDay = (iso) => {
       const [yy, mm, dd] = iso.split("-").map(Number);
       return Math.floor(Date.UTC(yy, mm - 1, dd) / 86400000);
     };
-    const days = Math.max(0, toUtcDay(todayIso) - toUtcDay(KINGDOM_START_JST) + 1);
+    const days = Math.max(0, toUtcDay(gameTodayIso) - toUtcDay(KINGDOM_START_UTC) + 1);
 
-    document.getElementById("todayText").textContent = `${todayIso} (JST)`;
+    document.getElementById("todayText").textContent = `ゲーム内 ${gameTodayIso} (UTC)`;
     document.getElementById("elapsedDaysNumber").textContent = days;
 
     function getPhaseText(d) {
