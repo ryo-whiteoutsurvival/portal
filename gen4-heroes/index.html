@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第4世代 英雄評価シート（レイナ・リオン・アクモス） | 同盟ポータル</title>
+  <script>
+    function handleGen4ImgError(img, basePath) {
+      var exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG', '.JPEG'];
+      var step = Number(img.dataset.extStep || 0);
+      if (step < exts.length) {
+        img.dataset.extStep = step + 1;
+        img.src = basePath + exts[step];
+      } else {
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.classList.remove('hidden');
+          img.nextElementSibling.style.display = 'flex';
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      /* 星空＋宇宙風の深い背景 */
+      background:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 28% 42%, rgba(186,230,253,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 64% 14%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 82% 33%, rgba(253,230,138,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 45% 76%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.08), transparent 40%),
+        linear-gradient(180deg, #050a14 0%, #091224 55%, #040811 100%);
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased pb-16">
+
+  <!-- 固定ヘッダー -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-950/85 border-b border-slate-700/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 text-sm font-black text-slate-950">
+          G4
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
+            第4世代 英雄評価シート
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35">最大遠征バフ +370%</span>
+          </h1>
+          <p class="text-[11px] text-slate-400">レイナ・リオン・アクモス 性能比較＆育成優先度</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="../hero-simulator/" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/35 transition">
+          ⚔️ シミュレーター
+        </a>
+        <a href="../" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600/70 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          ポータル
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-4 pt-5 space-y-8">
+
+    <!-- クイックジャンプバー -->
+    <section class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-3.5 shadow-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a href="#reina" class="bg-slate-950/70 hover:bg-slate-800/80 border border-amber-400/35 hover:border-amber-400 rounded-xl p-2.5 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl border-2 border-amber-400/80 overflow-hidden shrink-0 bg-slate-900 flex items-center justify-center">
+              <img src="../hero-simulator/images/reina.png" alt="レイナ" class="w-full h-full object-cover" onerror="handleGen4ImgError(this, '../hero-simulator/images/reina')">
+              <span class="hidden text-xs font-bold text-emerald-300">レイ</span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-white">⚔ レイナ</div>
+              <div class="text-[11px] text-amber-300 font-bold">総合 ★ 4.0（大当たり枠）</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-400 shrink-0">↓</span>
+        </a>
+
+        <a href="#lynn" class="bg-slate-950/70 hover:bg-slate-800/80 border border-sky-400/35 hover:border-sky-400 rounded-xl p-2.5 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl border-2 border-amber-400/80 overflow-hidden shrink-0 bg-slate-900 flex items-center justify-center">
+              <img src="../hero-simulator/images/lynn.png" alt="リオン" class="w-full h-full object-cover" onerror="handleGen4ImgError(this, '../hero-simulator/images/lynn')">
+              <span class="hidden text-xs font-bold text-rose-300">リオ</span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-white">🏹 リオン</div>
+              <div class="text-[11px] text-sky-300 font-bold">総合 ★ 3.5（🎯 ルーレット）</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-400 shrink-0">↓</span>
+        </a>
+
+        <a href="#ahmos" class="bg-slate-950/70 hover:bg-slate-800/80 border border-slate-600/60 hover:border-blue-400 rounded-xl p-2.5 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl border-2 border-amber-400/80 overflow-hidden shrink-0 bg-slate-900 flex items-center justify-center">
+              <img src="../hero-simulator/images/ahmos.png" alt="アクモス" class="w-full h-full object-cover" onerror="handleGen4ImgError(this, '../hero-simulator/images/ahmos')">
+              <span class="hidden text-xs font-bold text-blue-300">アク</span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-white">🛡 アクモス</div>
+              <div class="text-[11px] text-slate-300 font-bold">総合 ★ 3.0（防衛タンク）</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-400 shrink-0">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3人の評価シートをJSで生成 -->
+    <div id="hero-sheets-container" class="space-y-8"></div>
+
+    <!-- 比較まとめ＆シミュレーター誘導 -->
+    <section class="bg-slate-900/75 border border-slate-700/70 rounded-2xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 text-xs">
+        <div class="font-extrabold text-amber-300 text-sm">📌 育成コスト（召喚後の必要欠片数目安）</div>
+        <div class="text-slate-300">★3.0：165個（スキルLv4止） ／ <strong class="text-amber-300">★4.0：465個（スキルLv5実用ライン）</strong> ／ ★5.0：1,065個（完凸）</div>
+      </div>
+      <a href="../hero-simulator/" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition shadow">
+        ⚔️ 英雄育成シミュレーターで試算する →
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. 第4世代 英雄評価マスターデータ
+    // =========================================================
+    const HERO_SHEETS = [
+      {
+        id: "reina",
+        img: "reina",
+        name: "レイナ",
+        subName: "Reina",
+        typeIcon: "⚔",
+        typeLabel: "槍兵",
+        typeBadgeCls: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40",
+        roulette: false,
+        obtain: "英雄の殿堂・共通欠片",
+        widgetType: "集結部隊の殺傷力UP",
+        reason: "専用装備が「集結火力」＆第1遠征スキルが汎用バフのため、集結参加でも第5世代以降長く現役",
+        overall: 4.0,
+        stats: {
+          rally: 4.5,
+          garrison: 3.0,
+          joiner: 4.5,
+          bear: 4.0,
+          arena: 4.5
+        },
+        periods: [
+          { label: "集結参加", text: "第5世代以降も長期現役" },
+          { label: "集結主・闘技場", text: "〜第5世代（第4世代目玉）" }
+        ],
+        difficulty: "高",
+        difficultyNote: "共通欠片必須",
+        styles: [
+          { label: "平均育成", mark: "◎" },
+          { label: "盾槍特化", mark: "◎" },
+          { label: "盾弓特化", mark: "○" }
+        ],
+        roles: {
+          rallyLead: true,
+          garrisonLead: false,
+          joiner: true
+        },
+        targets: [
+          { label: "集結参加", text: "星4・スキル5・専用装備なし" },
+          { label: "集結主・闘技場", text: "星4〜5・スキル5・専用装備1〜10" }
+        ],
+        points: [
+          "第4世代唯一のS級大当たり枠。集結参加・闘技場で息が長い（敵後衛狙い＋回避＆スタン持ち）",
+          "共通欠片が必須のため、第5世代グエン（弓）に温存したい無〜微課金は残り欠片数と要相談"
+        ],
+        detailNote: "ミア（4.5）ほど熊狩りで一生使えるわけではありませんが、第1遠征スキルがジェロニモ等に似た汎用火力バフのため、集結の乗り手（左端）として第5世代以降もずっと活躍します。"
+      },
+      {
+        id: "lynn",
+        img: "lynn",
+        name: "リオン",
+        subName: "Lynn / リン",
+        typeIcon: "🏹",
+        typeLabel: "弓兵",
+        typeBadgeCls: "bg-rose-500/20 text-rose-300 border-rose-400/40",
+        roulette: true,
+        obtain: "ラッキールーレット",
+        widgetType: "防衛部隊の殺傷力UP",
+        reason: "ルーレットで星4〜5を安く作れるが、専用装備が防衛寄りのため第5世代グエンまでのつなぎ枠",
+        overall: 3.5,
+        stats: {
+          rally: 3.0,
+          garrison: 4.0,
+          joiner: 2.5,
+          bear: 2.5,
+          arena: 3.5
+        },
+        periods: [
+          { label: "遠征・駐屯", text: "〜第5世代（グエン登場まで）" },
+          { label: "闘技場", text: "デバフ解除＆速度低下サポート" }
+        ],
+        difficulty: "低",
+        difficultyNote: "ルーレット（ダイヤでOK）",
+        styles: [
+          { label: "平均育成", mark: "○" },
+          { label: "盾槍特化", mark: "△" },
+          { label: "盾弓特化", mark: "◎" }
+        ],
+        roles: {
+          rallyLead: false,
+          garrisonLead: true,
+          joiner: false
+        },
+        targets: [
+          { label: "無〜微課金", text: "星4〜5・スキル5・専用装備なし〜1" },
+          { label: "駐屯主（防衛）", text: "星5・スキル5・専用装備1〜10" }
+        ],
+        points: [
+          "ルーレットで育てやすい貴重な防衛弓兵（ダイヤだけで基礎ステ+370%を確保できコスパ優秀）",
+          "次の第5世代に弓の怪物「グエン」が控えるため、専用装備は無理に上げずつなぎとして運用が◎"
+        ],
+        detailNote: "都市防衛や砦の駐屯、さらに状態異常無効・攻撃速度低下による闘技場サポートとして優秀。共通レジェンド欠片は使わず、ルーレットのダイヤだけで育てるのが鉄則です。"
+      },
+      {
+        id: "ahmos",
+        img: "ahmos",
+        name: "アクモス",
+        subName: "Ahmose",
+        typeIcon: "🛡",
+        typeLabel: "盾兵",
+        typeBadgeCls: "bg-blue-500/20 text-blue-300 border-blue-400/40",
+        roulette: false,
+        obtain: "最強領主・課金 / 共通欠片",
+        widgetType: "防衛部隊のHP・耐久UP",
+        reason: "駐屯や闘技場でしっかり働く優秀なタンクだが、第3世代と第5世代ヘクトーに挟まれた不遇枠",
+        overall: 3.0,
+        stats: {
+          rally: 2.5,
+          garrison: 4.5,
+          joiner: 2.0,
+          bear: 2.0,
+          arena: 3.5
+        },
+        periods: [
+          { label: "駐屯", text: "〜第5世代（ヘクトーまで）" },
+          { label: "闘技場", text: "前衛シールド＆無敵タンク" }
+        ],
+        difficulty: "高",
+        difficultyNote: "課金・共通欠片必須",
+        styles: [
+          { label: "平均育成", mark: "△" },
+          { label: "盾槍特化", mark: "○" },
+          { label: "盾弓特化", mark: "△" }
+        ],
+        roles: {
+          rallyLead: false,
+          garrisonLead: true,
+          joiner: false
+        },
+        targets: [
+          { label: "無〜微課金", text: "見送り推奨（第5世代ヘクトーへ温存）" },
+          { label: "重課金・駐屯主", text: "星5・スキル5・専用装備10" }
+        ],
+        points: [
+          "駐屯性能は高いが育成コストが重い（防衛HPアップ・ダメージ軽減・無敵状態を持つ）",
+          "無〜微課金は貴重な共通欠片を使わず、第5世代ヘクトー（ルーレット盾）までスルー推奨"
+        ],
+        detailNote: "性能自体は優秀ですが、第3世代ローガンと第5世代の怪物ヘクトー（ルーレットで育成難易度：低）に挟まれており、重課金の防衛特化（駐屯主）以外にはおすすめしづらい立ち位置です。"
+      }
+    ];
+
+    // =========================================================
+    // 2. 半星（.5）対応SVGスター描画関数
+    // =========================================================
+    function renderStars(score, sizePx = 18, uidPrefix = "s") {
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        const diff = score - (i - 1);
+        if (diff >= 1) {
+          // 満星
+          html += `
+            <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" class="shrink-0">
+              <path fill="#facc15" d="M12 2.2l2.92 6.06 6.68.93-4.86 4.68 1.18 6.64L12 17.34l-5.92 3.17 1.18-6.64L2.4 9.19l6.68-.93z"/>
+            </svg>
+          `;
+        } else if (diff >= 0.5) {
+          // 半星（左半分ゴールド、右半分グレー）
+          const gradId = `half_${uidPrefix}_${i}`;
+          html += `
+            <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" class="shrink-0">
+              <defs>
+                <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="50%" stop-color="#facc15"/>
+                  <stop offset="50%" stop-color="#334155"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#${gradId})" d="M12 2.2l2.92 6.06 6.68.93-4.86 4.68 1.18 6.64L12 17.34l-5.92 3.17 1.18-6.64L2.4 9.19l6.68-.93z"/>
+            </svg>
+          `;
+        } else {
+          // 空星
+          html += `
+            <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" class="shrink-0">
+              <path fill="#334155" d="M12 2.2l2.92 6.06 6.68.93-4.86 4.68 1.18 6.64L12 17.34l-5.92 3.17 1.18-6.64L2.4 9.19l6.68-.93z"/>
+            </svg>
+          `;
+        }
+      }
+      return `<div class="inline-flex items-center gap-0.5">${html}</div>`;
+    }
+
+    function renderStatRow(label, score, uid, extraTag = "") {
+      return `
+        <div class="flex items-center justify-between gap-2 py-0.5">
+          <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-200 min-w-[105px]">
+            <span>${label}</span>
+            ${extraTag ? `<span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-600">${extraTag}</span>` : ""}
+          </div>
+          <div class="flex items-center gap-2">
+            ${renderStars(score, 17, uid)}
+            <span class="text-sm font-black text-white tabular-nums w-7 text-right">${score}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 3. シート全体レンダリング
+    // =========================================================
+    function renderHeroSheets() {
+      const container = document.getElementById("hero-sheets-container");
+      container.innerHTML = HERO_SHEETS.map(h => {
+        const roulettePill = h.roulette
+          ? `<span class="inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/50 shadow">🎯 ラッキールーレット</span>`
+          : `<span class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-slate-800/90 text-slate-300 border border-slate-600">${h.obtain}</span>`;
+
+        const diffChips = ["低", "中", "高"].map(lvl => {
+          const active = h.difficulty === lvl;
+          return `<span class="px-2.5 py-0.5 rounded-md text-xs font-black border ${
+            active
+              ? "bg-amber-400 text-slate-950 border-amber-200 shadow"
+              : "bg-slate-900/70 text-slate-500 border-slate-700"
+          }">${lvl}</span>`;
+        }).join("");
+
+        const styleBoxes = h.styles.map(st => {
+          const highlight = st.mark === "◎"
+            ? "border-amber-400/80 bg-amber-500/10 text-amber-300"
+            : st.mark === "○"
+              ? "border-sky-400/40 bg-slate-900/80 text-sky-200"
+              : "border-slate-700/70 bg-slate-950/60 text-slate-400";
+          return `
+            <div class="rounded-lg border px-2 py-1.5 text-center ${highlight}">
+              <div class="text-[10.5px] font-bold text-slate-200">${st.label}</div>
+              <div class="text-sm font-black mt-0.5">${st.mark}</div>
+            </div>
+          `;
+        }).join("");
+
+        const roleChip = (label, active) => `
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-black border transition ${
+            active
+              ? "bg-amber-400 text-slate-950 border-amber-200 shadow shadow-amber-500/20"
+              : "bg-slate-900/80 text-slate-500 border-slate-700"
+          }">${label}</span>
+        `;
+
+        return `
+          <article id="${h.id}" class="scroll-mt-24 bg-slate-950/80 backdrop-blur border border-slate-700/80 rounded-2xl p-4 sm:p-6 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+              <!-- 左パネル：ゲーム風立ち絵＆基本ステータスカード -->
+              <div class="lg:col-span-4 bg-gradient-to-b from-slate-800/80 via-slate-900/95 to-slate-950 border border-sky-400/30 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-950/80 text-sky-300 border border-sky-400/30">第4世代</span>
+                  <span class="px-2.5 py-0.5 rounded-md border ${h.typeBadgeCls}">${h.typeIcon} ${h.typeLabel}</span>
+                </div>
+
+                <!-- メインアイコン（大きく配置） -->
+                <div class="flex flex-col items-center gap-3 my-auto">
+                  <div class="relative w-36 h-36 sm:w-44 sm:h-44">
+                    <div class="w-full h-full rounded-2xl border-2 border-amber-400/90 overflow-hidden bg-slate-950 shadow-2xl shadow-amber-500/20 flex items-center justify-center">
+                      <img
+                        src="../hero-simulator/images/${h.img}.png"
+                        alt="${h.name}"
+                        class="w-full h-full object-cover"
+                        onerror="handleGen4ImgError(this, '../hero-simulator/images/${h.img}')"
+                      >
+                      <span class="hidden text-3xl font-black text-amber-300">${h.name.slice(0, 2)}</span>
+                    </div>
+                    <span class="absolute -bottom-2 -right-2 text-xs font-black px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 border border-amber-100 shadow-lg">SSR</span>
+                  </div>
+                  <div class="text-center">
+                    <div class="text-lg font-black text-white">${h.name} <span class="text-xs font-semibold text-slate-400">(${h.subName})</span></div>
+                    <div class="text-xs text-sky-300 font-bold mt-0.5">★5最大遠征バフ：+370%</div>
+                  </div>
+                </div>
+
+                <!-- 下部スペックミニ枠 -->
+                <div class="space-y-2 text-xs bg-slate-950/75 border border-slate-700/70 rounded-xl p-3">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-400">入手先</span>
+                    <span class="font-bold text-slate-100 text-right">${h.obtain}</span>
+                  </div>
+                  <div class="flex justify-between gap-2 border-t border-slate-800 pt-1.5">
+                    <span class="text-slate-400">専用装備</span>
+                    <span class="font-bold text-amber-300 text-right">${h.widgetType}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 leading-relaxed">
+                    ${h.detailNote}
+                  </p>
+                </div>
+              </div>
+
+              <!-- 右パネル：スクショ風 評価ダッシュボード -->
+              <div class="lg:col-span-8 flex flex-col justify-between gap-3.5">
+                <!-- ヘッダー -->
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-sm font-extrabold text-slate-200">第4世代</span>
+                    <span class="text-sm">${h.typeIcon}</span>
+                    ${roulettePill}
+                  </div>
+                  <h2 class="text-3xl sm:text-4xl font-black text-amber-300 tracking-tight leading-none mb-2.5">${h.name}</h2>
+
+                  <!-- 理由バー -->
+                  <div class="flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-700/70 rounded-xl px-3 py-2 text-xs sm:text-sm">
+                    <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[11px] shrink-0">理由</span>
+                    <span class="text-slate-100 font-semibold">${h.reason}</span>
+                  </div>
+                </div>
+
+                <!-- 中段2列（左：遠征・熊・闘技場・役割 / 右：総合・活躍期間・難易度・スタイル・目安） -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-stretch">
+                  <!-- 中左（6列） -->
+                  <div class="md:col-span-6 flex flex-col justify-between gap-3">
+                    <!-- 遠征（最重要）金枠 -->
+                    <div class="bg-amber-950/15 border border-amber-400/60 rounded-xl p-3.5 space-y-2">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black mb-1">遠征（最重要）</span>
+                      ${renderStatRow("集結", h.stats.rally, `${h.id}_rally`)}
+                      ${renderStatRow("駐屯", h.stats.garrison, `${h.id}_garr`)}
+                      ${renderStatRow("集結参加", h.stats.joiner, `${h.id}_join`)}
+                    </div>
+
+                    <!-- 熊狩り・闘技場 -->
+                    <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl px-3.5 py-2.5 space-y-1.5">
+                      ${renderStatRow("熊狩り", h.stats.bear, `${h.id}_bear`)}
+                      ${renderStatRow("闘技場", h.stats.arena, `${h.id}_arena`, "おまけ")}
+                    </div>
+
+                    <!-- 向いている役割 -->
+                    <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl px-3.5 py-2.5">
+                      <div class="text-[11px] font-bold text-slate-400 mb-2">向いている役割</div>
+                      <div class="flex flex-wrap gap-2">
+                        ${roleChip("集結主", h.roles.rallyLead)}
+                        ${roleChip("駐屯主", h.roles.garrisonLead)}
+                        ${roleChip("集結参加", h.roles.joiner)}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中右（6列） -->
+                  <div class="md:col-span-6 flex flex-col justify-between gap-2.5">
+                    <!-- 総合評価 -->
+                    <div class="bg-slate-900/90 border-2 border-amber-400/75 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-lg">
+                      <span class="text-base sm:text-lg font-black text-white">総合</span>
+                      <div class="flex items-center gap-2.5">
+                        ${renderStars(h.overall, 21, `${h.id}_all`)}
+                        <span class="text-2xl font-black text-amber-300 tabular-nums">${h.overall.toFixed(1)}</span>
+                      </div>
+                    </div>
+
+                    <!-- 活躍期間 -->
+                    <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5 text-xs">
+                      <div class="text-[11px] font-bold text-sky-300 mb-1">活躍期間</div>
+                      <div class="space-y-0.5 text-slate-200 font-semibold">
+                        ${h.periods.map(p => `<div>${p.label}：<span class="text-white">${p.text}</span></div>`).join("")}
+                      </div>
+                    </div>
+
+                    <!-- 育成難易度 -->
+                    <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-bold text-slate-200">育成難易度</div>
+                        <div class="text-[10px] text-slate-400">${h.difficultyNote}</div>
+                      </div>
+                      <div class="flex items-center gap-1.5">${diffChips}</div>
+                    </div>
+
+                    <!-- おすすめスタイル -->
+                    <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5">
+                      <div class="text-[11px] font-bold text-slate-300 mb-1.5">おすすめスタイル</div>
+                      <div class="grid grid-cols-3 gap-2">${styleBoxes}</div>
+                    </div>
+
+                    <!-- 育成の目安 -->
+                    <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5 text-xs">
+                      <div class="text-[11px] font-bold text-sky-300 mb-1">育成の目安</div>
+                      <div class="space-y-1 text-[11.5px]">
+                        ${h.targets.map(t => `
+                          <div class="flex justify-between gap-2">
+                            <span class="text-slate-400 shrink-0">${t.label}</span>
+                            <span class="font-bold text-white text-right">${t.text}</span>
+                          </div>
+                        `).join("")}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 重要ポイント（金色枠） -->
+                <div class="bg-amber-950/20 border border-amber-400/55 rounded-xl px-4 py-3">
+                  <div class="text-xs font-black text-amber-300 mb-1">重要ポイント</div>
+                  <ul class="text-xs sm:text-sm text-slate-100 font-semibold space-y-0.5 leading-relaxed">
+                    ${h.points.map(pt => `<li>• ${pt}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.addEventListener("DOMContentLoaded", renderHeroSheets);
+  </script>
+</body>
+</html>
