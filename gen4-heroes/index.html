@@ -398,44 +398,36 @@
           <article id="${h.id}" class="scroll-mt-24 bg-slate-950/80 backdrop-blur border border-slate-700/80 rounded-2xl p-4 sm:p-6 shadow-2xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-              <!-- 左パネル：ゲーム風立ち絵＆基本ステータスカード -->
-              <div class="lg:col-span-4 bg-gradient-to-b from-slate-800/80 via-slate-900/95 to-slate-950 border border-sky-400/30 rounded-2xl p-4 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between text-xs font-bold">
-                  <span class="px-2.5 py-0.5 rounded-md bg-slate-950/80 text-sky-300 border border-sky-400/30">第4世代</span>
-                  <span class="px-2.5 py-0.5 rounded-md border ${h.typeBadgeCls}">${h.typeIcon} ${h.typeLabel}</span>
+              <!-- 左パネル：大迫力フルワイド立ち絵カード -->
+              <div class="lg:col-span-4 bg-gradient-to-b from-slate-800/70 via-slate-900/95 to-slate-950 border border-sky-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+                <!-- デカいメイン画像（幅いっぱい） -->
+                <div class="relative w-full max-w-[320px] mx-auto aspect-square">
+                  <div class="w-full h-full rounded-2xl border-2 border-amber-400/90 overflow-hidden bg-slate-950 shadow-2xl shadow-amber-500/20 flex items-center justify-center">
+                    <img
+                      src="../hero-simulator/images/${h.img}.png"
+                      alt="${h.name}"
+                      class="w-full h-full object-cover"
+                      onerror="handleGen4ImgError(this, '../hero-simulator/images/${h.img}')"
+                    >
+                    <span class="hidden text-4xl font-black text-amber-300">${h.name.slice(0, 2)}</span>
+                  </div>
+                  <!-- 左上・右上・右下にゲーム風タグを重ねてスッキリ -->
+                  <span class="absolute top-2.5 left-2.5 text-[11px] font-black px-2.5 py-0.5 rounded-lg bg-slate-950/85 text-sky-300 border border-sky-400/40 backdrop-blur">第4世代</span>
+                  <span class="absolute top-2.5 right-2.5 text-[11px] font-bold px-2.5 py-0.5 rounded-lg border backdrop-blur bg-slate-950/85 ${h.typeBadgeCls}">${h.typeIcon} ${h.typeLabel}</span>
+                  <span class="absolute -bottom-2 right-2 text-xs font-black px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 border border-amber-100 shadow-lg">SSR</span>
                 </div>
 
-                <!-- メインアイコン（大きく配置） -->
-                <div class="flex flex-col items-center gap-3 my-auto">
-                  <div class="relative w-36 h-36 sm:w-44 sm:h-44">
-                    <div class="w-full h-full rounded-2xl border-2 border-amber-400/90 overflow-hidden bg-slate-950 shadow-2xl shadow-amber-500/20 flex items-center justify-center">
-                      <img
-                        src="../hero-simulator/images/${h.img}.png"
-                        alt="${h.name}"
-                        class="w-full h-full object-cover"
-                        onerror="handleGen4ImgError(this, '../hero-simulator/images/${h.img}')"
-                      >
-                      <span class="hidden text-3xl font-black text-amber-300">${h.name.slice(0, 2)}</span>
-                    </div>
-                    <span class="absolute -bottom-2 -right-2 text-xs font-black px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 border border-amber-100 shadow-lg">SSR</span>
+                <!-- 下部コンパクトスペック -->
+                <div class="space-y-1.5 text-xs bg-slate-950/80 border border-slate-700/60 rounded-xl p-3 mt-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-black text-white">${h.name} <span class="text-[11px] font-normal text-slate-400">(${h.subName})</span></span>
+                    <span class="text-[11px] font-bold text-sky-300">最大 +370%</span>
                   </div>
-                  <div class="text-center">
-                    <div class="text-lg font-black text-white">${h.name} <span class="text-xs font-semibold text-slate-400">(${h.subName})</span></div>
-                    <div class="text-xs text-sky-300 font-bold mt-0.5">★5最大遠征バフ：+370%</div>
-                  </div>
-                </div>
-
-                <!-- 下部スペックミニ枠 -->
-                <div class="space-y-2 text-xs bg-slate-950/75 border border-slate-700/70 rounded-xl p-3">
-                  <div class="flex justify-between gap-2">
-                    <span class="text-slate-400">入手先</span>
-                    <span class="font-bold text-slate-100 text-right">${h.obtain}</span>
-                  </div>
-                  <div class="flex justify-between gap-2 border-t border-slate-800 pt-1.5">
+                  <div class="flex justify-between gap-2 border-t border-slate-800 pt-1.5 text-[11px]">
                     <span class="text-slate-400">専用装備</span>
                     <span class="font-bold text-amber-300 text-right">${h.widgetType}</span>
                   </div>
-                  <p class="text-[11px] text-slate-400 border-t border-slate-800 pt-2 leading-relaxed">
+                  <p class="text-[11px] text-slate-400 border-t border-slate-800 pt-1.5 leading-relaxed">
                     ${h.detailNote}
                   </p>
                 </div>
@@ -443,7 +435,6 @@
 
               <!-- 右パネル：スクショ風 評価ダッシュボード -->
               <div class="lg:col-span-8 flex flex-col justify-between gap-3.5">
-                <!-- ヘッダー -->
                 <div>
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-sm font-extrabold text-slate-200">第4世代</span>
@@ -452,18 +443,14 @@
                   </div>
                   <h2 class="text-3xl sm:text-4xl font-black text-amber-300 tracking-tight leading-none mb-2.5">${h.name}</h2>
 
-                  <!-- 理由バー -->
                   <div class="flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-700/70 rounded-xl px-3 py-2 text-xs sm:text-sm">
                     <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[11px] shrink-0">理由</span>
                     <span class="text-slate-100 font-semibold">${h.reason}</span>
                   </div>
                 </div>
 
-                <!-- 中段2列（左：遠征・熊・闘技場・役割 / 右：総合・活躍期間・難易度・スタイル・目安） -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-stretch">
-                  <!-- 中左（6列） -->
                   <div class="md:col-span-6 flex flex-col justify-between gap-3">
-                    <!-- 遠征（最重要）金枠 -->
                     <div class="bg-amber-950/15 border border-amber-400/60 rounded-xl p-3.5 space-y-2">
                       <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black mb-1">遠征（最重要）</span>
                       ${renderStatRow("集結", h.stats.rally, `${h.id}_rally`)}
@@ -471,13 +458,11 @@
                       ${renderStatRow("集結参加", h.stats.joiner, `${h.id}_join`)}
                     </div>
 
-                    <!-- 熊狩り・闘技場 -->
                     <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl px-3.5 py-2.5 space-y-1.5">
                       ${renderStatRow("熊狩り", h.stats.bear, `${h.id}_bear`)}
                       ${renderStatRow("闘技場", h.stats.arena, `${h.id}_arena`, "おまけ")}
                     </div>
 
-                    <!-- 向いている役割 -->
                     <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl px-3.5 py-2.5">
                       <div class="text-[11px] font-bold text-slate-400 mb-2">向いている役割</div>
                       <div class="flex flex-wrap gap-2">
@@ -488,9 +473,7 @@
                     </div>
                   </div>
 
-                  <!-- 中右（6列） -->
                   <div class="md:col-span-6 flex flex-col justify-between gap-2.5">
-                    <!-- 総合評価 -->
                     <div class="bg-slate-900/90 border-2 border-amber-400/75 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-lg">
                       <span class="text-base sm:text-lg font-black text-white">総合</span>
                       <div class="flex items-center gap-2.5">
@@ -499,7 +482,6 @@
                       </div>
                     </div>
 
-                    <!-- 活躍期間 -->
                     <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5 text-xs">
                       <div class="text-[11px] font-bold text-sky-300 mb-1">活躍期間</div>
                       <div class="space-y-0.5 text-slate-200 font-semibold">
@@ -507,7 +489,6 @@
                       </div>
                     </div>
 
-                    <!-- 育成難易度 -->
                     <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                       <div>
                         <div class="text-xs font-bold text-slate-200">育成難易度</div>
@@ -516,13 +497,11 @@
                       <div class="flex items-center gap-1.5">${diffChips}</div>
                     </div>
 
-                    <!-- おすすめスタイル -->
                     <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5">
                       <div class="text-[11px] font-bold text-slate-300 mb-1.5">おすすめスタイル</div>
                       <div class="grid grid-cols-3 gap-2">${styleBoxes}</div>
                     </div>
 
-                    <!-- 育成の目安 -->
                     <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl px-3.5 py-2.5 text-xs">
                       <div class="text-[11px] font-bold text-sky-300 mb-1">育成の目安</div>
                       <div class="space-y-1 text-[11.5px]">
@@ -537,7 +516,6 @@
                   </div>
                 </div>
 
-                <!-- 重要ポイント（金色枠） -->
                 <div class="bg-amber-950/20 border border-amber-400/55 rounded-xl px-4 py-3">
                   <div class="text-xs font-black text-amber-300 mb-1">重要ポイント</div>
                   <ul class="text-xs sm:text-sm text-slate-100 font-semibold space-y-0.5 leading-relaxed">
