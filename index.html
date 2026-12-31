@@ -4,6 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>同盟ポータル | Whiteout Survival ツールハブ</title>
+  <script>
+    function handlePortalAvatarError(img, basePath) {
+      var exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG', '.JPEG'];
+      var step = Number(img.dataset.extStep || 0);
+      if (step < exts.length) {
+        img.dataset.extStep = step + 1;
+        img.src = basePath + exts[step];
+      } else {
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = 'flex';
+        }
+      }
+    }
+  </script>
   <style>
     :root {
       --bg-deep: #060b16;
@@ -91,7 +106,7 @@
       font-size: 24px;
     }
 
-    /* 右側：経過日数＆フェーズパネル（シームレス統合） */
+    /* 右側：経過日数＆フェーズパネル */
     .hero-side {
       background:
         radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
@@ -127,9 +142,7 @@
       box-shadow: 0 0 8px #38bdf8;
       flex-shrink: 0;
     }
-    .day-center {
-      padding: 4px 0;
-    }
+    .day-center { padding: 4px 0; }
     .day-label {
       font-size: 11px;
       font-weight: 700;
@@ -348,6 +361,8 @@
       gap: 10px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       transition: transform 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+      color: inherit;
     }
     .hero-spotlight-card:hover {
       transform: translateY(-2px);
@@ -578,7 +593,7 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- ヒーローセクション（パターンA：左バナー ＋ 右経過日数） -->
+    <!-- ヒーローセクション（左バナー ＋ 右経過日数） -->
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-banner-box">
@@ -615,7 +630,7 @@
       </div>
     </section>
 
-    <!-- ツール一覧（両方16:9バナーカード） -->
+    <!-- ツール一覧（3大バナーカード） -->
     <div class="section-title">
       <span>🛠️ 同盟ツール</span>
       <span class="sub-cap">ブラウザ上で動作・登録不要</span>
@@ -682,7 +697,7 @@
     </section>
 
     <div class="note">
-      ※ 非営利・限定共有用のファンポータルです。王国経過日数はゲーム内日付（UTC 0:00＝日本時間 朝9:00）基準で毎日自動更新されます。今後の解放日数は目安のため前後する場合があります。
+      ※ 非営利・限定共有用のファンポータルです。王国経過日数はゲーム内日付（UTC 0:00＝日本時間 朝9:00）基準で自動更新されます。今後の解放日数は目安のため前後する場合があります。
     </div>
   </div>
 
@@ -729,9 +744,9 @@
         title: "第4世代 英雄 ＆ 新ペット 解放",
         desc: "ダイヤ温存の本番！ラッキールーレットで弓「リオン」が登場し、ペットはホラアナライオン・ユキヒョウに続いて「エラスモテリウム」「サーベルタイガー」が解禁されます。",
         heroes: [
-          { id: "ahmos", name: "アクモス", typeLabel: "🛡 盾兵", roulette: false, role: "防衛・闘技場最強クラス（最大+370%）", fallback: "アク" },
-          { id: "reina", name: "レイナ",   typeLabel: "⚔ 槍兵", roulette: false, role: "集結火力・探索の万能エース（最大+370%）", fallback: "レイ" },
-          { id: "lynn",  name: "リオン",   typeLabel: "🏹 弓兵", roulette: true,  role: "ダイヤで狙える主力弓（最大+370%）", fallback: "リオ" }
+          { id: "ahmos", name: "アクモス", link: "./gen4-heroes/#ahmos", typeLabel: "🛡 盾兵", roulette: false, role: "防衛・闘技場最強クラス（最大+370%）", fallback: "アク" },
+          { id: "reina", name: "レイナ",   link: "./gen4-heroes/#reina", typeLabel: "⚔ 槍兵", roulette: false, role: "集結火力・探索の万能エース（最大+370%）", fallback: "レイ" },
+          { id: "lynn",  name: "リオン",   link: "./gen4-heroes/#lynn",  typeLabel: "🏹 弓兵", roulette: true,  role: "ダイヤで狙える主力弓（最大+370%）", fallback: "リオ" }
         ],
         pets: [
           { id: "elasmotherium", icon: "🦏", name: "エラスモテリウム", role: "部隊耐久・防衛系バフ（200日目解禁）" },
@@ -797,26 +812,19 @@
       }
     ];
 
-    function handlePortalAvatarError(img, basePath) {
-      const exts = ['.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
-      const step = Number(img.dataset.extStep || 0);
-      if (step < exts.length) {
-        img.dataset.extStep = step + 1;
-        img.src = basePath + exts[step];
-      } else {
-        img.style.display = 'none';
-        if (img.nextElementSibling) {
-          img.nextElementSibling.style.display = 'flex';
-        }
-      }
-    }
-
     function renderHeroSpotlight(h) {
       const rouletteBadge = h.roulette
         ? `<span class="hero-roulette-pill">🎯 ルーレット</span>`
         : "";
+      const tagOpen = h.link
+        ? `<a class="hero-spotlight-card" href="${h.link}">`
+        : `<div class="hero-spotlight-card">`;
+      const tagClose = h.link ? `</a>` : `</div>`;
+      const ctaHtml = h.link
+        ? `<div style="font-size:11px; font-weight:800; color:#38bdf8; margin-top:4px;">詳細を見る →</div>`
+        : "";
       return `
-        <div class="hero-spotlight-card">
+        ${tagOpen}
           <div class="hero-avatar-wrap">
             <div class="hero-avatar-frame">
               <img
@@ -835,8 +843,9 @@
               ${rouletteBadge}
             </div>
             <div class="hero-spotlight-role">${h.role}</div>
+            ${ctaHtml}
           </div>
-        </div>
+        ${tagClose}
       `;
     }
 
